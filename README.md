@@ -1,12 +1,12 @@
 <p align="center">
     <a href="https://buefy.org">
-        <img src="https://raw.githubusercontent.com/buefy/buefy/master/static/img/buefy-banner.png" />
+        <img src="https://raw.githubusercontent.com/buefy/buefy-vue2/main/static/img/buefy-banner.png" />
     </a>
-    <a href="https://github.com/buefy/buefy/releases"><img src="https://img.shields.io/github/v/release/buefy/buefy?logo=buefy&color=7957d5&labelColor=lightgrey" /></a>
+    <a href="https://github.com/buefy/buefy-vue2/releases"><img src="https://img.shields.io/github/v/release/buefy/buefy-vue2?logo=buefy&color=7957d5&labelColor=lightgrey" /></a>
     <a href="https://www.npmjs.com/package/buefy"><img src="https://img.shields.io/npm/v/buefy.svg?logo=npm" /></a>
     <a href="https://www.npmjs.com/package/buefy"><img src="https://img.shields.io/npm/dt/buefy.svg" /></a>
-    <a href="https://circleci.com/gh/buefy/buefy"><img src="https://img.shields.io/circleci/project/github/buefy/buefy.svg?style=flat-square" /></a>
-    <a href="https://codecov.io/gh/buefy/buefy"><img src="https://img.shields.io/codecov/c/github/buefy/buefy.svg?style=flat-square" /></a>
+    <a href="https://github.com/buefy/buefy-vue2/actions/workflows/ci.yml"><img src="https://github.com/buefy/buefy-vue2/actions/workflows/ci.yml/badge.svg" /></a>
+    <a href="https://codecov.io/gh/buefy/buefy-vue2"><img src="https://img.shields.io/codecov/c/github/buefy/buefy-vue2.svg?style=flat-square" /></a>
     <a href="https://discord.buefy.org"><img src="https://img.shields.io/badge/chat-on%20discord-7289DA.svg?logo=discord" /></a>
     <a href="https://buefy.org"><img src="https://img.shields.io/badge/code_style-buefy-7957d5.svg?style=flat-square" /></a>
 </p>
@@ -84,7 +84,7 @@ If you want to customize the icons or the theme, refer to the [customization sec
 
 ## Start On Cloud IDE
 
-[https://github.com/buefy/buefy](https://github.com/buefy/buefy)
+[https://github.com/buefy/buefy-vue2](https://github.com/buefy/buefy-vue2)
 
 ## Browser support
 
@@ -140,6 +140,6 @@ Thanks goes to these wonderful people ([emoji key](https://allcontributors.org/d
 
 This project follows the [all-contributors](https://github.com/all-contributors/all-contributors) specification. Contributions of any kind welcome!
 
-## License <a href="https://github.com/buefy/buefy/blob/master/LICENSE"><img src="https://img.shields.io/npm/l/buefy.svg?logo=github" /></a>
+## License <a href="https://github.com/buefy/buefy-vue2/blob/main/LICENSE"><img src="https://img.shields.io/npm/l/buefy.svg?logo=github" /></a>
 
-Code released under [MIT](https://github.com/buefy/buefy/blob/master/LICENSE) license.
+Code released under [MIT](https://github.com/buefy/buefy-vue2/blob/main/LICENSE) license.
