@@ -52,10 +52,10 @@ export default [
             },
             {
                 name: '<code>native-size</code>',
-                description: 'Same as native <code>size</code>',
-                type: 'Number',
+                description: 'Same as native <code>size</code>: number of visible options, mainly for <code>multiple</code>. Not set by default (the browser shows 4 rows for <code>multiple</code>)',
+                type: 'String, Number',
                 values: '—',
-                default: '<code>4</code>'
+                default: '—'
             },
             {
                 name: 'Any native attribute',
