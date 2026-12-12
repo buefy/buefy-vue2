@@ -35,7 +35,8 @@
   "scripts": {
     "dev": "node build/dev-server.js",
     "start": "node build/dev-server.js",
-    "lint": "eslint --ext .js,.vue src docs",
+    "lint": "eslint --ext .js,.vue src docs && npm run lint:docs",
+    "lint:docs": "eslint --no-eslintrc -c .eslintrc.docs.js --no-ignore --ext .js,.vue docs/pages",
     "lint:fix": "eslint --ext .js,.vue src docs --fix",
     "lint:staged": "lint-staged",
     "unit": "jest --runInBand --u",
