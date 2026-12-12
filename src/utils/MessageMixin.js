@@ -1,5 +1,12 @@
 import Icon from '../components/icon/Icon.vue'
 
+const TYPE_ICONS = {
+    'is-info': 'information',
+    'is-success': 'check-circle',
+    'is-warning': 'alert',
+    'is-danger': 'alert-circle'
+}
+
 export default {
     components: {
         [Icon.name]: Icon
@@ -69,18 +76,18 @@ export default {
             if (this.icon) {
                 return this.icon
             }
-            switch (this.type) {
-                case 'is-info':
-                    return 'information'
-                case 'is-success':
-                    return 'check-circle'
-                case 'is-warning':
-                    return 'alert'
-                case 'is-danger':
-                    return 'alert-circle'
-                default:
-                    return null
+            if (!this.type) {
+                return null
             }
+            // type may be compound, e.g. 'is-danger is-light':
+            // the first color class with a known icon wins
+            const classes = this.type.split(' ')
+            for (let i = 0; i < classes.length; i++) {
+                if (TYPE_ICONS.hasOwnProperty(classes[i])) {
+                    return TYPE_ICONS[classes[i]]
+                }
+            }
+            return null
         }
     },
     methods: {
