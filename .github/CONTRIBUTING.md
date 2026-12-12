@@ -28,7 +28,7 @@ We're fine with contributors using AI tools (Copilot, ChatGPT, Claude, etc.) to 
 - Include **screenshots** or animated GIFs in your pull request whenever needed (if visual changes)
 - It's OK to have multiple small commits as you work on the PR - we will let GitHub automatically squash it before merging
 - Make sure lint and the unit tests pass by running `npm test` (lint, then unit tests)
-- `npm run unit` runs Jest with `-u`, so **snapshots are updated automatically**. Review every changed `__snapshots__` file before committing, and only commit snapshot changes your PR intends
+- Snapshots are never updated automatically: a changed snapshot fails `npm run unit` (and CI). If the change is intended, run `npm run unit:update` and review the updated `__snapshots__` files before committing
 - For bug fixes, add a regression test that fails without the fix and passes with it
 - If your change is visible to users (props, events, slots, defaults, behavior), update the documentation in `docs/` too
 - **DO NOT** commit the `lib` and `dist` folder, use it only for testing on your end
@@ -66,6 +66,7 @@ And here is one about the FLIP technique (which `<transition-group>` uses intern
 ## Buefy Javascript styleguide
 
 - Code quality is checked by [ESLint](https://eslint.org). Run `npm run lint:fix` to apply automatic fixes.
+- The docs pages (`docs/pages`) are excluded from the style rules, but `npm run lint` still checks them for syntax and template errors (`npm run lint:docs`).
 - Components use the Options API and share behavior through the mixins in `src/utils/`.
 - Add comments if method is too complex and/or whenever you judge necessary.
 
@@ -138,17 +139,20 @@ Common NPM scripts:
 # serve docs with hot reload at localhost:8080
 npm run dev
 
-# check the code style
+# check the code style, and the docs pages for syntax errors
 npm run lint
 
 # apply automatic ESLint fixes
 npm run lint:fix
 
-# run the unit tests (updates snapshots, see above)
+# run the unit tests
 npm run unit
 
-# run a single spec without touching snapshots
-npx jest --ci src/components/table/Table.spec.js
+# run the unit tests and update snapshots (review the changes!)
+npm run unit:update
+
+# run a single spec
+npx jest src/components/table/Table.spec.js
 
 # lint, then unit tests (what CI runs)
 npm test
