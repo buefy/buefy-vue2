@@ -97,7 +97,7 @@
 </template>
 
 <script>
-import { getValueByPath } from '../../utils/helpers'
+import { getValueByPath, isCustomElement } from '../../utils/helpers'
 import Tag from '../tag/Tag.vue'
 import Autocomplete from '../autocomplete/Autocomplete.vue'
 import config from '../../utils/config'
@@ -372,11 +372,39 @@ export default {
 
         emitInfiniteScroll() {
             this.$emit('infinite-scroll')
+        },
+
+        /**
+         * With autocomplete, allow-new, keep-first and select-on-click-outside,
+         * add the typed text as a new tag when clicking outside and no option
+         * is hovered (i.e. nothing matches). When an option is hovered,
+         * Autocomplete selects it itself.
+         * This listener is registered before Autocomplete's (parent created
+         * runs before child created), so it still sees the hovered option.
+         */
+        clickedOutside(event) {
+            if (!this.autocomplete || !this.allowNew) return
+            const autocomplete = this.$refs.autocomplete
+            if (!autocomplete) return
+            if (!autocomplete.selectOnClickOutside || !autocomplete.keepFirst) return
+            if (autocomplete.hasFocus || autocomplete.hovered) return
+            const target = isCustomElement(this) ? event.composedPath()[0] : event.target
+            if (autocomplete.whiteList.indexOf(target) >= 0) return
+            this.addTag()
+        }
+    },
+
+    created() {
+        if (typeof window !== 'undefined') {
+            document.addEventListener('click', this.clickedOutside)
         }
     },
 
     beforeDestroy() {
         cancelAnimationFrame(this.requestID)
+        if (typeof window !== 'undefined') {
+            document.removeEventListener('click', this.clickedOutside)
+        }
     }
 }
 </script>
