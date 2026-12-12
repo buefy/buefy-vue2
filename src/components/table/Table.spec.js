@@ -1,5 +1,5 @@
 import Vue from 'vue'
-import { shallowMount } from '@vue/test-utils'
+import { shallowMount, mount } from '@vue/test-utils'
 import { useFakeTimers } from 'sinon'
 import BInput from '@components/input/Input'
 import BTable from '@components/table/Table'
@@ -524,5 +524,49 @@ describe('BTable', () => {
                 data[6], data[5], data[4], data[3], data[2], data[1], data[0]
             ])
         })
+    })
+})
+
+describe('BTable $attrs', () => {
+    setVueInstance(Vue)
+
+    const factory = (attrs, props = {}) => mount({
+        render: (h) => h(BTable, {
+            attrs,
+            props: Object.assign({
+                paginated: true,
+                perPage: 1,
+                paginationPosition: 'both',
+                data: [{ id: 1 }, { id: 2 }],
+                columns: [{ field: 'id', label: 'ID' }]
+            }, props)
+        })
+    })
+
+    it('binds non-prop attributes to the table root element', () => {
+        const wrapper = factory({ id: 'my-table', 'data-foo': 'bar' })
+        const root = wrapper.find('.b-table')
+        expect(root.attributes('id')).toBe('my-table')
+        expect(root.attributes('data-foo')).toBe('bar')
+        expect(wrapper.findAll('#my-table').length).toBe(1)
+        const paginations = wrapper.findAll('.top.level')
+        expect(paginations.length).toBe(2)
+        for (let i = 0; i < paginations.length; i++) {
+            expect(paginations.at(i).attributes('id')).toBeUndefined()
+            expect(paginations.at(i).attributes('data-foo')).toBeUndefined()
+        }
+    })
+
+    it('binds attributes to the root element when not paginated', () => {
+        const wrapper = factory({ id: 'my-table' }, { paginated: false })
+        expect(wrapper.find('.b-table').attributes('id')).toBe('my-table')
+    })
+
+    it('still forwards pagination-simple and pagination-size to the pagination', () => {
+        const wrapper = factory({ 'pagination-simple': true, 'pagination-size': 'is-small' })
+        const pagination = wrapper.find({ name: 'BPagination' })
+        expect(pagination.props('simple')).toBe(true)
+        expect(pagination.props('size')).toBe('is-small')
+        expect(wrapper.find('.b-table').attributes('pagination-size')).toBeUndefined()
     })
 })
