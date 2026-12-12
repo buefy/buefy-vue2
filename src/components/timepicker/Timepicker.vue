@@ -122,7 +122,7 @@
             :readonly="false"
             v-bind="$attrs"
             :use-html5-validation="useHtml5Validation"
-            @change.native="onChange($event.target.value)"
+            @change.native="onChangeNativePicker"
             @focus="handleOnFocus"
             @blur="onBlur() && checkHtml5Validity()"/>
     </div>
