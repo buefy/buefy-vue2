@@ -110,6 +110,19 @@ describe('BDatepicker', () => {
         expect(wrapper.emitted()['input']).toBeTruthy()
     })
 
+    it('react accordingly when handling native picker with type month', () => {
+        const date = new Date(2020, 2, 1)
+        wrapper.setProps({ type: 'month' })
+        wrapper.vm.onChangeNativePicker({ target: { value: '2020-03' } })
+        expect(wrapper.vm.updateInternalState).toHaveBeenCalledWith(date)
+        expect(wrapper.emitted()['input']).toEqual([[date]])
+    })
+
+    it('formats the native month value as YYYY-MM', () => {
+        wrapper.setProps({ type: 'month' })
+        expect(wrapper.vm.formatNative(new Date(2020, 2, 1))).toBe('2020-03')
+    })
+
     it('react accordingly when handling native picker clear', () => {
         wrapper.vm.onChangeNativePicker({ target: { value: '' } })
         expect(wrapper.vm.updateInternalState).toHaveBeenCalledWith(null)

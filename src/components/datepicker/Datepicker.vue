@@ -730,6 +730,11 @@ export default {
                 const month = parseInt(s[1]) - 1
                 const day = parseInt(s[2])
                 this.computedValue = new Date(year, month, day)
+            } else if (this.isTypeMonth && s.length === 2) {
+                // native <input type="month"> gives YYYY-MM
+                const year = parseInt(s[0], 10)
+                const month = parseInt(s[1], 10) - 1
+                this.computedValue = new Date(year, month, 1)
             } else {
                 this.computedValue = null
             }
