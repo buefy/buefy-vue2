@@ -104,7 +104,7 @@ export default [
             },
             {
                 name: '<code>append-to-body</code>',
-                description: 'Append tooltip content to body (prevents event bubbling)',
+                description: 'Append tooltip content to body (prevents event bubbling). Use it when the tooltip is inside a container that clips overflow, e.g. a <code>scrollable</code> or <code>sticky-header</code> table. The position is updated when the tooltip opens and on resize, not on scroll',
                 type: 'Boolean',
                 values: '—',
                 default: '<code>false</code>'

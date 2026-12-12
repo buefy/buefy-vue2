@@ -106,6 +106,11 @@
             <p>
                 The default height is <code>300px</code> but you can overwrite it using <code>height</code> prop or <code>$table-sticky-header-height</code> Sass variable.
             </p>
+            <b-message type="is-info">
+                A <code>scrollable</code> or <code>sticky-header</code> table (or one with <code>sticky</code> columns) scrolls inside a container that clips its overflow,
+                so a <code>b-tooltip</code> in a cell can be cut off. Add <code>append-to-body</code> to the tooltip to render it outside the table.
+                Its position is updated when it opens, so prefer it for hover/click tooltips rather than <code>always</code>.
+            </b-message>
         </Example>
 
         <Example :component="ExToggleColumns" :code="ExToggleColumnsCode" title="Toggle columns">
