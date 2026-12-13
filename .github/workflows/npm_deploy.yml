@@ -30,4 +30,5 @@ jobs:
       - run: npm install -g npm@latest
       - run: npm ci
       - run: npm run build:lib
-      - run: npm publish --access public
+      # buefy@latest is the Vue 3 line (buefy/buefy); 0.x releases go to their own dist-tag
+      - run: npm publish --access public --tag vue2
