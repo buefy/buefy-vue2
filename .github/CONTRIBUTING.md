@@ -179,11 +179,16 @@ Contributors don't need to do anything here. The overall flow is:
 
 Publishing to npm happens automatically via the `Publish buefy to NPM` GitHub Actions workflow ([`.github/workflows/npm_deploy.yml`](workflows/npm_deploy.yml)), which runs when a **GitHub Release is published from the `main` branch**. Pushing commits or tags on their own does not trigger a publish. Maintainers can also run the workflow manually via `workflow_dispatch`.
 
+The workflow runs in the `npm-publish` environment: a required reviewer must approve each run in the Actions tab before it publishes, and the environment only accepts runs from `main` or `v*` tags.
+
+Releases are published under the **`vue2` npm dist-tag**, not `latest`. `buefy@latest` is the Vue 3 line, so Vue 2 users install with `npm install buefy@vue2` (or a pinned `buefy@^0.9`).
+
 To cut a release:
 
 1. Bump the `version` field in `package.json` (and `package-lock.json`) to the next `0.9.x` version.
 2. Finalize the entry for this version in [`CHANGELOG.md`](../CHANGELOG.md), covering everything merged since the last release.
 3. Merge these changes into `main`.
 4. On GitHub, [draft a new Release](https://github.com/buefy/buefy-vue2/releases/new) targeting `main`, tagged `vX.Y.Z` to match the bumped version, and publish it.
+5. Approve the pending `npm-publish` deployment in the Actions tab.
 
 Publishing to npm uses [Trusted Publishing](https://docs.npmjs.com/trusted-publishers) (OIDC), so there is no long-lived `NPM_TOKEN` secret to manage. The `buefy` package's Trusted Publisher configuration on npmjs.com must reference this repository and the `npm_deploy.yml` workflow for publishes to succeed.
