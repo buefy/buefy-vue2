@@ -26,8 +26,20 @@ jobs:
             echo "::error::Refusing to publish version $VERSION — this repo is restricted to the v0.x.x release line."
             exit 1
           fi
+      - name: Check release tag matches package.json version
+        if: github.event_name == 'release'
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          if [ "$TAG" != "v$VERSION" ]; then
+            echo "::error::Release tag $TAG does not match package.json version $VERSION (expected v$VERSION)."
+            exit 1
+          fi
       # Trusted Publishing (OIDC) requires npm >= 11.5.1
       - run: npm install -g npm@latest
       - run: npm ci
+      - run: npm run lint
+      - run: npm run unit
       - run: npm run build:lib
       - run: npm publish --access public
