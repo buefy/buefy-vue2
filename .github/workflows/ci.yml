@@ -14,6 +14,8 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npm run unit
-      - uses: codecov/codecov-action@v4
+      - name: Upload coverage reports to Codecov
+        uses: codecov/codecov-action@v5
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
+          files: ./coverage/lcov.info
