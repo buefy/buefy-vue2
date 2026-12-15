@@ -1,0 +1,15 @@
+# Keeps the GitHub Actions used in .github/workflows up to date.
+# npm dependencies are deliberately not included: this is a maintenance line,
+# and vue (2.6.11) and bulma (0.9.4) must not be upgraded.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      github-actions:
+        patterns:
+          - '*'
+    commit-message:
+      prefix: ci
