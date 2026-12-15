@@ -16,4 +16,12 @@ describe('BNotification', () => {
     it('render correctly', () => {
         expect(wrapper.html()).toMatchSnapshot()
     })
+
+    it('renders the icon with has-icon and a compound type', () => {
+        wrapper = shallowMount(BNotification, {
+            propsData: { type: 'is-danger is-light', hasIcon: true, message: 'x' }
+        })
+        expect(wrapper.find('.media-left').exists()).toBe(true)
+        expect(wrapper.vm.computedIcon).toBe('alert-circle')
+    })
 })
