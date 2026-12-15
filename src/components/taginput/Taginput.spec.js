@@ -90,3 +90,76 @@ describe('BTaginput', () => {
         expect(firedFooter).toBeTruthy()
     })
 })
+
+describe('BTaginput with autocomplete, allow-new and select-on-click-outside', () => {
+    let wrapper
+
+    const factory = (propsData = {}) => mount(BTaginput, {
+        attachToDocument: true,
+        propsData: Object.assign({
+            autocomplete: true,
+            allowNew: true,
+            keepFirst: true,
+            selectOnClickOutside: true,
+            data: []
+        }, propsData)
+    })
+
+    // type text, then leave the field by clicking somewhere else
+    const typeAndClickOutside = async (text, data) => {
+        const input = wrapper.find('input')
+        input.trigger('focus')
+        input.setValue(text)
+        await wrapper.vm.$nextTick()
+        if (data) {
+            wrapper.setProps({ data })
+            await wrapper.vm.$nextTick()
+            await wrapper.vm.$nextTick()
+            await wrapper.vm.$nextTick()
+        }
+        input.trigger('blur')
+        document.body.click()
+        await wrapper.vm.$nextTick()
+    }
+
+    afterEach(() => {
+        wrapper.destroy()
+    })
+
+    it('adds the typed text as a new tag when nothing matches', async () => {
+        wrapper = factory()
+        await typeAndClickOutside('Zed')
+        expect(wrapper.vm.tags).toEqual(['Zed'])
+        expect(wrapper.emitted().add).toEqual([['Zed']])
+    })
+
+    it('selects the first match, and does not also add the typed text', async () => {
+        wrapper = factory()
+        await typeAndClickOutside('Fr', ['Frank'])
+        expect(wrapper.vm.tags).toEqual(['Frank'])
+    })
+
+    it('does not add the typed text without allow-new', async () => {
+        wrapper = factory({ allowNew: false })
+        await typeAndClickOutside('Zed')
+        expect(wrapper.vm.tags).toEqual([])
+    })
+
+    it('does not add the typed text without select-on-click-outside', async () => {
+        wrapper = factory({ selectOnClickOutside: false })
+        await typeAndClickOutside('Zed')
+        expect(wrapper.vm.tags).toEqual([])
+    })
+
+    it('does not add the typed text when clicking inside the taginput', async () => {
+        wrapper = factory()
+        const input = wrapper.find('input')
+        input.trigger('focus')
+        input.setValue('Zed')
+        await wrapper.vm.$nextTick()
+        input.trigger('blur')
+        wrapper.find('.taginput-container').element.click()
+        await wrapper.vm.$nextTick()
+        expect(wrapper.vm.tags).toEqual([])
+    })
+})

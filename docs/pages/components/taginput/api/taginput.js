@@ -121,7 +121,7 @@ export default [
             },
             {
                 name: '<code>allow-new</code>',
-                description: 'When <code>autocomplete</code>, it allow to add new tags',
+                description: 'When <code>autocomplete</code>, it allow to add new tags. With <code>keep-first</code> and <code>select-on-click-outside</code>, clicking outside adds the typed text as a new tag when no option matches',
                 type: 'Boolean',
                 values: '—',
                 default: '<code>false</code>'
