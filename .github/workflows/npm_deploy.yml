@@ -44,3 +44,24 @@ jobs:
       - run: npm run build:lib
       # buefy@latest is the Vue 3 line (buefy/buefy); 0.x releases go to their own dist-tag
       - run: npm publish --access public --tag vue2
+      - name: Verify npm dist-tags
+        # The registry can take a moment to show a new version, so retry before failing.
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          for attempt in 1 2 3 4 5 6; do
+            TAGS=$(npm view buefy dist-tags --json) && echo "$TAGS" | VERSION="$VERSION" node -e '
+              const tags = JSON.parse(require("fs").readFileSync(0, "utf8"))
+              const version = process.env.VERSION
+              const errors = []
+              if (tags.vue2 !== version) errors.push(`vue2 is ${tags.vue2}, expected ${version}`)
+              if (!tags.latest || tags.latest.split(".")[0] === "0") {
+                errors.push(`latest is ${tags.latest}; it must stay on the Vue 3 line (buefy/buefy). Restore it with: npm dist-tag add buefy@<last 3.x version> latest`)
+              }
+              if (errors.length) { console.log(errors.join("\n")); process.exit(1) }
+              console.log(`OK: vue2=${tags.vue2}, latest=${tags.latest}`)
+            ' && exit 0
+            echo "Attempt $attempt failed; retrying in 10s"
+            sleep 10
+          done
+          echo "::error::npm dist-tags are not as expected after publishing $VERSION (see messages above)."
+          exit 1
