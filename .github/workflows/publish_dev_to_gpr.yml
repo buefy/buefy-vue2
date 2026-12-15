@@ -3,6 +3,12 @@ on:
   push:
     branches:
       - main
+
+# Publish every push in order; never cancel a publish halfway.
+concurrency:
+  group: publish-dev-gpr
+  cancel-in-progress: false
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -10,33 +16,31 @@ jobs:
       contents: read
       packages: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - name: Get commit SHA
-        run: echo "GITHUB_SHA=${GITHUB_SHA}" >> $GITHUB_ENV
-
-      - name: Extract information from package.json
-        id: package_info
-        # uses the exact commit to prevent harmful updates
-        uses: jaywcjlove/github-action-package@4c0fcaf1440887bf51b501d7ccadd0a15caa7c81
+      - uses: actions/setup-node@v7
         with:
-          path: package.json
-
-      - name: Add scope to package name and append GITHUB_SHA to the version
-        # uses the exact commit to prevent harmful updates
-        uses: jaywcjlove/github-action-package@4c0fcaf1440887bf51b501d7ccadd0a15caa7c81
-        with:
-          path: package.json
-          rename: "@buefy/buefy-vue2"
-          version: "${{ steps.package_info.outputs.version }}-${{ env.GITHUB_SHA }}"
-
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '20.x'
+          node-version: '24'
           registry-url: 'https://npm.pkg.github.com'
+          # Publishing builds install fresh, without a cache other runs could have written to.
+          package-manager-cache: false
 
-      # npm ci won't work due to the package name change
-      - run: npm install
+      - name: Enforce v0.x.x release line
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          if [ "${VERSION%%.*}" != "0" ]; then
+            echo "::error::Refusing to publish version $VERSION — this repo is restricted to the v0.x.x release line."
+            exit 1
+          fi
+
+      # Install from the lockfile before renaming: npm ci needs the original package name.
+      - run: npm ci
+
+      - name: Rename to @buefy/buefy-vue2 and append the commit SHA to the version
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          npm pkg set name=@buefy/buefy-vue2 version="$VERSION-$GITHUB_SHA"
+          node -p "require('./package.json').name + '@' + require('./package.json').version"
 
       - run: npm run build:lib
 
