@@ -27,7 +27,7 @@ export default [
             },
             {
                 name: '<code>hasIcon</code>',
-                description: 'Adds an icon on the left side depending on the <code>type</code> or <code>icon</code>',
+                description: 'Adds an icon on the left side depending on the color of <code>type</code> (modifiers such as <code>is-light</code> are ignored) or <code>icon</code>',
                 type: 'Boolean',
                 values: '—',
                 default: '<code>false</code>'

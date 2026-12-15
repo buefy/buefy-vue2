@@ -62,6 +62,25 @@ describe('BDialog', () => {
         expect(wrapper.vm.iconByType).toBeNull()
     })
 
+    it('manage icons with compound types such as "is-danger is-light"', () => {
+        wrapper.setProps({ type: 'is-danger is-light' })
+        expect(wrapper.vm.iconByType).toBe('alert-circle')
+
+        wrapper.setProps({ type: 'is-light is-info' })
+        expect(wrapper.vm.iconByType).toBe('information')
+
+        wrapper.setProps({ type: 'is-primary is-light' })
+        expect(wrapper.vm.iconByType).toBeNull()
+    })
+
+    it('renders the type icon with has-icon and a compound type', (done) => {
+        wrapper.setProps({ type: 'is-warning is-light', hasIcon: true })
+        wrapper.vm.$nextTick(() => {
+            expect(wrapper.find('.media-left').exists()).toBe(true)
+            done()
+        })
+    })
+
     it('close on confirm', () => {
         wrapper.setProps({ onConfirm: jest.fn() })
         wrapper.vm.confirm()

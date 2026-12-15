@@ -180,18 +180,25 @@ export default {
         * Icon name (MDI) based on the type.
         */
         iconByType() {
-            switch (this.type) {
-                case 'is-info':
-                    return 'information'
-                case 'is-success':
-                    return 'check-circle'
-                case 'is-warning':
-                    return 'alert'
-                case 'is-danger':
-                    return 'alert-circle'
-                default:
-                    return null
+            if (!this.type) {
+                return null
             }
+            // type may be compound, e.g. 'is-danger is-light':
+            // the first color class with a known icon wins
+            const classes = this.type.split(' ')
+            for (let i = 0; i < classes.length; i++) {
+                switch (classes[i]) {
+                    case 'is-info':
+                        return 'information'
+                    case 'is-success':
+                        return 'check-circle'
+                    case 'is-warning':
+                        return 'alert'
+                    case 'is-danger':
+                        return 'alert-circle'
+                }
+            }
+            return null
         },
         showCancel() {
             return this.cancelOptions.indexOf('button') >= 0
