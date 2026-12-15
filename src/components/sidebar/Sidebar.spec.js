@@ -69,6 +69,29 @@ describe('BSidebar', () => {
             expect(wrapper.vm.cancel).toHaveBeenCalledTimes(1)
         })
 
+        // can-cancel only applies to fixed sidebars (documented behavior)
+        it('does not cancel a non-fixed sidebar on escape or outside click', () => {
+            wrapper.setProps({open: true})
+            wrapper.vm.cancel = jest.fn()
+            const event = new KeyboardEvent('keyup', {'key': 'Escape'})
+            const outside = { composedPath: () => [] }
+
+            for (const position of ['absolute', 'static']) {
+                wrapper.setProps({position})
+                wrapper.vm.animating = false
+                wrapper.vm.keyPress(event)
+                wrapper.vm.clickedOutside(outside)
+            }
+            expect(wrapper.vm.cancel).not.toHaveBeenCalled()
+
+            wrapper.setProps({position: 'fixed'})
+            wrapper.vm.animating = false
+            wrapper.vm.keyPress(event)
+            wrapper.vm.clickedOutside(outside)
+            expect(wrapper.vm.cancel).toHaveBeenCalledWith('escape')
+            expect(wrapper.vm.cancel).toHaveBeenCalledWith('outside')
+        })
+
         it('emit events on close', () => {
             wrapper.vm.close()
             expect(wrapper.emitted()['close']).toBeTruthy()

@@ -28,14 +28,14 @@ export default [
             },
             {
                 name: '<code>can-cancel</code>',
-                description: `Can close Sidebar pressing escape or clicking outside`,
+                description: `Can close Sidebar pressing escape or clicking outside. Only applies when <code>position</code> is <code>fixed</code> (default): <code>absolute</code> and <code>static</code> sidebars are not closed by escape or outside clicks, control them with <code>open</code>`,
                 type: 'Boolean, Array',
                 values: '<code>escape</code>, <code>outside</code>',
                 default: `<code>['escape', 'outside']</code>`
             },
             {
                 name: '<code>on-cancel</code>',
-                description: `Callback function to call after user canceled (clicked 'X' / pressed escape / clicked outside)`,
+                description: `Callback function to call after user canceled (clicked 'X' / pressed escape / clicked outside). Fixed position only`,
                 type: 'Function',
                 values: '—',
                 default: '—'
