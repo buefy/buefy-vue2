@@ -108,9 +108,9 @@ export default [
             },
             {
                 name: '<code>mobile-native</code>',
-                description: 'Enable native timepicker on mobile',
+                description: 'Enable native timepicker on mobile. The native <code>&lt;input type="time"&gt;</code> shows 12h or 24h according to the browser and device locale, so <code>hour-format</code> does not apply to it; use <code>:mobile-native="false"</code> to enforce <code>hour-format</code> on mobile',
                 type: 'Boolean',
-                values: '',
+                values: '<code>true</code>, <code>false</code>',
                 default: '<code>true</code>'
             },
             {
