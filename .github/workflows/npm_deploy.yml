@@ -3,6 +3,12 @@ on:
   release:
     types: [published]
   workflow_dispatch:
+
+# Never run two publishes at once; a second one waits instead of being cancelled.
+concurrency:
+  group: npm-publish
+  cancel-in-progress: false
+
 jobs:
   build:
     # Only publish releases tagged from main; workflow_dispatch allows manual runs
@@ -13,11 +19,13 @@ jobs:
       contents: read
       id-token: write
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
-          node-version: '22.x'
+          node-version: '24'
           registry-url: 'https://registry.npmjs.org/'
+          # Release builds install fresh, without a cache other runs could have written to.
+          package-manager-cache: false
       - name: Enforce v0.x.x release line
         run: |
           VERSION=$(node -p "require('./package.json').version")
@@ -37,7 +45,7 @@ jobs:
             exit 1
           fi
       # Trusted Publishing (OIDC) requires npm >= 11.5.1
-      - run: npm install -g npm@latest
+      - run: npm install -g npm@11
       - run: npm ci
       - run: npm run lint
       - run: npm run unit
