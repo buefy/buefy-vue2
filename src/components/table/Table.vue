@@ -22,10 +22,11 @@
             v-if="paginated && (paginationPosition === 'top' || paginationPosition === 'both')">
             <slot name="pagination">
                 <b-table-pagination
-                    v-bind="$attrs"
                     :per-page="perPage"
                     :paginated="paginated"
                     :rounded="paginationRounded"
+                    :pagination-simple="paginationSimple"
+                    :pagination-size="paginationSize"
                     :icon-pack="iconPack"
                     :total="newDataTotal"
                     :current-page.sync="newCurrentPage"
@@ -385,10 +386,11 @@
         >
             <slot name="pagination">
                 <b-table-pagination
-                    v-bind="$attrs"
                     :per-page="perPage"
                     :paginated="paginated"
                     :rounded="paginationRounded"
+                    :pagination-simple="paginationSimple"
+                    :pagination-size="paginationSize"
                     :icon-pack="iconPack"
                     :total="newDataTotal"
                     :current-page.sync="newCurrentPage"
@@ -443,7 +445,6 @@ export default {
         [TableColumn.name]: TableColumn,
         [TablePagination.name]: TablePagination
     },
-    inheritAttrs: false,
     provide() {
         return {
             $table: this
@@ -560,6 +561,8 @@ export default {
             }
         },
         paginationRounded: Boolean,
+        paginationSimple: Boolean,
+        paginationSize: String,
         backendSorting: Boolean,
         backendFiltering: Boolean,
         rowClass: {
