@@ -54,7 +54,11 @@ describe('BCarouselList', () => {
     })
 
     it('render correctly', () => {
-        expect(wrapper.html()).toMatchSnapshot()
+        // the b-image stub serializes the default `srcsetFormatter` function
+        // source, which contains coverage counters named after the file
+        // path: drop it so the snapshot does not depend on the machine
+        const html = wrapper.html().replace(/ srcsetformatter="[^"]*"/g, '')
+        expect(html).toMatchSnapshot()
     })
 
     it('uses breakpoints', async () => {
