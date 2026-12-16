@@ -67,8 +67,11 @@ function update(el, { value }) {
 function unbind(el) {
     // `filter` instead of `find` for compat with IE
     const instance = instances.filter((instance) => instance.el === el)[0]
+    if (!instance) return
 
     toggleEventListeners(instance, 'remove')
+    // Drop the record so the detached element and its handler can be garbage collected
+    instances.splice(instances.indexOf(instance), 1)
 }
 
 const directive = {
