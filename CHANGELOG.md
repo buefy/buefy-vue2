@@ -1,5 +1,26 @@
 # Buefy Changelog
 
+## 0.9.30
+
+> [!NOTE]
+> Buefy for Vue 2 is now released from [buefy/buefy-vue2](https://github.com/buefy/buefy-vue2) under the `vue2` npm dist-tag, because `latest` is Buefy for Vue 3. Install with `npm install buefy@vue2`. Ranges like `buefy@^0.9` keep working as before.
+
+### Fixes
+
+* Fix [#2946](https://github.com/buefy/buefy/issues/2946) `Table` - non-prop attributes (`id`, `data-*`, ...) were bound to the pagination instead of the root element. `pagination-simple` and `pagination-size` are now declared props.
+* Fix [#3903](https://github.com/buefy/buefy/issues/3903) `Timepicker` - the native mobile input value was misparsed with `hour-format="12"` (e.g. `14:00` became empty and `09:00` became 21:00)
+* Fix [#4041](https://github.com/buefy/buefy/issues/4041) `Dropdown` - `position` styles leaked into nested dropdowns (e.g. a datepicker inside a dropdown)
+* Fix [#4047](https://github.com/buefy/buefy/issues/4047) `Datepicker` - `type="month"` with the native picker on mobile emitted `null`
+* Fix [#4059](https://github.com/buefy/buefy/issues/4059) `Notification`, `Message` and `Dialog` - no icon with `has-icon` for compound types like `is-danger is-light`
+* Fix [#4063](https://github.com/buefy/buefy/issues/4063) `Taginput` - with `allow-new` and an autocomplete that selects on click outside, typed text was lost when nothing matched
+
+### Documentation
+
+* [#3821](https://github.com/buefy/buefy/issues/3821) `Sidebar` - `can-cancel` and `on-cancel` only apply to a fixed sidebar
+* [#3903](https://github.com/buefy/buefy/issues/3903) `Timepicker` / `Clockpicker` - `hour-format` does not apply to the native mobile input
+* [#4137](https://github.com/buefy/buefy/issues/4137) `Tooltip` - use `append-to-body` for tooltips inside scrollable tables
+* [#4269](https://github.com/buefy/buefy/issues/4269) `Select` - corrected the `native-size` type and default
+
 ## 0.9.29
 
 ### Fixes
