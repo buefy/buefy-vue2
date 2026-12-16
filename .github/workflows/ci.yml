@@ -44,6 +44,14 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npm run unit
+      # Upload failed runs too: that is what failure and flaky-test reporting needs.
+      - name: Upload test results to Codecov
+        if: ${{ !cancelled() && matrix.node-version == 24 }}
+        uses: codecov/codecov-action@v7
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          report_type: test_results
+          files: ./test-results/junit.xml
       - run: npm run build:lib
       - name: Upload coverage reports to Codecov
         if: matrix.node-version == 24

@@ -19,5 +19,10 @@ module.exports = {
     ],
     coverageDirectory: './coverage/',
     collectCoverage: true,
+    // JUnit report for Codecov Test Analytics (uploaded in CI)
+    reporters: [
+        'default',
+        ['jest-junit', { outputDirectory: './test-results', outputName: 'junit.xml' }]
+    ],
     testURL: 'http://localhost/'
 }
