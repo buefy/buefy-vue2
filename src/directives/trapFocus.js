@@ -18,15 +18,13 @@ const findFocusable = (element, programmatic = false) => {
                                      *[contenteditable]`)
 }
 
-let onKeyDown
-
 const bind = (el, { value = true }) => {
     if (value) {
         let focusable = findFocusable(el)
         let focusableProg = findFocusable(el, true)
 
         if (focusable && focusable.length > 0) {
-            onKeyDown = (event) => {
+            const onKeyDown = (event) => {
                 // Need to get focusable each time since it can change between key events
                 // ex. changing month in a datepicker
                 focusable = findFocusable(el)
@@ -42,13 +40,18 @@ const bind = (el, { value = true }) => {
                     firstFocusable.focus()
                 }
             }
+            // Stored per element so unbind removes this element's own handler
+            el._bTrapFocusKeyDown = onKeyDown
             el.addEventListener('keydown', onKeyDown)
         }
     }
 }
 
 const unbind = (el) => {
-    el.removeEventListener('keydown', onKeyDown)
+    if (el._bTrapFocusKeyDown) {
+        el.removeEventListener('keydown', el._bTrapFocusKeyDown)
+        delete el._bTrapFocusKeyDown
+    }
 }
 
 const directive = {
