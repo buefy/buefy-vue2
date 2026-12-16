@@ -6,8 +6,8 @@
             </div>
             <div class="media-content">
                 <h3 class="subtitle">Install Buefy via npm</h3>
-                <CodeView code="npm install buefy" lang="bash" expanded/>
-                <p class="content">Or clone the repository: <a href="https://github.com/buefy/buefy" target="_blank">https://github.com/buefy/buefy</a></p>
+                <CodeView code="npm install buefy@^0.9" lang="bash" expanded/>
+                <p class="content">Or clone the repository: <a href="https://github.com/buefy/buefy-vue2" target="_blank">https://github.com/buefy/buefy-vue2</a></p>
             </div>
         </div>
 
