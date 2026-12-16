@@ -53,6 +53,16 @@ jobs:
           report_type: test_results
           files: ./test-results/junit.xml
       - run: npm run build:lib
+      # Bundle size report. The repo uses Rollup 2, which Codecov's Rollup plugin does not
+      # support, so the bundler-independent CLI analyzes dist/ instead.
+      - name: Upload bundle analysis to Codecov
+        if: matrix.node-version == 24
+        continue-on-error: true
+        env:
+          CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
+        run: |
+          if [ -z "$CODECOV_TOKEN" ]; then echo "No CODECOV_TOKEN (e.g. a fork PR); skipping."; exit 0; fi
+          npx --yes @codecov/bundle-analyzer@2.0.1 ./dist --bundle-name=buefy-vue2 --upload-token="$CODECOV_TOKEN"
       - name: Upload coverage reports to Codecov
         if: matrix.node-version == 24
         uses: codecov/codecov-action@v7
