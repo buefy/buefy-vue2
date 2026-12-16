@@ -38,7 +38,7 @@
                 <p class="title">NPM or Yarn <em>(recommended)</em></p>
                 <p class="subtitle is-spaced">After creating a project with vue-cli or custom-made (usually Webpack)</p>
                 <p class="title is-4">Installation</p>
-                <CodeView code="npm install buefy@^0.9" lang="bash" expanded/>
+                <CodeView code="npm install buefy@0.x" lang="bash" expanded/>
 
                 <hr>
 

@@ -39,7 +39,7 @@ You need [Vue.js](https://vuejs.org/) **version 2.6+**. (For `Vue 3` support, se
 ### 1 Install via npm
 
 ```bash
-npm install buefy@^0.9
+npm install buefy@0.x
 ```
 
 > `npm install buefy` without a version installs Buefy for Vue 3 ([buefy/buefy](https://github.com/buefy/buefy)).

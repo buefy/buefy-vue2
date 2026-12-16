@@ -3,7 +3,7 @@
 ## 0.9.30
 
 > [!NOTE]
-> Buefy for Vue 2 is now released from [buefy/buefy-vue2](https://github.com/buefy/buefy-vue2). Install it by version: `npm install buefy@^0.9`. Plain `npm install buefy` installs Buefy for Vue 3.
+> Buefy for Vue 2 is now released from [buefy/buefy-vue2](https://github.com/buefy/buefy-vue2). Install it by version: `npm install buefy@0.x`. Plain `npm install buefy` installs Buefy for Vue 3.
 
 ### Fixes
 
