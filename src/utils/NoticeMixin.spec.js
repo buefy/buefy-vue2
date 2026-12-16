@@ -49,3 +49,44 @@ describe('NoticeMixin', () => {
         expect(wrapper.vm.isActive).toBeFalsy()
     })
 })
+
+describe('NoticeMixin pause', () => {
+    const { pause } = NoticeMixin.methods
+
+    it('freezes only its own notification progress bar', () => {
+        const clearDurationProgress = jest.fn()
+        const notice = {
+            pauseOnHover: true,
+            indefinite: false,
+            isPaused: false,
+            $refs: { notification: { clearDurationProgress } }
+        }
+
+        pause.call(notice)
+
+        expect(notice.isPaused).toBe(true)
+        expect(clearDurationProgress).toHaveBeenCalledTimes(1)
+    })
+
+    it('works for notices without a progress bar (toast, snackbar)', () => {
+        const notice = { pauseOnHover: true, indefinite: false, isPaused: false, $refs: {} }
+
+        expect(() => pause.call(notice)).not.toThrow()
+        expect(notice.isPaused).toBe(true)
+    })
+
+    it('does nothing without pause-on-hover', () => {
+        const clearDurationProgress = jest.fn()
+        const notice = {
+            pauseOnHover: false,
+            indefinite: false,
+            isPaused: false,
+            $refs: { notification: { clearDurationProgress } }
+        }
+
+        pause.call(notice)
+
+        expect(notice.isPaused).toBe(false)
+        expect(clearDurationProgress).not.toHaveBeenCalled()
+    })
+})
