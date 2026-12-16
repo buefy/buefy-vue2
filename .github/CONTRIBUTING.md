@@ -181,7 +181,7 @@ Publishing to npm happens automatically via the `Publish buefy to NPM` GitHub Ac
 
 The workflow runs in the `npm-publish` environment: a required reviewer must approve each run in the Actions tab before it publishes, and the environment only accepts runs from `main` or `v*` tags.
 
-Releases are published under the **`vue2` npm dist-tag**, not `latest`. `buefy@latest` is the Vue 3 line, so Vue 2 users install with `npm install buefy@vue2` (or a pinned `buefy@^0.9`).
+Releases are published under the `vue2` npm dist-tag, not `latest`, so a 0.x release never replaces `buefy@latest` (the Vue 3 line). Vue 2 users install by version: `npm install buefy@0.x`.
 
 To cut a release:
 
