@@ -121,8 +121,10 @@ export default {
                  * Runs every one second to set the duration passed before
                  * the alert will auto close to show it in the progress bar (Remaining Time)
                  */
-                this.$buefy.globalNoticeInterval = setInterval(() => {
-                    if (this.remainingTime !== 0) {
+                this.clearDurationProgress()
+                // Kept per instance: a shared id would be overwritten by other notices
+                this.progressInterval = setInterval(() => {
+                    if (this.remainingTime > 0) {
                         this.remainingTime -= 1
                     } else {
                         this.resetDurationProgress()
@@ -130,17 +132,25 @@ export default {
                 }, 1000)
             }
         },
+        clearDurationProgress() {
+            clearInterval(this.progressInterval)
+            this.progressInterval = null
+        },
         resetDurationProgress() {
             /**
              * Wait until the component get closed and then reset
              **/
             setTimeout(() => {
                 this.remainingTime = this.duration / 1000
-                clearInterval(this.$buefy.globalNoticeInterval)
+                this.clearDurationProgress()
             }, 100)
         }
     },
     mounted() {
         this.setAutoClose()
+    },
+    beforeDestroy() {
+        clearTimeout(this.timer)
+        this.clearDurationProgress()
     }
 }
