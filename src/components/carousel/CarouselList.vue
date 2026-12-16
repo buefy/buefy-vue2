@@ -264,7 +264,11 @@ export default {
             }
         },
         dragEnd() {
-            if (!this.dragging && !this.hold) return
+            if (!this.dragging && !this.hold) {
+                // e.g. an as-indicator click already reset the drag state: still clean up
+                this.removeDragListeners()
+                return
+            }
             if (this.hold) {
                 const signCheck = sign(this.delta)
                 const results = Math.round(Math.abs(this.delta / this.itemWidth) + 0.15)// Hack
@@ -272,8 +276,17 @@ export default {
             }
             this.delta = 0
             this.dragX = false
-            window.removeEventListener(this.touch ? 'touchmove' : 'mousemove', this.dragMove)
-            window.removeEventListener(this.touch ? 'touchend' : 'mouseup', this.dragEnd)
+            this.removeDragListeners()
+        },
+        removeDragListeners(all = false) {
+            if (all || this.touch) {
+                window.removeEventListener('touchmove', this.dragMove)
+                window.removeEventListener('touchend', this.dragEnd)
+            }
+            if (all || !this.touch) {
+                window.removeEventListener('mousemove', this.dragMove)
+                window.removeEventListener('mouseup', this.dragEnd)
+            }
         },
         refresh() {
             this.$nextTick(() => {
@@ -307,6 +320,7 @@ export default {
             document.removeEventListener('transitionend', this.refresh)
             document.removeEventListener('transitionstart', this.refresh)
             this.dragEnd()
+            this.removeDragListeners(true)
         }
     }
 }

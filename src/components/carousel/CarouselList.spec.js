@@ -175,3 +175,26 @@ describe('BCarouselList', () => {
         expect(wrapper.vm.translation).toBe(-100)
     })
 })
+
+describe('BCarouselList as-indicator', () => {
+    it('removes the window drag listeners after an indicator click', () => {
+        const removeSpy = jest.spyOn(window, 'removeEventListener')
+        const list = shallowMount(BCarouselList, {
+            propsData: { data, asIndicator: true }
+        })
+        const { dragMove, dragEnd } = list.vm
+
+        // press on the list, then release on an item: the item handles it as an indicator click
+        list.find('.carousel-list').trigger('mousedown')
+        list.vm.checkAsIndicator(0, { clientX: undefined, preventDefault() {} })
+        // the release then bubbles to the window listener
+        dragEnd()
+        list.destroy()
+
+        const removed = (event, fn) =>
+            removeSpy.mock.calls.some(([e, cb]) => e === event && cb === fn)
+        expect(removed('mousemove', dragMove)).toBe(true)
+        expect(removed('mouseup', dragEnd)).toBe(true)
+        removeSpy.mockRestore()
+    })
+})
