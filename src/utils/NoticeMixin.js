@@ -83,7 +83,11 @@ export default {
         pause() {
             if (this.pauseOnHover && !this.indefinite) {
                 this.isPaused = true
-                clearInterval(this.$buefy.globalNoticeInterval)
+                // Freeze this notice's own progress bar (NotificationNotice wraps a BNotification)
+                const notification = this.$refs.notification
+                if (notification && notification.clearDurationProgress) {
+                    notification.clearDurationProgress()
+                }
             }
         },
         removePause() {
