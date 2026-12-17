@@ -1,5 +1,14 @@
 # Buefy Changelog
 
+## 0.9.31
+
+### Fixes
+
+* Fix [#51](https://github.com/buefy/buefy-vue2/issues/51) `v-click-outside` - unbound elements were never removed from the directive's instance list (memory leak)
+* Fix [#53](https://github.com/buefy/buefy-vue2/issues/53) `Notification` / `Message` - the progress-bar interval kept running after close or destroy, and pausing one notice stopped another's progress (memory leak)
+* Fix [#55](https://github.com/buefy/buefy-vue2/issues/55) `CarouselList` - window drag listeners were left behind after an indicator click (memory leak)
+* Fix [#57](https://github.com/buefy/buefy-vue2/issues/57) `v-trap-focus` - unbind removed the wrong element's keydown handler (memory leak)
+
 ## 0.9.30
 
 > [!NOTE]
