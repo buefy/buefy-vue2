@@ -446,7 +446,8 @@ export default {
             document.removeEventListener('click', this.clickedOutside)
             document.removeEventListener('keyup', this.keyPress)
         }
-        if (this.appendToBody) {
+        // Check the element itself: append-to-body may have changed since mount
+        if (this.$data._bodyEl) {
             removeElement(this.$data._bodyEl)
         }
         clearTimeout(this.timeOutID)
