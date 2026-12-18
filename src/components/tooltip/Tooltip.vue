@@ -328,7 +328,8 @@ export default {
         if (this.resizeObserver != null) {
             this.resizeObserver.disconnect()
         }
-        if (this.appendToBody) {
+        // Check the element itself: append-to-body may have changed since mount
+        if (this.$data._bodyEl) {
             removeElement(this.$data._bodyEl)
         }
         if (this.controller != null) {
