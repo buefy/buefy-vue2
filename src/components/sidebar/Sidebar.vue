@@ -235,6 +235,8 @@ export default {
         onHover() {
             if (this.delay) {
                 this.hasLeaved = false
+                // Restart the delay rather than stacking timers
+                clearTimeout(this.timer)
                 this.timer = setTimeout(() => {
                     if (!this.hasLeaved) {
                         this.isDelayOver = true
@@ -247,6 +249,7 @@ export default {
         },
         onHoverLeave() {
             this.hasLeaved = true
+            clearTimeout(this.timer)
             this.timer = null
             this.isDelayOver = false
         },
