@@ -11,9 +11,8 @@
             We like to think that Buefy is the javascript layer for your Bulma interface, since it doesn't require for it to be
             a sophisticated Single-Page Application.
             You can import it completely or single components on a ordinary webpage and use Vue.js as a replacement for jQuery —
-            as you can see in this
-            <a href="https://codepen.io/kikuomax/pen/mdopZKj" target="_blank">Codepen</a>
-            or any other example over the documentation.
+            see <router-link to="/documentation/start">how to get started</router-link>.
+            Most examples in this documentation can also be opened and edited in StackBlitz.
         </p>
 
         <blockquote>

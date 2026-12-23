@@ -9,7 +9,7 @@
         </div>
 
         <b-image
-            :src="require('@/assets/buefy.png')"
+            src="/static/img/buefy-logo.png"
             alt="The Buefy Logo"
             ratio="601by235"
             :rounded="rounded"
