@@ -50,6 +50,7 @@
 <script>
 import trapFocus from '../../directives/trapFocus'
 import { removeElement } from '../../utils/helpers'
+import { lockScroll, unlockScroll } from '../../utils/scrollLock'
 import config from '../../utils/config'
 
 export default {
@@ -146,7 +147,6 @@ export default {
     data() {
         return {
             isActive: this.active || false,
-            savedScrollTop: null,
             newWidth: typeof this.width === 'number'
                 ? this.width + 'px'
                 : this.width,
@@ -190,33 +190,33 @@ export default {
         handleScroll() {
             if (typeof window === 'undefined') return
 
-            if (this.scroll === 'clip') {
-                if (this.isActive) {
-                    document.documentElement.classList.add('is-clipped')
-                } else {
-                    document.documentElement.classList.remove('is-clipped')
-                }
-                return
-            }
-
-            this.savedScrollTop = !this.savedScrollTop
-                ? document.documentElement.scrollTop
-                : this.savedScrollTop
-
             if (this.isActive) {
-                document.body.classList.add('is-noscroll')
+                this.acquireScrollLock()
             } else {
-                document.body.classList.remove('is-noscroll')
+                this.releaseScrollLock()
             }
+        },
 
-            if (this.isActive) {
-                document.body.style.top = `-${this.savedScrollTop}px`
-                return
-            }
+        /**
+        * `_scrollLock` is the lock mode this instance holds. Deliberately not in
+        * `data`: nothing renders from it.
+        */
+        acquireScrollLock() {
+            if (this._scrollLock) return
+            const mode = this.scroll === 'clip' ? 'clip' : 'keep'
+            lockScroll(mode)
+            this._scrollLock = mode
+        },
 
-            document.documentElement.scrollTop = this.savedScrollTop
-            document.body.style.top = null
-            this.savedScrollTop = null
+        /**
+        * Release the scroll lock only if this instance holds it. The lock is
+        * shared, so the page stays locked while another overlay is open.
+        */
+        releaseScrollLock() {
+            const mode = this._scrollLock
+            if (!mode) return
+            this._scrollLock = null
+            unlockScroll(mode)
         },
 
         /**
@@ -296,14 +296,7 @@ export default {
     beforeDestroy() {
         if (typeof window !== 'undefined') {
             document.removeEventListener('keyup', this.keyPress)
-            // reset scroll
-            document.documentElement.classList.remove('is-clipped')
-            const savedScrollTop = !this.savedScrollTop
-                ? document.documentElement.scrollTop
-                : this.savedScrollTop
-            document.body.classList.remove('is-noscroll')
-            document.documentElement.scrollTop = savedScrollTop
-            document.body.style.top = null
+            this.releaseScrollLock()
         }
     }
 }

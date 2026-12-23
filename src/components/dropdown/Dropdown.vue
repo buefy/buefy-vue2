@@ -53,6 +53,7 @@
 import trapFocus from '../../directives/trapFocus'
 import config from '../../utils/config'
 import { removeElement, createAbsoluteElement, isCustomElement, toCssWidth } from '../../utils/helpers'
+import { lockScroll, unlockScroll } from '../../utils/scrollLock'
 import ProviderParentMixin from '../../utils/ProviderParentMixin'
 
 const DEFAULT_CLOSE_OPTIONS = ['escape', 'outside']
@@ -224,13 +225,23 @@ export default {
         handleScroll() {
             if (typeof window === 'undefined') return
 
-            if (this.isMobileModal) {
-                if (this.isActive) {
-                    document.documentElement.classList.add('is-clipped-touch')
-                } else {
-                    document.documentElement.classList.remove('is-clipped-touch')
-                }
+            if (this.isMobileModal && this.isActive) {
+                if (this._hasClippedTouch) return
+                lockScroll('clip-touch')
+                this._hasClippedTouch = true
+            } else {
+                this.releaseClippedTouch()
             }
+        },
+
+        /**
+         * Release is-clipped-touch only if this instance holds it. The lock is
+         * shared, so another open dropdown keeps the page locked.
+         */
+        releaseClippedTouch() {
+            if (!this._hasClippedTouch) return
+            this._hasClippedTouch = false
+            unlockScroll('clip-touch')
         },
 
         /**
@@ -442,6 +453,7 @@ export default {
         }
     },
     beforeDestroy() {
+        this.releaseClippedTouch()
         if (typeof window !== 'undefined') {
             document.removeEventListener('click', this.clickedOutside)
             document.removeEventListener('keyup', this.keyPress)
