@@ -125,18 +125,40 @@ export default {
             }
         },
 
+        /**
+         * Replaced by a queued notice: leave the page at once, and close even
+         * if indefinite or paused, so `close` is emitted and it is destroyed.
+         */
+        displace() {
+            removeElement(this.$el)
+            if (!this.isActive) return // already closing
+            this.isPaused = false
+            this.close()
+        },
+
         timeoutCallback() {
             return this.close()
         },
 
         showNotice() {
-            if (this.shouldQueue()) this.correctParent.innerHTML = ''
+            const displaced = this.shouldQueue()
+                ? Array.prototype.slice.call(this.correctParent.children)
+                : []
             this.correctParent.insertAdjacentElement('afterbegin', this.$el)
+            // Lets the notice that replaces this one find and close it
+            this.$el._buefyNotice = this
             this.isActive = true
 
             if (!this.indefinite) {
                 this.timer = setTimeout(() => this.timeoutCallback(), this.newDuration)
             }
+
+            // Only after this notice is shown: a displaced notice's `close`
+            // listener may open another queued notice, which must displace this one
+            displaced.forEach((el) => {
+                if (el._buefyNotice) el._buefyNotice.displace()
+                else removeElement(el)
+            })
         },
 
         setupContainer() {
