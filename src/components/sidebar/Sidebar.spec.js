@@ -125,4 +125,19 @@ describe('BSidebar', () => {
         expect(document.removeEventListener).toBeCalledWith('click', expect.any(Function))
         expect(document.removeEventListener).toBeCalledWith('keyup', expect.any(Function))
     })
+
+    it('restarts the expand delay when hovered again', () => {
+        jest.useFakeTimers()
+        wrapper.setProps({ delay: 500 })
+        wrapper.vm.onHover()
+        jest.advanceTimersByTime(400)
+        wrapper.vm.onHoverLeave()
+        wrapper.vm.onHover()
+        jest.advanceTimersByTime(400)
+        expect(wrapper.vm.isDelayOver).toBe(false)
+
+        jest.advanceTimersByTime(100)
+        expect(wrapper.vm.isDelayOver).toBe(true)
+        jest.useRealTimers()
+    })
 })
