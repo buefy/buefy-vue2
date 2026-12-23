@@ -12,8 +12,8 @@
             v-if="code && component"
             class="example"
             :class="{ 'is-vertical': vertical }">
-            <div class="button-container">
-                <CodepenEdit :code="code" :title="title"/>
+            <div v-if="!hideStackBlitz" class="button-container">
+                <StackBlitzEdit :code="code" :title="title"/>
             </div>
             <div class="example-component" :class="{ 'is-paddingless': paddingless }">
                 <component :is="component"/>
@@ -21,7 +21,6 @@
             <CodeView
                 :code="code"
                 bordered
-                codepen
             />
         </div>
         <hr class="is-medium">
@@ -29,17 +28,19 @@
 </template>
 
 <script>
-import CodepenEdit from './CodepenEdit'
+import StackBlitzEdit from './StackBlitzEdit'
 
 export default {
     components: {
-        CodepenEdit
+        StackBlitzEdit
     },
     props: {
         component: [Object, Function],
         code: String,
         title: String,
         paddingless: Boolean,
+        // For examples that need more than their own code to run
+        hideStackBlitz: Boolean,
         vertical: Boolean
     },
     computed: {

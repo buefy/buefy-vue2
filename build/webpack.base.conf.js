@@ -24,6 +24,8 @@ module.exports = {
     extensions: ['.js', '.vue', '.json'],
     alias: {
       'vue$': 'vue/dist/vue.esm.js',
+      // Examples import from the package name, like user code
+      'buefy$': resolve('src/index.js'),
       '@': resolve('docs'),
       '@components': resolve('src/components'),
       '@utils': resolve('src/utils')
