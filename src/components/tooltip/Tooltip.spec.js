@@ -51,4 +51,30 @@ describe('BTooltip', () => {
         expect(onFocus).toHaveBeenCalled()
         expect(open).toHaveBeenCalled()
     })
+
+    describe('open and close delays', () => {
+        beforeEach(() => jest.useFakeTimers())
+        afterEach(() => jest.useRealTimers())
+
+        it('does not open after closing when open was requested twice', () => {
+            wrapper.setProps({ delay: 500, triggers: ['hover', 'focus'] })
+            wrapper.vm.onHover()
+            wrapper.vm.onFocus()
+            wrapper.vm.close()
+            jest.advanceTimersByTime(500)
+
+            expect(wrapper.vm.isActive).toBe(false)
+        })
+
+        it('stays open when reopened during the close delay', () => {
+            wrapper.setProps({ closeDelay: 500 })
+            wrapper.vm.onHover()
+            wrapper.vm.close()
+            jest.advanceTimersByTime(100)
+            wrapper.vm.onHover()
+            jest.advanceTimersByTime(500)
+
+            expect(wrapper.vm.isActive).toBe(true)
+        })
+    })
 })

@@ -27,6 +27,7 @@ export default {
         close() {
             if (!this.isPaused) {
                 clearTimeout(this.timer)
+                this.isActive = false
                 this.$refs.notification.isActive = false
                 this.$emit('close')
 

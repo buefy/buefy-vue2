@@ -30,6 +30,7 @@
 <script>
 import config from '../../utils/config'
 import { removeElement } from '../../utils/helpers'
+import { lockScroll, unlockScroll } from '../../utils/scrollLock'
 
 export default {
     name: 'BSidebar',
@@ -94,7 +95,6 @@ export default {
             isDelayOver: false,
             transitionName: null,
             animating: true,
-            savedScrollTop: null,
             hasLeaved: false
         }
     },
@@ -204,37 +204,39 @@ export default {
         handleScroll() {
             if (typeof window === 'undefined') return
 
-            if (this.scroll === 'clip') {
-                if (this.open) {
-                    document.documentElement.classList.add('is-clipped')
-                } else {
-                    document.documentElement.classList.remove('is-clipped')
-                }
-                return
-            }
-
-            this.savedScrollTop = !this.savedScrollTop
-                ? document.documentElement.scrollTop
-                : this.savedScrollTop
-
             if (this.open) {
-                document.body.classList.add('is-noscroll')
+                this.acquireScrollLock()
             } else {
-                document.body.classList.remove('is-noscroll')
+                this.releaseScrollLock()
             }
+        },
 
-            if (this.open) {
-                document.body.style.top = `-${this.savedScrollTop}px`
-                return
-            }
+        /**
+        * `_scrollLock` is the lock mode this instance holds. Deliberately not in
+        * `data`: nothing renders from it.
+        */
+        acquireScrollLock() {
+            if (this._scrollLock) return
+            const mode = this.scroll === 'clip' ? 'clip' : 'keep'
+            lockScroll(mode)
+            this._scrollLock = mode
+        },
 
-            document.documentElement.scrollTop = this.savedScrollTop
-            document.body.style.top = null
-            this.savedScrollTop = null
+        /**
+        * Release the scroll lock only if this instance holds it. The lock is
+        * shared, so the page stays locked while another overlay is open.
+        */
+        releaseScrollLock() {
+            const mode = this._scrollLock
+            if (!mode) return
+            this._scrollLock = null
+            unlockScroll(mode)
         },
         onHover() {
             if (this.delay) {
                 this.hasLeaved = false
+                // Restart the delay rather than stacking timers
+                clearTimeout(this.timer)
                 this.timer = setTimeout(() => {
                     if (!this.hasLeaved) {
                         this.isDelayOver = true
@@ -247,6 +249,7 @@ export default {
         },
         onHoverLeave() {
             this.hasLeaved = true
+            clearTimeout(this.timer)
             this.timer = null
             this.isDelayOver = false
         },
@@ -281,16 +284,7 @@ export default {
         if (typeof window !== 'undefined') {
             document.removeEventListener('keyup', this.keyPress)
             document.removeEventListener('click', this.clickedOutside)
-            if (this.overlay) {
-                // reset scroll
-                document.documentElement.classList.remove('is-clipped')
-                const savedScrollTop = !this.savedScrollTop
-                    ? document.documentElement.scrollTop
-                    : this.savedScrollTop
-                document.body.classList.remove('is-noscroll')
-                document.documentElement.scrollTop = savedScrollTop
-                document.body.style.top = null
-            }
+            this.releaseScrollLock()
         }
         if (this.isFixed) {
             removeElement(this.$el)
