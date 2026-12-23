@@ -1,5 +1,20 @@
 # Buefy Changelog
 
+## 0.9.31
+
+### Fixes
+
+* Fix [#51](https://github.com/buefy/buefy-vue2/issues/51) `v-click-outside` - unbound elements were never removed from the directive's instance list (memory leak)
+* Fix [#53](https://github.com/buefy/buefy-vue2/issues/53) `Notification` / `Message` - the progress-bar interval kept running after close or destroy, and pausing one notice stopped another's progress (memory leak)
+* Fix [#55](https://github.com/buefy/buefy-vue2/issues/55) `CarouselList` - window drag listeners were left behind after an indicator click (memory leak)
+* Fix [#57](https://github.com/buefy/buefy-vue2/issues/57) `v-trap-focus` - unbind removed the wrong element's keydown handler (memory leak)
+* Fix [#60](https://github.com/buefy/buefy-vue2/issues/60) `Autocomplete`, `Dropdown` and `Tooltip` - body elements and the resize listener were left behind when `append-to-body` or `dropdown-position` changed after mount
+* Fix [#62](https://github.com/buefy/buefy-vue2/pull/62) `Modal`, `Sidebar` and `Dropdown` - the page could scroll behind an open overlay after another one was closed or destroyed. The scroll lock is now shared and released with the last open overlay.
+* Fix [#63](https://github.com/buefy/buefy-vue2/pull/63) `Toast`, `Snackbar` and `Notification` - an `indefinite` or paused notice replaced by a queued one never emitted `close` and was never destroyed. A replaced notice now emits `close` as soon as it is replaced, instead of when its duration ends.
+* Fix [#64](https://github.com/buefy/buefy-vue2/pull/64) `CarouselList` - most `as-indicator` clicks were ignored with `has-drag` off, and a cancelled touch did not end the drag. Presses longer than 2 seconds no longer count as clicks.
+* Fix [#65](https://github.com/buefy/buefy-vue2/pull/65) `Tooltip` and `Sidebar` - repeated hovers stacked `delay` timers, and a tooltip hovered again during its `close-delay` still closed
+* Fix [#66](https://github.com/buefy/buefy-vue2/pull/66) `Dialog` - closing a dialog right after opening it threw an error
+
 ## 0.9.30
 
 > [!NOTE]
