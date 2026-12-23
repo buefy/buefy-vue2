@@ -1,3 +1,4 @@
+import Vue from 'vue'
 import { shallowMount } from '@vue/test-utils'
 import BDialog from '@components/dialog/Dialog'
 import config, {setOptions} from '@utils/config'
@@ -122,5 +123,17 @@ describe('BDialog', () => {
         wrapper.vm.confirm()
         expect(wrapper.vm.isActive).toBeTruthy()
         expect(wrapper.vm.onConfirm).toHaveBeenCalled()
+    })
+
+    it('can be closed right after it opens', async () => {
+        const { errorHandler } = Vue.config
+        const onError = Vue.config.errorHandler = jest.fn()
+        const Dialog = Vue.extend(BDialog)
+        const dialog = new Dialog({ el: document.createElement('div') })
+        dialog.close()
+        await dialog.$nextTick()
+        Vue.config.errorHandler = errorHandler
+
+        expect(onError).not.toHaveBeenCalled()
     })
 })

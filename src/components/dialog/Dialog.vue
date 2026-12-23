@@ -267,6 +267,8 @@ export default {
         }
 
         this.$nextTick(() => {
+            // Closed before it was rendered: there is nothing to focus
+            if (!this.isActive) return
             // Handle which element receives focus
             if (this.hasInput) {
                 this.$refs.input.focus()
