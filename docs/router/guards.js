@@ -1,9 +1,10 @@
 import Vue from 'vue'
+import { htmlToText } from '../utils'
 
 export const afterEachGlobal = (to, from) => {
     const title = to.meta.path === '/' ? to.meta.title : `${to.meta.title} | Buefy`
     const url = `https://buefy.org${to.meta.path}`
-    const description = to.meta.subtitle.replace(/<(.|\n)*?>/g, '')
+    const description = htmlToText(to.meta.subtitle)
     const updates = [
         { tag: 'meta[name="twitter:title"]', value: title },
         { tag: 'meta[property="og:title"]', value: title },

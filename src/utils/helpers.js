@@ -265,15 +265,9 @@ export function matchWithGroups(pattern, str) {
         // get the pattern as a string
         .toString()
         // suss out the groups
-        .match(/<(.+?)>/g)
+        .match(/<[^<>]+>/g)
         // remove the braces
-        .map((group) => {
-            const groupMatches = group.match(/<(.+)>/)
-            if (!groupMatches || groupMatches.length <= 0) {
-                return null
-            }
-            return group.match(/<(.+)>/)[1]
-        })
+        .map((group) => group.slice(1, -1))
         // create an object with a property for each group having the group's match as the value
         .reduce((acc, curr, index, arr) => {
             if (matches && matches.length > index) {
