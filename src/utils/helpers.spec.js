@@ -1,4 +1,4 @@
-import { getValueByPath, indexOf, merge, escapeRegExpChars, removeElement } from './helpers'
+import { getValueByPath, indexOf, merge, escapeRegExpChars, removeElement, matchWithGroups } from './helpers'
 
 describe('helpers', () => {
     describe('getValueByPath', () => {
@@ -141,6 +141,22 @@ describe('helpers', () => {
 
             removeElement(elm)
             expect(elm.parentNode.removeChild).toHaveBeenCalled()
+        })
+    })
+
+    describe('matchWithGroups', () => {
+        const pattern = '((?!=<month>)\\d+)/((?!=<day>)\\d+)/((?!=<year>)\\d+)'
+
+        it('returns the value of each named group', () => {
+            expect(matchWithGroups(pattern, '12/25/2000'))
+                .toEqual({ month: '12', day: '25', year: '2000' })
+            expect(matchWithGroups(new RegExp(pattern), '12/25/2000'))
+                .toEqual({ month: '12', day: '25', year: '2000' })
+        })
+
+        it('returns null for each group when the string does not match', () => {
+            expect(matchWithGroups(pattern, 'nope'))
+                .toEqual({ month: null, day: null, year: null })
         })
     })
 })

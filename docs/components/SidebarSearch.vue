@@ -89,7 +89,7 @@
                                     tabindex="-1"
                                 >
                                     <p v-html="highlightTerm(result.title)" class="is-size-6" />
-                                    <p class="is-size-7">{{ stripTags(result.subtitle) }}</p>
+                                    <p class="is-size-7">{{ htmlToText(result.subtitle) }}</p>
                                 </div>
                             </div>
                         </template>
@@ -129,6 +129,7 @@
 <script>
 import routes from '@/data/routes'
 import menu from '@/data/menu'
+import { htmlToText } from '@/utils'
 
 export default {
     data() {
@@ -309,9 +310,7 @@ export default {
                 '<em class="has-text-primary">$1</em>'
             )
         },
-        stripTags(str) {
-            return str.replace(/<[^>]*>/g, '')
-        }
+        htmlToText
     },
     mounted() {
         window.addEventListener('keydown', this.shortcutHandler)

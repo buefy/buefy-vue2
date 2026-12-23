@@ -10,6 +10,20 @@ describe('Color', () => {
         expect(() => Color.parse('#1234567')).toThrow()
         expect(() => Color.parse('#123456789')).toThrow()
     })
+    it('parse every alpha notation', () => {
+        const alphaOf = (alpha) => Color.parse(`rgba(1, 2, 3, ${alpha})`).alpha
+        expect(alphaOf('1')).toBe(255)
+        expect(alphaOf('0.5')).toBe(alphaOf('.5'))
+        expect(alphaOf('00.50')).toBe(alphaOf('.5'))
+        expect(() => alphaOf('1.')).toThrow()
+        expect(() => alphaOf('.')).toThrow()
+        expect(() => alphaOf('0.5.5')).toThrow()
+    })
+    it('rejects a very long invalid alpha quickly', () => {
+        const start = Date.now()
+        expect(() => Color.parse('rgb(0,0,0,' + '0'.repeat(100000))).toThrow()
+        expect(Date.now() - start).toBeLessThan(1000)
+    })
     it('parse named color', () => {
         const lime = Color.parse('lime')
         const transparent = Color.parse('transparent')
