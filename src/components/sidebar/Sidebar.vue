@@ -204,7 +204,7 @@ export default {
         handleScroll() {
             if (typeof window === 'undefined') return
 
-            if (this.open) {
+            if (this.open && !this._isDeactivated) {
                 this.acquireScrollLock()
             } else {
                 this.releaseScrollLock()
@@ -279,6 +279,19 @@ export default {
         if (this.overlay && this.open) {
             this.handleScroll()
         }
+    },
+    activated() {
+        this._isDeactivated = false
+        if (this.overlay) {
+            this.handleScroll()
+        }
+    },
+    deactivated() {
+        // Hidden with its <keep-alive> page, so the page must scroll again.
+        // A fixed sidebar is in the body and stays visible.
+        if (this.isFixed) return
+        this._isDeactivated = true
+        this.releaseScrollLock()
     },
     beforeDestroy() {
         if (typeof window !== 'undefined') {
