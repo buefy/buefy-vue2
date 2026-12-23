@@ -719,7 +719,8 @@ export default {
     beforeDestroy() {
         if (typeof window !== 'undefined') {
             document.removeEventListener('click', this.clickedOutside)
-            if (this.dropdownPosition === 'auto') { window.removeEventListener('resize', this.calcDropdownInViewportVertical) }
+            // Unconditional: dropdown-position may have changed since the listener was added
+            window.removeEventListener('resize', this.calcDropdownInViewportVertical)
         }
         if (this.checkInfiniteScroll &&
             this.$refs.dropdown && this.$refs.dropdown.querySelector('.dropdown-content')
@@ -727,7 +728,8 @@ export default {
             const list = this.$refs.dropdown.querySelector('.dropdown-content')
             list.removeEventListener('scroll', this.checkIfReachedTheEndOfScroll)
         }
-        if (this.appendToBody) {
+        // Check the element itself: append-to-body may have changed since mount
+        if (this.$data._bodyEl) {
             removeElement(this.$data._bodyEl)
         }
         clearTimeout(this.timeOutID)
