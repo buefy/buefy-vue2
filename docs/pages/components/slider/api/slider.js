@@ -118,7 +118,7 @@ export default [
             },
             {
                 name: '<code>aria-label</code>',
-                description: 'Accessibility label for the thumbs',
+                description: 'Accessibility label for the thumbs. Pass an array to name the two thumbs of a range separately. By default, the label of the surrounding Field is used',
                 type: 'String, Array',
                 values: '—',
                 default: '—'

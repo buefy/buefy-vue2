@@ -35,6 +35,7 @@
             <b-progress
                 v-if="autoClose && progressBar"
                 class="auto-close-progress"
+                aria-hidden="true"
                 :value="remainingTime - 1"
                 :max="duration / 1000 - 1"
                 :type="type"

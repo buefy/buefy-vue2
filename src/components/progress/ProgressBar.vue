@@ -3,6 +3,7 @@
         class="progress-bar"
         :class="newType"
         role="progressbar"
+        :aria-label="ariaLabel || parent.accessibleLabel"
         :aria-valuenow="value"
         :aria-valuemax="parent.max"
         aria-valuemin="0"
@@ -34,7 +35,8 @@ export default {
         showValue: {
             type: Boolean,
             default: false
-        }
+        },
+        ariaLabel: String
     },
     computed: {
         newType() {
