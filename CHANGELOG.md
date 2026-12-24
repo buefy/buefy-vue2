@@ -1,5 +1,27 @@
 # Buefy Changelog
 
+## 0.9.33
+
+This release improves screen reader and keyboard support. The new default labels are in English: set the label props if your site uses another language. Snapshot tests that render these components may show the new attributes.
+
+### Fixes
+
+* Fix [#83](https://github.com/buefy/buefy-vue2/pull/83) `Dropdown` and inline `Datepicker`, `Datetimepicker`, `Timepicker`, `Clockpicker` and `Colorpicker` - the visible menu was hidden from screen readers when it was inline or opened by hovering
+* Fix [#78](https://github.com/buefy/buefy-vue2/pull/78) `Numberinput` - the minus and plus buttons had no name for screen readers. `aria-minus-label` and `aria-plus-label` now default to "Decrease" and "Increase".
+* Fix [#79](https://github.com/buefy/buefy-vue2/pull/79) `Tag`, `Taginput`, `Message`, `Notification` and `Modal` - the close buttons had no name for screen readers. `aria-close-label` now defaults to "Remove" for tags and "Close" for messages and notifications, and `close-button-aria-label` of modals to "Close".
+* Fix [#82](https://github.com/buefy/buefy-vue2/pull/82) `Pagination`, `Table` and `Steps` - the previous and next buttons had no name for screen readers. `aria-previous-label` and `aria-next-label` now default to "Previous page" and "Next page", or "Previous step" and "Next step" for steps.
+* Fix [#83](https://github.com/buefy/buefy-vue2/pull/83) `Datepicker` and `Datetimepicker` - the previous and next buttons had no name for screen readers. They are now named "Previous month" and "Next month", or "Previous year" and "Next year" with `type="month"`.
+* Fix [#80](https://github.com/buefy/buefy-vue2/pull/80) `Tag` - Enter and Space did nothing on the delete button
+* Fix [#82](https://github.com/buefy/buefy-vue2/pull/82) and [#83](https://github.com/buefy/buefy-vue2/pull/83) `Steps` - the previous and next buttons and the clickable step headings could not be used with the keyboard
+* Fix [#83](https://github.com/buefy/buefy-vue2/pull/83) `Pagination` - Space scrolled the page instead of activating the focused link
+
+### Documentation
+
+* [#73](https://github.com/buefy/buefy-vue2/pull/73) The example window has a new design, and shows the example and its code side by side on large screens
+* [#74](https://github.com/buefy/buefy-vue2/pull/74) and [#75](https://github.com/buefy/buefy-vue2/pull/75) New theme customizer that previews Sass variables live and generates the Sass to copy
+* [#76](https://github.com/buefy/buefy-vue2/pull/76) Removed Google Analytics from the documentation site
+* [#81](https://github.com/buefy/buefy-vue2/pull/81) The sidebar has the same order and style as the Buefy for Vue 3 docs
+
 ## 0.9.32
 
 ### Fixes
