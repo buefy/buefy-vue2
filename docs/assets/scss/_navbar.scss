@@ -19,17 +19,6 @@
         @include unselectable;
     }
 
-    // Buefy hides boxed dropdowns until they are hovered. On touch screens the
-    // links are part of the menu, and on desktop the keyboard opens it too.
-    @include touch {
-        .navbar-dropdown.is-boxed {
-            visibility: visible;
-        }
-    }
-    .is-hoverable:focus-within .navbar-dropdown.is-boxed {
-        visibility: visible;
-    }
-
     .navbar-dropdown {
         .navbar-item {
             display: flex;
