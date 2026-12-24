@@ -118,4 +118,59 @@ describe('BTabs', () => {
         }).find(BTabs)
         expect(wrapper.html()).toMatchSnapshot()
     })
+
+    describe('keyboard', () => {
+        const mountTabs = (attrs = '') => {
+            wrapper = mount({
+                template: `
+                    <BTabs value="first" ${attrs}>
+                        <BTabItem value="first" label="First"/>
+                        <BTabItem value="disabled" label="Disabled" disabled/>
+                        <BTabItem value="hidden" label="Hidden" :visible="false"/>
+                        <BTabItem value="last" label="Last"/>
+                    </BTabs>`,
+                components: { BTabs, BTabItem }
+            }, { attachToDocument: true })
+            document.getElementById('first-label').focus()
+        }
+        const press = (key) => {
+            const event = new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true })
+            document.activeElement.dispatchEvent(event)
+            return event
+        }
+
+        afterEach(() => wrapper.destroy())
+
+        it.each([
+            ['', 'ArrowRight', 'ArrowLeft', 'ArrowDown'],
+            ['vertical', 'ArrowDown', 'ArrowUp', 'ArrowRight']
+        ])('moves the focus with the arrow keys (%s)', (attrs, next, previous, other) => {
+            mountTabs(attrs)
+
+            // Skips the disabled and the hidden tab
+            expect(press(next).defaultPrevented).toBe(true)
+            expect(document.activeElement.id).toBe('last-label')
+            press(previous)
+            expect(document.activeElement.id).toBe('first-label')
+
+            // Wraps around at both ends
+            press(previous)
+            expect(document.activeElement.id).toBe('last-label')
+            press(next)
+            expect(document.activeElement.id).toBe('first-label')
+
+            // Leaves the arrow keys of the other direction to the browser
+            expect(press(other).defaultPrevented).toBe(false)
+            expect(document.activeElement.id).toBe('first-label')
+        })
+
+        it.each(['Enter', ' '])('opens the focused tab with "%s"', (key) => {
+            mountTabs()
+            press('ArrowRight')
+            expect(wrapper.find(BTabs).emitted().input).toBeUndefined()
+
+            expect(press(key).defaultPrevented).toBe(true)
+            expect(wrapper.find(BTabs).emitted().input).toEqual([['last']])
+        })
+    })
 })
