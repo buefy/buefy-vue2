@@ -76,6 +76,25 @@ describe('BTabs', () => {
         expect(wrapper.vm.activeId).toBe('tab1')
     })
 
+    it.each(['Enter', ' '])('opens a tab with a custom header with "%s"', async (key) => {
+        wrapper = mount({
+            template: `
+                <BTabs value="tab1">
+                    <BTabItem value="tab1"/>
+                    <BTabItem value="tab2"><template #header>Custom</template></BTabItem>
+                </BTabs>`,
+            components: { BTabs, BTabItem }
+        }).find(BTabs)
+        // The sync mode of the test utils misses the update after the tab items are registered
+        wrapper.vm.$forceUpdate()
+        await wrapper.vm.$nextTick()
+        const header = wrapper.find('#tab2-label')
+        expect(header.text()).toBe('Custom')
+        header.trigger('keydown', { key })
+
+        expect(wrapper.emitted().input).toEqual([['tab2']])
+    })
+
     it('finds the children in descendants', () => {
         const testCmp = {
             template: `
