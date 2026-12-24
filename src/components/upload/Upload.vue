@@ -170,8 +170,8 @@ export default {
                     } else if (type === '*' || type === '*/*') {
                         valid = true
                     } else {
-                        // check mime type, where `+` is a literal, e.g. image/svg+xml
-                        if (file.type.match(type.replace(/\+/g, '\\+'))) {
+                        // check mime type, literally first: image/svg+xml does not match itself
+                        if (file.type === type || file.type.match(type)) {
                             valid = true
                         }
                     }
