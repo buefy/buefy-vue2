@@ -13,7 +13,7 @@ const compile = (source) => sass.compileString(source, {
 
 // jsdom does not compute CSS, so check the compiled selectors instead
 describe('navbar styles', () => {
-    // Rules about the visibility of boxed dropdowns, as [media query, selectors, visibility]
+    // Rules about the visibility of dropdowns, as [media query, selectors, visibility]
     const getRules = (css) => {
         const rules = []
         let media = ''
@@ -27,7 +27,7 @@ describe('navbar styles', () => {
             const start = offset + match.length
             const body = css.slice(start, css.indexOf('}', start))
             const visibility = /visibility: (\w+)/.exec(body)
-            if (visibility && text.indexOf('.is-boxed') >= 0) {
+            if (visibility && text.indexOf('.navbar-dropdown') >= 0) {
                 rules.push([media, text.split(',').map((s) => s.trim()), visibility[1]])
             }
             // The rule is the last one of its media query
@@ -37,16 +37,19 @@ describe('navbar styles', () => {
     }
 
     const getExpected = (media) => [
-        [media, ['.navbar .navbar-dropdown.is-boxed'], 'hidden'],
         [media, [
-            '.navbar .navbar-item.has-dropdown.is-active .is-boxed',
-            '.navbar .navbar-item.has-dropdown.is-hoverable:focus .is-boxed',
-            '.navbar .navbar-item.has-dropdown.is-hoverable:focus-within .is-boxed',
-            '.navbar .navbar-item.has-dropdown.is-hoverable:hover .is-boxed'
+            '.navbar.is-spaced .navbar-dropdown',
+            '.navbar .navbar-dropdown.is-boxed'
+        ], 'hidden'],
+        [media, [
+            '.navbar .navbar-item.has-dropdown.is-active .navbar-dropdown',
+            '.navbar .navbar-item.has-dropdown.is-hoverable:focus .navbar-dropdown',
+            '.navbar .navbar-item.has-dropdown.is-hoverable:focus-within .navbar-dropdown',
+            '.navbar .navbar-item.has-dropdown.is-hoverable:hover .navbar-dropdown'
         ], 'visible']
     ]
 
-    it('hides closed boxed dropdowns on desktop only, and shows them on keyboard focus', () => {
+    it('hides closed boxed and spaced dropdowns on desktop only, and shows them on focus', () => {
         expect(getRules(compile('@import "buefy-build";')))
             .toEqual(getExpected('@media screen and (min-width: 1024px)'))
     }, 60000)
