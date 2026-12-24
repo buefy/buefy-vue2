@@ -1,8 +1,14 @@
 // Colors
 
-$primary: #7957d5;
-$primary-dark: findLightColor(#7957d5);
-$primary-light: findDarkColor(#7957d5);
+// Bulma has already set `$primary` and `$link` here, so the theme customizer
+// passes its colors through these two variables.
+$docs-primary: #7957d5 !default;
+$docs-link: $docs-primary !default;
+
+$primary: $docs-primary;
+$primary-invert: findColorInvert($primary);
+$primary-dark: findLightColor($primary);
+$primary-light: findDarkColor($primary);
 $twitter: #000000;
 $discord: #7289DA;
 $bulma: #00D1B2;
@@ -14,7 +20,7 @@ $colors: (
     "light": ($light, $light-invert),
     "grey": ($grey, $light-invert),
     "dark": ($dark, $dark-invert),
-    "primary": ($primary, $white, $primary-dark, $primary-light),
+    "primary": ($primary, $primary-invert, $primary-dark, $primary-light),
     "info": ($info, $info-invert, $info-light, $info-dark),
     "success": ($success, $success-invert, $success-light, $success-dark),
     "warning": ($warning, $warning-invert, $warning-light, $warning-dark),
@@ -32,7 +38,7 @@ $navbar-item-active-color: $primary;
 $menu-item-active-background-color: $primary;
 $menu-item-hover-background-color: $grey-lighter;
 
-$link: $primary;
-$link-invert: $primary-invert;
+$link: $docs-link;
+$link-invert: findColorInvert($link);
 $link-visited: $grey;
-$link-focus-border: $primary;
+$link-focus-border: $link;

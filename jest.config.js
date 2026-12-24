@@ -1,6 +1,7 @@
 module.exports = {
     roots: [
-        '<rootDir>/src'
+        '<rootDir>/src',
+        '<rootDir>/docs/customizer'
     ],
     moduleFileExtensions: [
         'js',
