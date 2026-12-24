@@ -11,6 +11,7 @@
         <ul>
             <li>There are no accounts, newsletters, payments or ads on this site.</li>
             <li>The site's own code sets no cookies and does not track you.</li>
+            <li>Cloudflare measures page visits and loading speed, without cookies.</li>
             <li>We do not sell your personal information or share it for advertising.</li>
             <li>Some pages load demo content from other companies, which then receive your IP address.</li>
         </ul>
@@ -28,16 +29,26 @@
                 (<a href="https://www.netlify.com/privacy/" target="_blank" rel="noopener">Netlify's privacy statement</a>).
             </li>
             <li>
-                <strong>Cloudflare</strong> delivers and protects it. It can also add a script, Cloudflare Web Analytics,
-                that measures how fast pages load, together with the address of the page and of the page you came from.
-                Cloudflare states that this script stores nothing in your browser and that it does not keep your IP address
-                (<a href="https://developers.cloudflare.com/speed/observatory/rum-beacon/" target="_blank" rel="noopener">what the script collects</a>,
-                <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">Cloudflare's privacy policy</a>).
+                <strong>Cloudflare</strong> delivers and protects it
+                (<a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">Cloudflare's privacy policy</a>).
             </li>
         </ul>
         <p>
             These companies work internationally, so your data may be processed outside your country.
             They decide how long they keep their technical logs.
+        </p>
+
+        <h2>Analytics</h2>
+        <p>
+            We use <a href="https://www.cloudflare.com/web-analytics/" target="_blank" rel="noopener">Cloudflare Web Analytics</a>
+            to see which pages are visited and how fast they load. Cloudflare adds a small script to every page.
+            It reports the address of the page and of the page you came from, loading times and basic browser details.
+            Cloudflare also shows us the countries, device types, browsers and operating systems of visitors.
+        </p>
+        <p>
+            Cloudflare states that this script stores nothing in your browser and that it does not keep your IP address
+            (<a href="https://developers.cloudflare.com/speed/observatory/rum-beacon/" target="_blank" rel="noopener">what the script collects</a>).
+            A content blocker can stop it, and the site works without it.
         </p>
 
         <h2>Examples that load content from others</h2>
@@ -52,19 +63,16 @@
                 <router-link to="/documentation/image">Image</router-link> examples.
             </li>
             <li>
-                <strong>TMDB</strong> provides movie data for the
-                <router-link to="/documentation/table">Table</router-link> and
-                <router-link to="/documentation/autocomplete">Autocomplete</router-link> examples.
-                What you type in the two movie searches is sent to TMDB
-                (<a href="https://www.themoviedb.org/privacy-policy" target="_blank" rel="noopener">TMDB's privacy policy</a>).
-            </li>
-            <li>
                 <strong>unpkg</strong> and <strong>Iconscout</strong> provide two icon fonts for the
                 <router-link to="/documentation/icon">Icon</router-link> examples.
             </li>
         </ul>
         <p>
-            Everything else you enter in an example, including files, passwords and dates, stays in your browser.
+            Some Table and Autocomplete examples load sample data from buefy.org, our site for Buefy for Vue 3.
+            What you type in them is not sent anywhere.
+        </p>
+        <p>
+            Everything you enter in an example, including files, passwords and dates, stays in your browser.
             Please use made-up data anyway.
         </p>
 
@@ -99,9 +107,9 @@
             so we usually cannot tell which technical data belongs to you.
         </p>
         <p>
-            For questions about this policy,
-            <a href="https://github.com/buefy/buefy-vue2/issues" target="_blank" rel="noopener">open an issue on GitHub</a>.
-            Issues are public, so do not include personal information.
+            This site is operated by the
+            <a href="https://opencollective.com/buefy" target="_blank" rel="noopener">Buefy Developers Collective</a>.
+            For privacy requests, email <a href="mailto:wes+buefy@wesdevpro.com">wes+buefy@wesdevpro.com</a>.
         </p>
 
         <h2>Changes</h2>

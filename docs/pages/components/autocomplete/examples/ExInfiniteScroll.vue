@@ -1,10 +1,10 @@
 <template>
     <section>
         <p class="content"><b>Selected:</b> {{ selected }}</p>
-        <b-field label="Find a movie">
+        <b-field label="Find a tech throwback">
             <b-autocomplete
                 :data="data"
-                placeholder="e.g. Fight Club"
+                placeholder="e.g. web"
                 field="title"
                 :loading="isFetching"
                 :check-infinite-scroll="true"
@@ -15,21 +15,21 @@
                 <template slot-scope="props">
                     <div class="media">
                         <div class="media-left">
-                            <img width="32" alt="" :src="`https://image.tmdb.org/t/p/w500/${props.option.poster_path}`">
+                            <b-icon icon="history" size="is-medium"/>
                         </div>
                         <div class="media-content">
                             {{ props.option.title }}
                             <br>
                             <small>
-                                Released at {{ props.option.release_date }},
-                                rated <b>{{ props.option.vote_average }}</b>
+                                {{ props.option.year }},
+                                rated <b>{{ props.option.rating }}</b>
                             </small>
                         </div>
                     </div>
                 </template>
                 <template #footer>
                     <span v-show="page > totalPages" class="has-text-grey">
-                        Thats it! No more movies found.
+                        That's it! No more throwbacks found.
                     </span>
                 </template>
             </b-autocomplete>
@@ -39,6 +39,11 @@
 
 <script>
 import debounce from 'lodash/debounce'
+
+// Fictional sample data. It is searched and paged in the browser here,
+// replace this with a request to your own API.
+const API_URL = 'https://buefy.org/api/v1/throwbacks.json'
+const PER_PAGE = 5
 
 export default {
     data() {
@@ -74,12 +79,16 @@ export default {
                 return
             }
             this.isFetching = true
-            this.$http.get(`https://api.themoviedb.org/3/search/movie?api_key=bb6f51bef07465653c3e553d6ab161a8&query=${name}&page=${this.page}`)
+            this.$http.get(API_URL)
                 .then(({ data }) => {
-                    data.results.forEach((item) => this.data.push(item))
+                    const matches = data.results.filter((item) => {
+                        return item.title.toLowerCase().includes(name.toLowerCase())
+                    })
+                    const start = (this.page - 1) * PER_PAGE
+                    this.data.push(...matches.slice(start, start + PER_PAGE))
 
                     this.page++
-                    this.totalPages = data.total_pages
+                    this.totalPages = Math.ceil(matches.length / PER_PAGE)
                 })
                 .catch((error) => {
                     throw error

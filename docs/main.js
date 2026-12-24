@@ -13,7 +13,6 @@ import ApiView from './components/ApiView'
 import CodeView from './components/CodeView'
 import VariablesView from './components/VariablesView'
 import Example from './components/Example'
-import TmdbNotice from './components/TmdbNotice'
 
 Vue.config.productionTip = false
 
@@ -41,7 +40,6 @@ Vue.component('ApiView', ApiView)
 Vue.component('CodeView', CodeView)
 Vue.component('VariablesView', VariablesView)
 Vue.component('Example', Example)
-Vue.component('TmdbNotice', TmdbNotice)
 
 Vue.directive('highlight', {
     deep: true,

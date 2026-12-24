@@ -65,7 +65,6 @@
             title="Async with custom template"
         >
             <p>You can have a custom template by adding a scoped slot to it.</p>
-            <TmdbNotice>What you type here is sent to TMDB.</TmdbNotice>
         </Example>
 
         <Example
@@ -77,7 +76,6 @@
                 With <code>check-infinite-scroll</code> and <code>infinite-scroll</code> event you
                 can listen to the end of the scroll list to implement an infinite scroll strategy.
             </p>
-            <TmdbNotice>What you type here is sent to TMDB.</TmdbNotice>
         </Example>
 
         <ApiView :data="api"/>

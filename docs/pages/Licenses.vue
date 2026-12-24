@@ -24,14 +24,12 @@
             </li>
         </ul>
 
-        <h2>Photos and movie data</h2>
+        <h2>Photos</h2>
         <p>
             The photos in the Carousel and Image examples come from
             <a href="https://unsplash.com/license" target="_blank" rel="noopener">Unsplash</a> through
             <a href="https://picsum.photos/" target="_blank" rel="noopener">Lorem Picsum</a>.
-            The movie data and posters in the Table and Autocomplete examples come from TMDB.
         </p>
-        <TmdbNotice/>
 
         <h2>Names, logos and screenshots</h2>
         <p>
