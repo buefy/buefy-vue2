@@ -142,8 +142,14 @@ export default {
         },
         controlsPosition: String,
         placeholder: [Number, String],
-        ariaMinusLabel: String,
-        ariaPlusLabel: String,
+        ariaMinusLabel: {
+            type: String,
+            default: 'Decrease'
+        },
+        ariaPlusLabel: {
+            type: String,
+            default: 'Increase'
+        },
         longPress: {
             type: Boolean,
             default: true

@@ -20,6 +20,23 @@ describe('BNumberinput', () => {
             expect(wrapper.classes()).toContain('is-grouped')
         })
 
+        it('names the buttons for screen readers by default', () => {
+            const label = (control) => wrapper.find(`.control.${control} button`).attributes('aria-label')
+
+            ;['center', 'left', 'right'].forEach((controlsAlignment) => {
+                wrapper.setProps({ controlsAlignment })
+                expect(label('minus')).toBe('Decrease')
+                expect(label('plus')).toBe('Increase')
+            })
+        })
+
+        it('uses custom button labels', () => {
+            wrapper.setProps({ ariaMinusLabel: 'Fewer', ariaPlusLabel: 'More' })
+
+            expect(wrapper.find('.control.minus button').attributes('aria-label')).toBe('Fewer')
+            expect(wrapper.find('.control.plus button').attributes('aria-label')).toBe('More')
+        })
+
         it('set controls position', () => {
             wrapper.setProps({
                 controlsPosition: 'compact'

@@ -24,6 +24,7 @@
                      {'is-rounded': rounded},
                      closeIcon ? 'has-delete-icon' : 'is-delete']"
             @click="close"
+            @keydown.enter.space.prevent="closeOnKeydown"
             @keyup.delete.prevent="close">
             <b-icon
                 custom-class=""
@@ -58,6 +59,7 @@
             :disabled="disabled"
             :tabindex="tabstop ? 0 : false"
             @click="close"
+            @keydown.enter.space.prevent="closeOnKeydown"
             @keyup.delete.prevent="close"
         />
     </span>
@@ -78,7 +80,10 @@ export default {
             type: Boolean,
             default: true
         },
-        ariaCloseLabel: String,
+        ariaCloseLabel: {
+            type: String,
+            default: 'Remove'
+        },
         icon: String,
         iconType: String,
         iconPack: String,
@@ -90,12 +95,21 @@ export default {
     methods: {
         /**
         * Emit close event when delete button is clicked
-        * or delete key is pressed.
+        * or enter, space or delete key is pressed.
         */
         close(event) {
             if (this.disabled) return
 
             this.$emit('close', event)
+        },
+        /**
+        * Close once per key press: a held key must not go on to close the
+        * next tag when a list reuses the focused element.
+        */
+        closeOnKeydown(event) {
+            if (event.repeat) return
+
+            this.close(event)
         },
         /**
         * Emit click event when tag is clicked.

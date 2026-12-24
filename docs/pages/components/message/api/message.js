@@ -93,7 +93,7 @@ export default [
                 description: 'Label for the close button, to be read by accessibility screenreaders.',
                 type: 'String',
                 values: '—',
-                default: '—'
+                default: '<code>Close</code>'
             }
         ],
         slots: [

@@ -1,3 +1,7 @@
+// Tinted background of hovered and active links, and a text color readable on it
+$sidebar-link-background: mix($primary, $white, 25%);
+$sidebar-link-color: findDarkColor($primary);
+
 .sidebar-bg {
     position: absolute;
     bottom: 0;
@@ -20,11 +24,30 @@
     .sidebar-menu {
         width: 100%;
         .sidebar-label {
+            display: flex;
+            align-items: center;
             margin-bottom: 0.5em;
-            color: $grey-dark;
+            color: #6b6880;
             font-size: 0.9em;
             text-transform: uppercase;
             letter-spacing: 0.1em;
+        }
+        .sidebar-category-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            width: 1.5rem;
+            height: 1.5rem;
+            margin-right: 0.5rem;
+            border-radius: 0.375rem;
+            @each $name in ("primary", "info", "warning", "success", "danger", "dark") {
+                $pair: map-get($colors, $name);
+                &.is-#{$name} {
+                    background: nth($pair, 1);
+                    color: nth($pair, 2);
+                }
+            }
         }
         ul {
             margin-bottom: 1.5em;
@@ -42,18 +65,24 @@
                 margin-top: 0.25em;
                 margin-bottom: 0.5em;
             }
+            li > p {
+                padding: 0.4rem 0.625rem;
+                font-weight: $weight-semibold;
+            }
             a {
                 display: flex;
+                align-items: center;
+                gap: 0.5rem;
+                padding: 0.4rem 0.625rem;
+                border-radius: 0.5rem;
                 color: $text;
+                &:hover,
                 &.is-active {
-                    color: $primary;
-                    font-weight: $weight-semibold;
-                    &:hover {
-                        text-decoration: underline;
-                    }
+                    background: $sidebar-link-background;
+                    color: $sidebar-link-color;
                 }
-                &:hover:not(.is-active) {
-                    color: $link;
+                &.is-active {
+                    font-weight: $weight-semibold;
                 }
             }
             .sidebar-menu-text {

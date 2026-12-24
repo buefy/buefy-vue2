@@ -34,6 +34,17 @@ describe('BTaginput', () => {
         expect(Tag.attributes('closetype')).toBe(closeType)
     })
 
+    it('names the delete buttons of its tags for screen readers', () => {
+        const wrapper = mount(BTaginput, {
+            propsData: { value: ['Test Value'] }
+        })
+        const label = () => wrapper.find('.tag .delete').attributes('aria-label')
+
+        expect(label()).toBe('Remove')
+        wrapper.setProps({ ariaCloseLabel: 'Custom label' })
+        expect(label()).toBe('Custom label')
+    })
+
     it('should listen Autocomplete events', async () => {
         let firedHeader = false
         let firedFooter = false

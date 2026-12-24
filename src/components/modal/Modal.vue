@@ -134,7 +134,10 @@ export default {
                 return Boolean(value)
             }
         },
-        closeButtonAriaLabel: String,
+        closeButtonAriaLabel: {
+            type: String,
+            default: 'Close'
+        },
         destroyOnHide: {
             type: Boolean,
             default: true

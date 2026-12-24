@@ -4,6 +4,13 @@
             <sidebar-search />
             <template v-for="(items, i) in data">
                 <p class="sidebar-label" :key="items.category">
+                    <span
+                        v-if="items.categoryIcon"
+                        class="sidebar-category-icon"
+                        :class="`is-${items.categoryColor}`"
+                        aria-hidden="true">
+                        <b-icon :icon="items.categoryIcon" size="is-small"/>
+                    </span>
                     {{ items.category }}
                 </p>
                 <ul :key="i">

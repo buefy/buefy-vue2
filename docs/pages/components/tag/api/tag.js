@@ -76,7 +76,7 @@ export default [
                 description: 'Accessibility label for the close button',
                 type: 'String',
                 values: '—',
-                default: '-'
+                default: '<code>Remove</code>'
             },
             {
                 name: "<code>icon</code>",
@@ -131,7 +131,7 @@ export default [
         events: [
             {
                 name: '<code>close</code>',
-                description: 'Triggers when close/delete button is clicked or <b>delete</b> key is pressed',
+                description: 'Triggers when close/delete button is clicked or <b>enter</b>, <b>space</b> or <b>delete</b> key is pressed',
                 parameters: '—'
             },
             {

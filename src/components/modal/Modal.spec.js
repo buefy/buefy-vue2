@@ -25,6 +25,14 @@ describe('BModal', () => {
         expect(wrapper.html()).toMatchSnapshot()
     })
 
+    it('names the close button for screen readers', () => {
+        const label = () => wrapper.find('.modal-close').attributes('aria-label')
+
+        expect(label()).toBe('Close')
+        wrapper.setProps({ closeButtonAriaLabel: 'Custom label' })
+        expect(label()).toBe('Custom label')
+    })
+
     it('manage props validator', () => {
         const ariaRole = wrapper.vm.$options.props.ariaRole
         const ariaLabel = wrapper.vm.$options.props.ariaLabel
