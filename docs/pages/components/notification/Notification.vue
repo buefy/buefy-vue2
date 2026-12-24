@@ -1,22 +1,22 @@
 <template>
     <div>
-        <Example :component="ExSimple" :code="ExSimpleCode" vertical/>
+        <Example :component="ExSimple" :code="ExSimpleCode"/>
 
-        <Example :component="ExTypes" :code="ExTypesCode" title="Types" vertical>
+        <Example :component="ExTypes" :code="ExTypesCode" title="Types">
             <p>Many colors with light variant.</p>
         </Example>
 
-        <Example :component="ExIcons" :code="ExIconsCode" title="Icons" vertical/>
+        <Example :component="ExIcons" :code="ExIconsCode" title="Icons"/>
 
-        <Example :component="ExAutoClose" :code="ExAutoCloseCode" title="Auto Close" vertical>
+        <Example :component="ExAutoClose" :code="ExAutoCloseCode" title="Auto Close">
             <p>Notification will be automatically closed after <code>duration</code>.</p>
         </Example>
 
-        <Example :component="ExAutoCloseWithProgressBar" :code="ExAutoCloseWithProgressBarCode" title="Auto Close With Progress Bar" vertical>
+        <Example :component="ExAutoCloseWithProgressBar" :code="ExAutoCloseWithProgressBarCode" title="Auto Close With Progress Bar">
             <p>Notification will be automatically closed after <code>duration</code> with a progress bar which indicates the delay passed.</p>
         </Example>
 
-        <Example :component="ExProgrammatically" :code="ExProgrammaticallyCode" title="Programmatically opening">
+        <Example :component="ExProgrammatically" :code="ExProgrammaticallyCode" title="Programmatically opening" stacked>
             <div class="tags has-addons">
                 <span class="tag is-success">Since</span>
                 <span class="tag is-info">0.7.4</span>

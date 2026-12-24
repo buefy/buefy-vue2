@@ -1,6 +1,6 @@
 <template>
     <div>
-        <Example :component="ExSimple" :code="ExSimpleCode" vertical/>
+        <Example :component="ExSimple" :code="ExSimpleCode"/>
 
         <Example :component="ExFull" :code="ExFullCode" title="Custom Rate"/>
 

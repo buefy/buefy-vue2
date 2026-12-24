@@ -74,7 +74,8 @@
             width: 100%;
             font-weight: $weight-semibold;
             &:hover {
-                background-color: rgba($warning, 0.8);
+                background-color: rgba($white-ter, 0.9);
+                color: $primary;
             }
             .icon {
                 margin-right: 0.5rem;
@@ -92,7 +93,7 @@
             }
         }
         &.is-collapsed {
-            border: 1px solid $warning;
+            border: 1px solid $grey-lighter;
         }
     }
     &:not(:last-child) {

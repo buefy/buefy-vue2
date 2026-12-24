@@ -1,14 +1,14 @@
 <template>
     <div>
-        <Example :component="ExSimple" :code="ExSimpleCode" vertical/>
+        <Example :component="ExSimple" :code="ExSimpleCode"/>
 
-        <Example :component="ExArray" :code="ExArrayCode" title="Grouped (Array)" vertical>
+        <Example :component="ExArray" :code="ExArrayCode" title="Grouped (Array)">
             <p>Just add the same <code>v-model</code> to multiple Checkboxes, and set a <code>native-value</code>.</p>
         </Example>
 
-        <Example :component="ExSizes" :code="ExSizesCode" title="Sizes" vertical/>
+        <Example :component="ExSizes" :code="ExSizesCode" title="Sizes"/>
 
-        <Example :component="ExTypes" :code="ExTypesCode" title="Types" vertical/>
+        <Example :component="ExTypes" :code="ExTypesCode" title="Types"/>
 
         <Example :component="ExCheckboxButton" :code="ExCheckboxButtonCode" title="Checkbox Button">
             <p>You have to wrap them on a <router-link to="/documentation/field">Field</router-link>.</p>

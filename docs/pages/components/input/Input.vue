@@ -1,14 +1,14 @@
 <template>
     <div>
-        <Example :component="ExSimple" :code="ExSimpleCode" vertical/>
+        <Example :component="ExSimple" :code="ExSimpleCode"/>
 
-        <Example :component="ExHorizontal" :code="ExHorizontalCode" vertical/>
+        <Example :component="ExHorizontal" :code="ExHorizontalCode"/>
 
-        <Example :component="ExTypesStates" :code="ExTypesStatesCode" title="Types and states" vertical/>
+        <Example :component="ExTypesStates" :code="ExTypesStatesCode" title="Types and states"/>
 
-        <Example :component="ExIcons" :code="ExIconsCode" title="Icons" vertical/>
+        <Example :component="ExIcons" :code="ExIconsCode" title="Icons"/>
 
-        <Example :component="ExValidation" :code="ExValidationCode" title="Validation" vertical>
+        <Example :component="ExValidation" :code="ExValidationCode" title="Validation">
             <p>Automatic HTML5 validation on-blur.</p>
             <div class="tags has-addons">
                 <span class="tag is-success">Since</span>
@@ -17,16 +17,16 @@
             <p>You can use <code>use-html5-validation</code> prop to disable the default HTML5 validation.</p>
         </Example>
 
-        <Example :component="ExPassword" :code="ExPasswordCode" title="Password" vertical>
+        <Example :component="ExPassword" :code="ExPasswordCode" title="Password">
             <p>You can use the <code>password-reveal</code> prop to add a button that reveals password.</p>
         </Example>
 
-        <Example :component="ExLazy" :code="ExLazyCode" title="Lazy" vertical>
+        <Example :component="ExLazy" :code="ExLazyCode" title="Lazy">
             <p>You could make the binding lazy, comparable with <code>v-model.lazy</code>, see <a href="https://vuejs.org/v2/guide/forms.html#lazy">.lazy modifier</a>. 
             As <code>v-model.lazy</code> won't work with custom components like Buefy, you could use this property.</p>
         </Example>
 
-        <Example :component="ExSizes" :code="ExSizesCode" title="Sizes" vertical/>
+        <Example :component="ExSizes" :code="ExSizesCode" title="Sizes"/>
 
         <ApiView :data="api"/>
         <VariablesView :data="variables"/>

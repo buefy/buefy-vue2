@@ -1,12 +1,12 @@
 <template>
     <div>
-        <Example :component="ExSimple" :code="ExSimpleCode" vertical/>
+        <Example :component="ExSimple" :code="ExSimpleCode"/>
 
-        <Example :component="ExTypes" :code="ExTypesCode" title="Types" vertical/>
+        <Example :component="ExTypes" :code="ExTypesCode" title="Types"/>
 
-        <Example :component="ExSizes" :code="ExSizesCode" title="Sizes" vertical/>
+        <Example :component="ExSizes" :code="ExSizesCode" title="Sizes"/>
 
-        <Example :component="ExStyles" :code="ExStylesCode" title="Styles" vertical/>
+        <Example :component="ExStyles" :code="ExStylesCode" title="Styles"/>
 
         <ApiView :data="api"/>
         <VariablesView :data="variables"/>

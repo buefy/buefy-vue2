@@ -9,7 +9,7 @@
           </a>
       </div>
 
-      <Example :component="ExVueBreakpointMixin" :code="ExVueBreakpointMixinCode" vertical>
+      <Example :component="ExVueBreakpointMixin" :code="ExVueBreakpointMixinCode">
         <b-message type="is-info">
             <p><strong>VueBreakpointMixin is not included in Buefy</strong>, you have to install it:</p>
             <CodeView code="npm install vue-breakpoint-mixin" expanded/>

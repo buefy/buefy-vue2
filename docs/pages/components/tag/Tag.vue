@@ -1,23 +1,23 @@
 <template>
     <div>
-        <Example :component="ExSimple" :code="ExSimpleCode" vertical/>
+        <Example :component="ExSimple" :code="ExSimpleCode"/>
         
-        <Example :component="ExIcon" :code="ExIconCode" vertical/>
+        <Example :component="ExIcon" :code="ExIconCode"/>
 
         <p class="content">Closable tags have a button that can be focused, it emits a <code>close</code> event when clicked or when <b>delete</b> key is pressed.</p>
-        <Example :component="ExClosable" :code="ExClosableCode" title="Closable" vertical/>
+        <Example :component="ExClosable" :code="ExClosableCode" title="Closable"/>
 
-        <Example :component="ExTaglist" :code="ExTaglistCode" title="Tag list" vertical/>
+        <Example :component="ExTaglist" :code="ExTaglistCode" title="Tag list"/>
 
-        <Example :component="ExTaglistAttached" :code="ExTaglistAttachedCode" vertical>
+        <Example :component="ExTaglistAttached" :code="ExTaglistAttachedCode">
             <p>Use the <code>attached</code> prop to attach tags together.</p>
         </Example>
 
-        <Example :component="ExFieldCombine" :code="ExFieldCombineCode" vertical>
+        <Example :component="ExFieldCombine" :code="ExFieldCombineCode">
             <p>Combine with field to group attached tags.</p>
         </Example>
 
-        <Example :component="ExSizes" :code="ExSizesCode" title="Sizes and types" vertical>
+        <Example :component="ExSizes" :code="ExSizesCode" title="Sizes and types">
             <p>Two additional sizes. Many colors with light variant.</p>
         </Example>
 

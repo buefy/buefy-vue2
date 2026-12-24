@@ -18,9 +18,9 @@
 
         <hr>
 
-        <Example :component="ExSimple" :code="ExSimpleCode" vertical/>
+        <Example :component="ExSimple" :code="ExSimpleCode"/>
 
-        <Example :component="ExLabelPosition" :code="ExLabelPositionCode" title="Label Position" vertical>
+        <Example :component="ExLabelPosition" :code="ExLabelPositionCode" title="Label Position">
             <div class="tags has-addons">
                 <span class="tag is-success">Since</span>
                 <span class="tag is-info">0.7.8</span>
@@ -31,7 +31,7 @@
             </b-message>
         </Example>
 
-        <Example :component="ExObjectSyntax" :code="ExObjectSyntaxCode" title="Object syntax" vertical>
+        <Example :component="ExObjectSyntax" :code="ExObjectSyntaxCode" title="Object syntax">
             <div class="tags has-addons">
                 <span class="tag is-success">Since</span>
                 <span class="tag is-info">0.7.0</span>
@@ -39,7 +39,7 @@
             <p>You can also use object syntax for <code>type</code> and <code>message</code> props just like Vuejs <code>class</code>.</p>
         </Example>
 
-        <Example :component="ExAddons" :code="ExAddonsCode" title="Addons" vertical>
+        <Example :component="ExAddons" :code="ExAddonsCode" title="Addons">
             <p>The above cited components are automatically attached together when inside a Field.</p>
             <p>Use the <code>expanded</code> prop <u>on the control</u> to <b>fill up the remaining space</b>.</p>
             <b-message type="is-info">
@@ -59,7 +59,7 @@
             </p>
         </Example>
 
-        <Example :component="ExGroupMultiline" :code="ExGroupMultilineCode" title="Responsive groups" vertical>
+        <Example :component="ExGroupMultiline" :code="ExGroupMultilineCode" title="Responsive groups">
             <p>
                 Add the <code>group-multiline</code> prop to allow controls to fill up <b>multiple lines</b>.
                 This is ideal for a long list of controls.

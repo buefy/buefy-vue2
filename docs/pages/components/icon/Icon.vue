@@ -7,13 +7,13 @@
             They adapt to most elements background automatically — but you can also override their colors.
         </p>
 
-        <Example :component="ExMdi" :code="ExMdiCode" title="Material Design Icons" vertical/>
+        <Example :component="ExMdi" :code="ExMdiCode" title="Material Design Icons"/>
 
         <b-message type="is-info">
             Using <code>far</code> or <code>fad</code> while having FontAwesome free tier might have missing icons.
         </b-message>
 
-        <Example :component="ExFa" :code="ExFaCode" title="FontAwesome" vertical/>
+        <Example :component="ExFa" :code="ExFaCode" title="FontAwesome"/>
 
         <b-message type="is-info">
             You can set the <code>defaultIconComponent</code> constructor option to render icons with the
@@ -24,7 +24,7 @@
             <CodeView :code="usage | pre" lang="javascript" expanded/>
         </div>
 
-        <Example :component="ExObjectSyntax" :code="ExObjectSyntaxCode" title="Object syntax" vertical>
+        <Example :component="ExObjectSyntax" :code="ExObjectSyntaxCode" title="Object syntax">
             <div class="tags has-addons">
                 <span class="tag is-success">Since</span>
                 <span class="tag is-info">0.7.0</span>
@@ -32,7 +32,7 @@
             <p>You can also use object syntax for <code>type</code> props just like Vuejs <code>class</code>.</p>
         </Example>
 
-        <Example :component="ExCustom" :code="ExCustomCode" title="Custom Icon Pack" vertical>
+        <Example :component="ExCustom" :code="ExCustomCode" title="Custom Icon Pack">
             <div class="tags has-addons">
                 <span class="tag is-success">Since</span>
                 <span class="tag is-info">0.8.3</span>

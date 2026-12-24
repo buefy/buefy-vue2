@@ -15,7 +15,7 @@
             </a>
         </div>
 
-        <Example :component="ExFormat" :code="ExFormatCode" vertical>
+        <Example :component="ExFormat" :code="ExFormatCode">
             <b-message type="is-info">
                 <p><strong>Cleave.js is not included in Buefy</strong>, you have to install it:</p>
                 <CodeView code="npm install cleave.js" expanded/>

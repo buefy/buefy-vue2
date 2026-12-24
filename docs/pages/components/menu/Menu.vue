@@ -1,6 +1,6 @@
 <template>
     <div>
-        <Example :component="ExSimple" :code="ExSimpleCode" vertical/>
+        <Example :component="ExSimple" :code="ExSimpleCode"/>
 
         <ApiView :data="api"/>
         <VariablesView :data="variables"/>

@@ -7,7 +7,7 @@
             </blockquote>
         </div>
 
-        <Example :component="ExSimple" :code="ExSimpleCode" paddingless vertical />
+        <Example :component="ExSimple" :code="ExSimpleCode" paddingless />
 
         <Example title="Custom" :component="ExFull" :code="ExFullCode" paddingless />
 

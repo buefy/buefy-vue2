@@ -1,22 +1,22 @@
 <template>
     <div>
-        <Example :component="ExSimple" :code="ExSimpleCode" vertical/>
+        <Example :component="ExSimple" :code="ExSimpleCode"/>
 
-        <Example :component="ExTypes" :code="ExTypesCode" title="Types" vertical/>
+        <Example :component="ExTypes" :code="ExTypesCode" title="Types"/>
 
-        <Example :component="ExRange" :code="ExRangeCode" title="Min - Max" vertical>
+        <Example :component="ExRange" :code="ExRangeCode" title="Min - Max">
             <p>You can use the <code>min</code> and/or <code>max</code> props to limit the range.</p>
         </Example>
 
-        <Example :component="ExStep" :code="ExStepCode" title="Steps" vertical/>
+        <Example :component="ExStep" :code="ExStepCode" title="Steps"/>
 
-        <Example :component="ExExpon" :code="ExExponCode" title="Exponential increment" vertical/>
+        <Example :component="ExExpon" :code="ExExponCode" title="Exponential increment"/>
 
-        <Example :component="ExSizes" :code="ExSizesCode" title="Sizes" vertical/>
+        <Example :component="ExSizes" :code="ExSizesCode" title="Sizes"/>
 
-        <Example :component="ExAlignment" :code="ExAlignmentCode" title="Alignment and position" vertical/>
+        <Example :component="ExAlignment" :code="ExAlignmentCode" title="Alignment and position"/>
 
-        <Example :component="ExCustomize" :code="ExCustomizeCode" title="Customization" vertical />
+        <Example :component="ExCustomize" :code="ExCustomizeCode" title="Customization" wide />
 
         <ApiView :data="api"/>
     </div>
