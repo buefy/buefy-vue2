@@ -190,7 +190,7 @@ export default {
         handleScroll() {
             if (typeof window === 'undefined') return
 
-            if (this.isActive) {
+            if (this.isActive && !this._isDeactivated) {
                 this.acquireScrollLock()
             } else {
                 this.releaseScrollLock()
@@ -292,6 +292,17 @@ export default {
     mounted() {
         if (this.programmatic) this.isActive = true
         else if (this.isActive) this.handleScroll()
+    },
+    activated() {
+        this._isDeactivated = false
+        this.handleScroll()
+    },
+    deactivated() {
+        // Hidden with its <keep-alive> page, so the page must scroll again.
+        // A programmatic modal is in the body and stays visible.
+        if (this.programmatic) return
+        this._isDeactivated = true
+        this.handleScroll()
     },
     beforeDestroy() {
         if (typeof window !== 'undefined') {

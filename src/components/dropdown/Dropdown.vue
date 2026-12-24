@@ -225,7 +225,7 @@ export default {
         handleScroll() {
             if (typeof window === 'undefined') return
 
-            if (this.isMobileModal && this.isActive) {
+            if (this.isMobileModal && this.isActive && !this._isDeactivated) {
                 if (this._hasClippedTouch) return
                 lockScroll('clip-touch')
                 this._hasClippedTouch = true
@@ -451,6 +451,17 @@ export default {
             document.addEventListener('click', this.clickedOutside)
             document.addEventListener('keyup', this.keyPress)
         }
+    },
+    activated() {
+        this._isDeactivated = false
+        this.handleScroll()
+    },
+    deactivated() {
+        // Hidden with its <keep-alive> page, so the page must scroll again.
+        // A menu appended to the body stays visible.
+        if (this.$data._bodyEl) return
+        this._isDeactivated = true
+        this.handleScroll()
     },
     beforeDestroy() {
         this.releaseClippedTouch()
