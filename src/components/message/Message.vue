@@ -50,7 +50,10 @@ export default {
     name: 'BMessage',
     mixins: [MessageMixin],
     props: {
-        ariaCloseLabel: String
+        ariaCloseLabel: {
+            type: String,
+            default: 'Close'
+        }
     }
 }
 </script>

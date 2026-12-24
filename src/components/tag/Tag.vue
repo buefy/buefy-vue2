@@ -78,7 +78,10 @@ export default {
             type: Boolean,
             default: true
         },
-        ariaCloseLabel: String,
+        ariaCloseLabel: {
+            type: String,
+            default: 'Remove'
+        },
         icon: String,
         iconType: String,
         iconPack: String,
