@@ -55,6 +55,38 @@ describe('BSteps', () => {
             .toEqual(['Back', 'Forward'])
     })
 
+    it('selects clickable steps with the keyboard', async () => {
+        const wrapper = mount({
+            template: `
+                <BSteps :value="1">
+                    <BStepItem/>
+                    <BStepItem/>
+                    <BStepItem clickable/>
+                    <BStepItem/>
+                </BSteps>`,
+            components: { BSteps, BStepItem }
+        }, { sync: false }).find(BSteps)
+        await wrapper.vm.$nextTick()
+
+        const links = wrapper.findAll('.step-link')
+        const attributes = (name) => links.wrappers.map((link) => link.attributes(name))
+        const press = async (index, key) => {
+            const event = new KeyboardEvent('keydown', { key, cancelable: true })
+            links.at(index).element.dispatchEvent(event)
+            await wrapper.vm.$nextTick()
+            return [wrapper.vm.activeItem.index, event.defaultPrevented]
+        }
+
+        // previous steps are clickable by default
+        expect(attributes('role')).toEqual(['button', undefined, 'button', undefined])
+        expect(attributes('tabindex')).toEqual(['0', '-1', '0', undefined])
+
+        expect(await press(3, 'Enter')).toEqual([1, false])
+        expect(await press(2, 'Tab')).toEqual([1, false])
+        expect(await press(2, 'Enter')).toEqual([2, true])
+        expect(await press(0, ' ')).toEqual([0, true])
+    })
+
     it('navigates with the keyboard', async () => {
         const previous = wrapper.find('.pagination-previous')
         const next = wrapper.find('.pagination-next')
