@@ -3,7 +3,7 @@
         <div class="content">
             <blockquote>
                 Because images can take a few seconds to load (or not at all), use the <code>image</code> container to specify a <strong>precisely sized</strong>
-                container so that your layout isn't broken because of image loading or image errors - Bulma <a href="https://bulma.io/documentation/elements/image/" target="_blank">image</a>.
+                container so that your layout isn't broken because of image loading or image errors - Bulma <a href="https://versions.bulma.io/0.9.4/documentation/elements/image/" target="_blank">image</a>.
             </blockquote>
         </div>
 
