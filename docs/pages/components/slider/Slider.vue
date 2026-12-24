@@ -1,14 +1,14 @@
 <template>
     <div>
-        <Example :component="ExSimple" :code="ExSimpleCode" vertical/>
+        <Example :component="ExSimple" :code="ExSimpleCode"/>
 
-        <Example :component="ExSizes" :code="ExSizesCode" title="Sizes" vertical/>
+        <Example :component="ExSizes" :code="ExSizesCode" title="Sizes"/>
 
-        <Example :component="ExTypes" :code="ExTypesCode" title="Types" vertical/>
+        <Example :component="ExTypes" :code="ExTypesCode" title="Types"/>
 
-        <Example :component="ExCustomize" :code="ExCustomizeCode" title="Customization" vertical/>
+        <Example :component="ExCustomize" :code="ExCustomizeCode" title="Customization"/>
 
-        <Example :component="ExTick" :code="ExTickCode" title="Tick and label" vertical>
+        <Example :component="ExTick" :code="ExTickCode" title="Tick and label">
             <p>Use Slider Tick component to add custom ticks and labels</p>
         </Example>
 

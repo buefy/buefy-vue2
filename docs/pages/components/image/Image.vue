@@ -1,8 +1,8 @@
 <template>
     <div>
-        <Example :component="ExSimple" :code="ExSimpleCode" vertical/>
+        <Example :component="ExSimple" :code="ExSimpleCode"/>
 
-        <Example :component="ExWebp" :code="ExWebpCode" title="webp" vertical>
+        <Example :component="ExWebp" :code="ExWebpCode" title="webp">
             <p>You can use the new webp format for your image. Do not forget to set a fallback for browsers that do not supports this format yet.</p>
             <p>
                 If you specify only an extension as a fallback, only the extension will be replaced. It is useful if your image is at the same location and have the same filename.
@@ -11,7 +11,7 @@
             <p>You will see the same pictures twice in browsers that do support webp format. The second image will be different in browsers that do not support it.</p>
         </Example>
 
-        <Example :component="ExPlaceholder" :code="ExPlaceholderCode" title="Placeholder" vertical>
+        <Example :component="ExPlaceholder" :code="ExPlaceholderCode" title="Placeholder">
             <p>
                 You can use a placeholder image that will be loaded at start and will be displayed until the <code>src</code> gets loaded.
                 You can reload the page to see what is happening.
@@ -23,7 +23,7 @@
             </p>
         </Example>
 
-        <Example :component="ExSrcset" :code="ExSrcsetCode" title="srcset" vertical>
+        <Example :component="ExSrcset" :code="ExSrcsetCode" title="srcset">
             <p>
                 You can use <code>srcset</code> attribute or the <code>srcsetSizes</code> prop to generate one for you.
             </p>
@@ -32,7 +32,7 @@
             </p>
         </Example>
 
-        <Example :component="ExError" :code="ExErrorCode" title="Fallback on error" vertical>
+        <Example :component="ExError" :code="ExErrorCode" title="Fallback on error">
             <p>
                 You can use <code>alt</code> to display an alternative text if the <code>src</code> fails to load.
             </p>

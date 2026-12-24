@@ -11,7 +11,7 @@
 
         <Example :component="ExIcons" :code="ExIconsCode" title="Icons"/>
 
-        <Example :component="ExSizes" :code="ExSizesCode" title="Sizes"/>
+        <Example :component="ExSizes" :code="ExSizesCode" title="Sizes" stacked/>
 
         <Example :component="ExTypes" :code="ExTypesCode" title="Types">
             <p>If you want a more classic style with borders add the <code>is-boxed</code> type.</p>

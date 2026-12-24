@@ -1,87 +1,95 @@
+// No `overflow: hidden` here: it would clip dropdowns and tooltips in the
+// examples, so the corners are rounded one by one.
+$example-radius: $radius-large;
+
+// The example next to its code, instead of above it
+@mixin example-side-by-side {
+    .example-body {
+        display: flex;
+    }
+    // Direct children only: some examples use `example-component` themselves
+    .example-body > .example-component,
+    .example-body > .codeview {
+        // Not wider than its half, whatever the content
+        min-width: 0;
+        width: 50%;
+    }
+    .example-component + .codeview {
+        display: flex;
+        flex-direction: column;
+        border-top: 0;
+        border-left: 1px solid $grey-lighter;
+    }
+    .codeview,
+    .highlight,
+    pre,
+    code {
+        flex-grow: 1;
+    }
+    .example-component + .codeview .highlight {
+        border-radius: 0 0 $example-radius 0;
+    }
+}
+
 .example {
     position: relative;
-    display: flex;
-    flex-direction: column;
-    border: 1px solid $warning;
-    border-top-right-radius: $radius;
-    border-bottom-right-radius: $radius;
-    border-bottom-left-radius: $radius;
+    border: 1px solid $grey-lighter;
+    border-radius: $example-radius;
     color: rgba(0, 0, 0, 0.7);
-    .button-container {
-        position: absolute;
-        display: inline-flex;
-        background: $warning;
-        border-radius: $radius $radius 0 0;
-        bottom: 100%;
-        right: -1px;
-        padding: 0 0 0 8px;
-        vertical-align: top;
-        .button {
-            display: flex;
-            align-items: flex-end;
-            font-size: 11px;
-            padding: 0;
-            text-decoration: none;
-            &:not(:last-child) {
-                margin-right: 0.5rem;
-            }
-            .icon {
-                margin-left: 0 !important;
-            }
-            &:hover,
-            &:focus {
-                color: $link;
-                background: transparent;
-            }
-        }
+    .highlight {
+        border-radius: 0 0 $example-radius $example-radius;
     }
-    &:not(:first-child) {
-        margin-top: 2rem;
+    &.is-paddingless .highlight {
+        border-radius: $example-radius;
     }
     &:not(:last-child) {
-        margin-bottom: 1.5rem
-    }
-    &:before {
-        background: $warning;
-        border-radius: $radius $radius 0 0;
-        bottom: 100%;
-        content: "Example";
-        display: inline-block;
-        font-size: 8px;
-        font-weight: $weight-bold;
-        left: -1px;
-        padding: 4px 8px;
-        position: absolute;
-        text-transform: uppercase;
-        vertical-align: top;
+        margin-bottom: 1.5rem;
     }
     .example-component {
         padding: 1.5rem;
     }
-    .codeview {
-        border-top: 1px solid $warning;
+    .example-component + .codeview {
+        border-top: 1px solid $grey-lighter;
     }
-    &.is-vertical {
-        @include desktop {
-            flex-direction: row;
-            .example-component,
-            .codeview {
-                width: 50%;
-            }
-            .codeview {
-                display: flex;
-                flex-direction: column;
-                border-top: 0;
-                border-left: 1px solid $warning;
-            }
-            .codeview,
-            .highlight,
-            pre,
-            code {
-                flex-grow: 1;
-            }
+    // Side by side once each half is wide enough next to the menu
+    &:not(.is-stacked):not(.is-wide) {
+        @include widescreen {
+            @include example-side-by-side;
         }
     }
+    &.is-wide {
+        @include fullhd {
+            @include example-side-by-side;
+        }
+    }
+}
+
+.example-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 2.5rem;
+    padding: 0 0.5rem 0 1.5rem;
+    background: $white-ter;
+    border-bottom: 1px solid $grey-lighter;
+    border-radius: $example-radius $example-radius 0 0;
+    // As specific as Bulma's own `.button.is-text`, which comes later
+    .button.is-text {
+        color: $primary;
+        font-weight: $weight-semibold;
+        text-decoration: none;
+        &:hover,
+        &:focus {
+            background: rgba($primary, 0.1);
+            color: $primary;
+        }
+    }
+}
+
+.example-label {
+    color: $grey-dark;
+    font-size: 0.75rem;
+    font-weight: $weight-semibold;
 }
 
 hr.is-medium {

@@ -1,14 +1,14 @@
 <template>
     <div>
-        <Example :component="ExSimple" :code="ExSimpleCode" vertical/>
+        <Example :component="ExSimple" :code="ExSimpleCode"/>
 
-        <Example :component="ExDragDrop" :code="ExDragDropCode" title="Drag and drop" vertical/>
+        <Example :component="ExDragDrop" :code="ExDragDropCode" title="Drag and drop"/>
         
-        <Example :component="ExExpanded" :code="ExExpandedCode" title="Expanded" vertical/>
+        <Example :component="ExExpanded" :code="ExExpandedCode" title="Expanded"/>
         
-        <Example :component="ExRounded" :code="ExRoundedCode" title="Rounded" vertical/>
+        <Example :component="ExRounded" :code="ExRoundedCode" title="Rounded"/>
         
-        <Example :component="ExValidation" :code="ExValidationCode" title="Validation" vertical/>
+        <Example :component="ExValidation" :code="ExValidationCode" title="Validation"/>
 
         <ApiView :data="api"/>
     </div>

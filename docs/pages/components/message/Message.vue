@@ -1,26 +1,26 @@
 <template>
     <div>
-        <Example :component="ExSimple" :code="ExSimpleCode" vertical/>
+        <Example :component="ExSimple" :code="ExSimpleCode"/>
 
-        <Example :component="ExTypes" :code="ExTypesCode" title="Types" vertical/>
+        <Example :component="ExTypes" :code="ExTypesCode" title="Types"/>
 
-        <Example :component="ExIcons" :code="ExIconsCode" title="Icons" vertical/>
+        <Example :component="ExIcons" :code="ExIconsCode" title="Icons"/>
 
-        <Example :component="ExHeaderless" :code="ExHeaderlessCode" title="Headerless" vertical>
+        <Example :component="ExHeaderless" :code="ExHeaderlessCode" title="Headerless">
             <p>Message without title becomes headerless, they are always non-closable.</p>
         </Example>
 
-        <Example :component="ExCustomHeader" :code="ExCustomHeaderCode" title="Custom Header" vertical>
+        <Example :component="ExCustomHeader" :code="ExCustomHeaderCode" title="Custom Header">
             <p>It is also possible to customize the header using the corresponding slot.</p>
         </Example>
 
-        <Example :component="ExSizes" :code="ExSizesCode" title="Sizes" vertical/>
+        <Example :component="ExSizes" :code="ExSizesCode" title="Sizes"/>
 
-        <Example :component="ExAutoClose" :code="ExAutoCloseCode" title="Auto Close" vertical>
+        <Example :component="ExAutoClose" :code="ExAutoCloseCode" title="Auto Close">
             <p>Message will be automatically closed after <code>duration</code>.</p>
         </Example>
 
-        <Example :component="ExAutoCloseWithProgressBar" :code="ExAutoCloseWithProgressBarCode" title="Auto Close With Progress Bar" vertical>
+        <Example :component="ExAutoCloseWithProgressBar" :code="ExAutoCloseWithProgressBarCode" title="Auto Close With Progress Bar">
             <p>Message will be automatically closed after <code>duration</code> with a progress bar which indicates the delay passed.</p>
         </Example>
 

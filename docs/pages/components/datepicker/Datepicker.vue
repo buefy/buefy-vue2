@@ -1,8 +1,8 @@
 <template>
     <div>
-        <Example :component="ExSimple" :code="ExSimpleCode" vertical/>
+        <Example :component="ExSimple" :code="ExSimpleCode"/>
 
-        <Example :component="ExEditable" :code="ExEditableCode" title="Editable (non readonly)" vertical>
+        <Example :component="ExEditable" :code="ExEditableCode" title="Editable (non readonly)">
             <p>Use <code>editable</code> prop to let the user type a date.</p>
             <b-message type="is-warning" has-icon>
                 Datepicker will try to parse the date using the specified locale format (or the browser locale if not defined).
@@ -13,19 +13,19 @@
             </b-message>
         </Example>
 
-        <Example :component="ExRange" :code="ExRangeCode" title="Range" vertical>
+        <Example :component="ExRange" :code="ExRangeCode" title="Range">
             <p>You can limit the date range with <code>min-date</code> and <code>max-date</code> props.</p>
         </Example>
 
-        <Example :component="ExFooter" :code="ExFooterCode" title="Footer" vertical>
+        <Example :component="ExFooter" :code="ExFooterCode" title="Footer">
             <p>Any slots are added to the footer of the datepicker.</p>
         </Example>
 
-        <Example :component="ExHeader" :code="ExHeaderCode" title="Header" vertical>
+        <Example :component="ExHeader" :code="ExHeaderCode" title="Header">
             <p>You can add your custom header to the datepicker.</p>
         </Example>
 
-        <Example :component="ExTrigger" :code="ExTriggerCode" title="Trigger" vertical>
+        <Example :component="ExTrigger" :code="ExTriggerCode" title="Trigger">
             <p>You can add your custom trigger component/s to the datepicker.</p>
             <div class="tags has-addons">
                 <span class="tag is-success">Since</span>
@@ -36,35 +36,35 @@
             </b-message>
         </Example>
 
-        <Example :component="ExMonth" :code="ExMonthCode" title="Month picker" vertical>
+        <Example :component="ExMonth" :code="ExMonthCode" title="Month picker">
             <div class="tags has-addons">
                 <span class="tag is-success">Since</span>
                 <span class="tag is-info">0.7.7</span>
             </div>
         </Example>
 
-        <Example :component="ExProgrammatically" :code="ExProgrammaticallyCode" title="Programmatically opening" vertical>
+        <Example :component="ExProgrammatically" :code="ExProgrammaticallyCode" title="Programmatically opening">
             <div class="tags has-addons">
                 <span class="tag is-success">Since</span>
                 <span class="tag is-info">0.7.7</span>
             </div>
         </Example>
 
-        <Example :component="ExInline" :code="ExInlineCode" title="Inline" vertical>
+        <Example :component="ExInline" :code="ExInlineCode" title="Inline">
             <p>Datepicker can also be shown inline with the <code>inline</code> prop, input is removed, set a <code>v-model</code> to get the date.</p>
         </Example>
 
-        <Example :component="ExUnselectable" :code="ExUnselectableCode" title="Unselectable" vertical>
+        <Example :component="ExUnselectable" :code="ExUnselectableCode" title="Unselectable">
             <p>
                 Datepicker can have certain dates be unselectable with the <code>unselectable-dates</code> and <code>unselectable-days-of-week</code> props.
             </p>
         </Example>
 
-        <Example :component="ExEvents" :code="ExEventsCode" title="Events" vertical>
+        <Example :component="ExEvents" :code="ExEventsCode" title="Events">
             <p>Dates can be passed to the datepicker with the <code>events</code> prop and shown with indicators.</p>
         </Example>
 
-        <Example :component="ExRangeInput" :code="ExRangeInputCode" title="Select a range of dates" vertical>
+        <Example :component="ExRangeInput" :code="ExRangeInputCode" title="Select a range of dates">
             <div class="tags has-addons">
                 <span class="tag is-success">Since</span>
                 <span class="tag is-info">0.8.2</span>
@@ -72,7 +72,7 @@
             <p>Dates selected can be within a range.</p>
         </Example>
 
-        <Example :component="ExMultipleInput" :code="ExMultipleInputCode" title="Select multiple dates" vertical>
+        <Example :component="ExMultipleInput" :code="ExMultipleInputCode" title="Select multiple dates">
             <div class="tags has-addons">
                 <span class="tag is-success">Since</span>
                 <span class="tag is-info">0.8.6</span>

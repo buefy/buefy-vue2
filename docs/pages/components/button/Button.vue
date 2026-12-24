@@ -1,16 +1,16 @@
 <template>
     <div>
-        <Example :component="ExSimple" :code="ExSimpleCode" vertical/>
+        <Example :component="ExSimple" :code="ExSimpleCode"/>
 
-        <Example :component="ExTypesStates" :code="ExTypesStatesCode" title="Types and states" vertical/>
+        <Example :component="ExTypesStates" :code="ExTypesStatesCode" title="Types and states"/>
 
-        <Example :component="ExSizes" :code="ExSizesCode" title="Sizes" vertical/>
+        <Example :component="ExSizes" :code="ExSizesCode" title="Sizes"/>
 
-        <Example :component="ExIcons" :code="ExIconsCode" title="Icons" vertical/>
+        <Example :component="ExIcons" :code="ExIconsCode" title="Icons"/>
 
-        <Example :component="ExTags" :code="ExTagsCode" title="Tags" vertical/>
+        <Example :component="ExTags" :code="ExTagsCode" title="Tags"/>
 
-        <Example :component="ExRouter" :code="ExRouterCode" title="Router" vertical>
+        <Example :component="ExRouter" :code="ExRouterCode" title="Router">
             <div class="tags has-addons">
                 <span class="tag is-success">Since</span>
                 <span class="tag is-info">0.7.6</span>

@@ -11,17 +11,23 @@
         <div
             v-if="code && component"
             class="example"
-            :class="{ 'is-vertical': vertical }">
-            <div v-if="!hideStackBlitz" class="button-container">
-                <StackBlitzEdit :code="code" :title="title"/>
+            :class="{ 'is-stacked': stacked, 'is-wide': wide }">
+            <div class="example-header">
+                <span class="example-label">Example</span>
+                <StackBlitzEdit
+                    v-if="!hideStackBlitz"
+                    :code="code"
+                    :title="title"/>
             </div>
-            <div class="example-component" :class="{ 'is-paddingless': paddingless }">
-                <component :is="component"/>
+            <div class="example-body">
+                <div class="example-component" :class="{ 'is-paddingless': paddingless }">
+                    <component :is="component"/>
+                </div>
+                <CodeView
+                    :code="code"
+                    bordered
+                />
             </div>
-            <CodeView
-                :code="code"
-                bordered
-            />
         </div>
         <hr class="is-medium">
     </section>
@@ -41,7 +47,10 @@ export default {
         paddingless: Boolean,
         // For examples that need more than their own code to run
         hideStackBlitz: Boolean,
-        vertical: Boolean
+        // The code is beside the example on big screens and below it on smaller ones.
+        // `wide`: only beside it on the biggest screens; `stacked`: always below it
+        wide: Boolean,
+        stacked: Boolean
     },
     computed: {
         slugifiedTitle() {

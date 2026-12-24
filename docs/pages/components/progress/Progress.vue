@@ -1,20 +1,20 @@
 <template>
     <div>
-        <Example :component="ExSimple" :code="ExSimpleCode" vertical/>
+        <Example :component="ExSimple" :code="ExSimpleCode"/>
 
-        <Example :component="ExTypes" :code="ExTypesCode" title="Types" vertical/>
+        <Example :component="ExTypes" :code="ExTypesCode" title="Types"/>
 
-        <Example :component="ExSizes" :code="ExSizesCode" title="Sizes" vertical/>
+        <Example :component="ExSizes" :code="ExSizesCode" title="Sizes"/>
 
-        <Example :component="ExNotRounded" :code="ExNotRoundedCode" title="Not rounded" vertical/>
+        <Example :component="ExNotRounded" :code="ExNotRoundedCode" title="Not rounded"/>
 
-        <Example :component="ExValues" :code="ExValuesCode" title="Values" vertical/>
+        <Example :component="ExValues" :code="ExValuesCode" title="Values"/>
 
-        <Example :component="ExSlot" :code="ExSlotCode" title="Slot" vertical>
+        <Example :component="ExSlot" :code="ExSlotCode" title="Slot">
             <p>There is also a default slot if you want to display anything you want inside the progress bar.</p>
         </Example>
 
-        <Example :component="ExBars" :code="ExBarsCode" title="Multiple bars" vertical>
+        <Example :component="ExBars" :code="ExBarsCode" title="Multiple bars">
             <p>You can also include multiple progress bars in a progress component if you need.</p>
             <p><i>* This will not use the native <code>progress</code> element.</i></p>
         </Example>

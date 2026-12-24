@@ -1,46 +1,46 @@
 <template>
     <div>
-        <Example :component="ExSimple" :code="ExSimpleCode" vertical/>
+        <Example :component="ExSimple" :code="ExSimpleCode"/>
 
-        <Example :component="ExAutocomplete" :code="ExAutocompleteCode" title="Autocomplete" vertical>
+        <Example :component="ExAutocomplete" :code="ExAutocompleteCode" title="Autocomplete">
             <p>
                 To have autocomplete functionality, add the <code>autocomplete</code> prop.
                 You can add any prop from <router-link to="/documentation/autocomplete">Autocomplete</router-link> API.
             </p>
         </Example>
 
-        <Example :component="ExTemplatedAutocomplete" :code="ExTemplatedAutocompleteCode" title="Templated Autocomplete" vertical>
+        <Example :component="ExTemplatedAutocomplete" :code="ExTemplatedAutocompleteCode" title="Templated Autocomplete">
             <p>
                 Slots are available for autocomplete items and the empty message, like with the <router-link to="/documentation/autocomplete">Autocomplete</router-link> control.
             </p>
         </Example>
 
-        <Example :component="ExSelected" :code="ExSelectedCode" title="Custom selected" vertical>
+        <Example :component="ExSelected" :code="ExSelectedCode" title="Custom selected">
             <p>
                 You can have a custom template by adding <code>selected</code> scoped slot to it.
             </p>
         </Example>
 
-        <Example :component="ExLimit" :code="ExLimitCode" title="Limits" vertical>
+        <Example :component="ExLimit" :code="ExLimitCode" title="Limits">
             <p>
                 You can limit the length and number of tags with the <code>maxlength</code> and <code>maxtags</code> props.
                 Maxlength counter is only shown when typing.
             </p>
         </Example>
 
-        <Example :component="ExState" :code="ExStateCode" title="States" vertical>
+        <Example :component="ExState" :code="ExStateCode" title="States">
             <p>You can change the input type setting a <code>type</code> on <b>Field</b>.</p>
         </Example>
 
-        <Example :component="ExType" :code="ExTypeCode" title="Tag types" vertical/>
+        <Example :component="ExType" :code="ExTypeCode" title="Tag types"/>
 
-        <Example :component="ExSize" :code="ExSizeCode" title="Sizes" vertical/>
+        <Example :component="ExSize" :code="ExSizeCode" title="Sizes"/>
 
-        <Example :component="ExModifier" :code="ExModifierCode" title="Modifiers" vertical>
+        <Example :component="ExModifier" :code="ExModifierCode" title="Modifiers">
             <p>You can change the style of the tags by setting the <code>rounded</code> and <code>attached</code> props.</p>
         </Example>
 
-        <Example :component="ExValidation" :code="ExValidationCode" title="Validation" vertical>
+        <Example :component="ExValidation" :code="ExValidationCode" title="Validation">
             <p>You can validate the value before adding it to the tag list</p>
         </Example>
 

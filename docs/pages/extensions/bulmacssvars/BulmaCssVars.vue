@@ -9,7 +9,7 @@
             </a>
         </div>
 
-        <Example hide-stack-blitz :component="ExFormat" :code="ExFormatCode" vertical>
+        <Example hide-stack-blitz :component="ExFormat" :code="ExFormatCode">
             <b-message type="is-info">
                 <p><strong>Bulma-Css-Vars is not included in Buefy</strong>, you have to install it.</p>
                 <p>Also make sure you use Bulma <code>v0.8</code> or higher and <code>sass</code> instead of <code>node-sass</code>:</p>

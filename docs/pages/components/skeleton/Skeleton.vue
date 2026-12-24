@@ -1,10 +1,10 @@
 <template>
     <div>
-        <Example :component="ExSimple" :code="ExSimpleCode" vertical/>
+        <Example :component="ExSimple" :code="ExSimpleCode"/>
 
-        <Example :component="ExMediaTemplate" :code="ExMediaTemplateCode" title="Media" vertical/>
+        <Example :component="ExMediaTemplate" :code="ExMediaTemplateCode" title="Media"/>
 
-        <Example :component="ExCardTemplate" :code="ExCardTemplateCode" title="Card" vertical/>
+        <Example :component="ExCardTemplate" :code="ExCardTemplateCode" title="Card"/>
 
         <ApiView :data="api"/>
         <VariablesView :data="variables"/>

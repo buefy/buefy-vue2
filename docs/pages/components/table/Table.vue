@@ -1,15 +1,15 @@
 <template>
     <div>
-        <Example :component="ExSimple" :code="ExSimpleCode">
+        <Example :component="ExSimple" :code="ExSimpleCode" wide>
             <p>To show a data table is very simple, you just need a <code>data</code> and a <code>columns</code> prop.</p>
         </Example>
 
-        <Example :component="ExSandbox" :code="ExSandboxCode" title="Sandbox with custom template">
+        <Example :component="ExSandbox" :code="ExSandboxCode" title="Sandbox with custom template" wide>
             <p>To show a custom row template, you <b>should not use the <code>columns</code> prop</b>, but add it within the scoped slot as a component.</p>
             <p>Also you can add an <code>empty</code> named slot to show when there's no data.</p>
         </Example>
 
-        <Example :component="ExSelection" :code="ExSelectionCode" title="Selection">
+        <Example :component="ExSelection" :code="ExSelectionCode" title="Selection" wide>
             <p>
                 You can show a <strong>single selected</strong> row by passing the corresponding object to the <code>selected</code> prop.
                 Additionally, adding the <code>.sync</code> modifier will make it two-way binding — selected object will mutate if user clicks on row.
@@ -17,7 +17,7 @@
             <p>Use <code>focusable</code> prop make table to be focused and navigable with a keyboard using <strong>arrow keys</strong>.</p>
         </Example>
 
-        <Example :component="ExCheckable" :code="ExCheckableCode" title="Checkable">
+        <Example :component="ExCheckable" :code="ExCheckableCode" title="Checkable" wide>
             <p>You can add checkboxes to rows by using the <code>checkable</code> prop.</p>
             <p>
                 To show which rows are <strong>checked</strong>, you have to pass the corresponding object array to the <code>checked-rows</code> prop.
@@ -26,21 +26,21 @@
             <p>A slot called <code>bottom-left</code> is available whenever the table is checkable or paginated, you can add anything in there.</p>
         </Example>
 
-        <Example :component="ExSearchable" :code="ExSearchableCode" title="Searchable">
+        <Example :component="ExSearchable" :code="ExSearchableCode" title="Searchable" wide>
             <p>You can add search filtering to rows by using the <code>searchable</code> prop.</p>
             <b-message type="is-warning">
                 This feature is not available on mobile when <code>mobile-cards</code>.
             </b-message>
         </Example>
 
-        <Example :component="ExPaginationSort" :code="ExPaginationSortCode" title="Pagination and sorting">
+        <Example :component="ExPaginationSort" :code="ExPaginationSortCode" title="Pagination and sorting" wide>
             <p>To make a column sortable, add the <code>sortable</code> prop on it and specify a <code>field</code> name.</p>
             <p>You can also use the <code>default-sort</code> prop to determine the default sort column and order. The column must be <code>sortable</code> to work.</p>
             <p>The <code>default-sort-direction</code> prop can be set to determine the default sort column direction on the first click.</p>
             <p>A slot called <code>bottom-left</code> is available whenever the table is checkable or paginated, you can add anything in there.</p>
         </Example>
 
-        <Example :component="ExSortMultiple" :code="ExSortMultipleCode" title="Sorting multiple">
+        <Example :component="ExSortMultiple" :code="ExSortMultipleCode" title="Sorting multiple" wide>
             <div class="tags has-addons">
                 <span class="tag is-success">Since</span>
                 <span class="tag is-info">0.8.11</span>
@@ -51,7 +51,7 @@
             <p>Use <code>sort-multiple-key</code> prop if you only want to enable multi column sorting when it is in combination with a key. Use value <code>null</code> to have it always enabled (default if not specified)</p>
         </Example>
 
-        <Example :component="ExDetailedRow" :code="ExDetailedRowCode" title="Detailed rows">
+        <Example :component="ExDetailedRow" :code="ExDetailedRowCode" title="Detailed rows" wide>
             <p>You can have detailed rows by adding a <code>detail</code> named scoped slot and the <code>detailed</code> prop.</p>
             <div class="tags has-addons">
                 <span class="tag is-success">Since</span>
@@ -60,7 +60,7 @@
             <p> You can also toggle row detail programmatically using <code>toggleDetails</code> method by ref or by default slot and <code>:show-detail-icon="false"</code> if you want to hide chevron icon.</p>
         </Example>
 
-        <Example :component="ExCustomDetailedRow" :code="ExCustomDetailedRowCode" title="Custom Detailed rows">
+        <Example :component="ExCustomDetailedRow" :code="ExCustomDetailedRowCode" title="Custom Detailed rows" stacked>
             <p>You can add anything you like into the <code>detail</code> named scoped by providing the <code>customDetailRow</code> prop to the table.</p>
             <b-message type="is-warning">
                 Be cautious when using a custom detailed row and toggling the display of columns,
@@ -68,12 +68,12 @@
             </b-message>
         </Example>
 
-        <Example :component="ExRowStatus" :code="ExRowStatusCode" title="Row status">
+        <Example :component="ExRowStatus" :code="ExRowStatusCode" title="Row status" wide>
             <p>Use the <code>row-class</code> prop to return a class name. It's a function that receives <code>row</code> and <code>index</code> parameters.</p>
             <p>Note that <strong>you have to style the class yourself</strong>.</p>
         </Example>
 
-        <Example :component="ExCustomHeaders" :code="ExCustomHeadersCode" title="Custom headers">
+        <Example :component="ExCustomHeaders" :code="ExCustomHeadersCode" title="Custom headers" wide>
             <p>
                 By adding a scoped slot named <code>header</code> in table component you can customize the headers.
                 Use the <code>meta</code> prop on column to pass anything you may need.
@@ -83,7 +83,7 @@
             </p>
         </Example>
 
-        <Example :component="ExSubheadings" :code="ExSubheadingsCode" title="Subheadings">
+        <Example :component="ExSubheadings" :code="ExSubheadingsCode" title="Subheadings" wide>
             <p>
                 Use the <code>subheading</code> prop on columns to add subheadings. This is particularly useful to display a summary when dealing with long tables.
             </p>
@@ -92,7 +92,7 @@
             </p>
         </Example>
 
-        <Example :component="ExSticky" :code="ExStickyCode" title="Sticky Headers and Columns">
+        <Example :component="ExSticky" :code="ExStickyCode" title="Sticky Headers and Columns" wide>
             <p>
                 Use the <code>sticky-header</code> prop to show a scrolling table with fixed headers.
             </p>
@@ -113,15 +113,15 @@
             </b-message>
         </Example>
 
-        <Example :component="ExToggleColumns" :code="ExToggleColumnsCode" title="Toggle columns">
+        <Example :component="ExToggleColumns" :code="ExToggleColumnsCode" title="Toggle columns" wide>
             <b-message type="is-danger">
                 Always use the <code>visible</code> prop to hide/show columns, and <strong>NOT</strong> <code>v-if</code> or <code>v-show</code>.
             </b-message>
         </Example>
 
-        <Example :component="ExFooter" :code="ExFooterCode" title="Footer"/>
+        <Example :component="ExFooter" :code="ExFooterCode" title="Footer" wide/>
 
-        <Example :component="ExAsyncData" :code="ExAsyncDataCode" title="Async data">
+        <Example :component="ExAsyncData" :code="ExAsyncDataCode" title="Async data" stacked>
             <p>
                 Use <code>backend-sorting</code> and <code>backend-pagination</code> props to let those tasks to the backend,
                 then manage it with <code>page-change</code> and <code>sort</code> events.
@@ -129,7 +129,7 @@
             <p><small>API from <a href="https://www.themoviedb.org" target="_blank">TMDb</a>.</small></p>
         </Example>
 
-        <Example :component="ExDraggableRows" :code="ExDraggableRowsCode" title="Draggable rows/columns">
+        <Example :component="ExDraggableRows" :code="ExDraggableRowsCode" title="Draggable rows/columns" wide>
             <p>
                 Use <code>draggable</code>/<code>draggable-column</code> prop to allow rows and columns to be draggable. Manage dragging using <code>dragstart</code>/<code>columndragstart</code>,
                 <code>dragover</code>/<code>columndragover</code> and <code>drop</code>/<code>columndrop</code> events

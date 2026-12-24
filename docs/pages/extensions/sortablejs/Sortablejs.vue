@@ -15,7 +15,7 @@
             </a>
         </div>
 
-        <Example :component="ExSimple" :code="ExSimpleCode" vertical>
+        <Example :component="ExSimple" :code="ExSimpleCode">
             <b-message type="is-info">
                 <p><strong>Sortable is not included in Buefy</strong>, you have to install it:</p>
                 <CodeView code="npm install sortablejs" expanded/>

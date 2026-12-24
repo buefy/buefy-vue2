@@ -1,20 +1,20 @@
 <template>
     <div>
-        <Example :component="ExSimple" :code="ExSimpleCode" vertical/>
+        <Example :component="ExSimple" :code="ExSimpleCode"/>
 
-        <Example :component="ExNonReadonly" :code="ExNonReadonlyCode" title="Non read-only" vertical>
+        <Example :component="ExNonReadonly" :code="ExNonReadonlyCode" title="Non read-only">
             <p>Use <code>editable</code> to let the user type a time.</p>
         </Example>
 
-        <Example :component="ExRange" :code="ExRangeCode" title="Range" vertical>
+        <Example :component="ExRange" :code="ExRangeCode" title="Range">
             <p>You can limit the time range with <code>min-time</code> and <code>max-time</code> props.</p>
         </Example>
 
-        <Example :component="ExFooter" :code="ExFooterCode" title="Footer" vertical>
+        <Example :component="ExFooter" :code="ExFooterCode" title="Footer">
             <p>Any slots are added to the footer of the clockpicker.</p>
         </Example>
 
-        <Example :component="ExColors" :code="ExColorsCode" title="Colors" vertical>
+        <Example :component="ExColors" :code="ExColorsCode" title="Colors" wide>
             <p>
                 Clockpicker supports all <code>is-&lt;color&gt;</code> classes from Bulma, including custom colors added at build time.
                 This can be specified in the <code>class</code> property or in the <code>type</code> property. 
