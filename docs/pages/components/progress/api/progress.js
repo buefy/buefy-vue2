@@ -77,6 +77,13 @@ export default [
                 type: 'String, Array of String',
                 values: '—',
                 default: '<code>undefined</code>: default to browser locale.'
+            },
+            {
+                name: '<code>aria-label</code>',
+                description: 'Accessibility label for the progress bar. By default, the label of the surrounding Field is used',
+                type: 'String',
+                values: '—',
+                default: '—'
             }
         ],
         slots: [
@@ -119,6 +126,13 @@ export default [
                 values: '—',
                 default: 'inherited from parent'
             },
+            {
+                name: '<code>aria-label</code>',
+                description: 'Accessibility label for the bar',
+                type: 'String',
+                values: '—',
+                default: 'inherited from parent'
+            }
         ],
         slots: [
             {

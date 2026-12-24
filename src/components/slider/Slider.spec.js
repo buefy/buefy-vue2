@@ -1,4 +1,5 @@
-import { shallowMount } from '@vue/test-utils'
+import { mount, shallowMount } from '@vue/test-utils'
+import BField from '@components/field/Field'
 import BSlider from '@components/slider/Slider'
 
 let wrapper
@@ -102,5 +103,25 @@ describe('BSlider', () => {
     it('passes tooltip-always prop to b-slider-thumb component', () => {
         wrapper.setProps({ tooltipAlways: true })
         expect(wrapper.find('b-slider-thumb-stub').props().tooltipAlways).toBe(true)
+    })
+
+    it('names the thumbs for screen readers', () => {
+        const labels = (template) => mount({ template, components: { BField, BSlider } })
+            .findAll('[role=slider]').wrappers
+            .map((thumb) => thumb.attributes('aria-label'))
+
+        expect(labels('<BSlider/>')).toEqual([undefined])
+        expect(labels('<BSlider aria-label="Fan"/>')).toEqual(['Fan'])
+        expect(labels('<BSlider :value="[1, 5]" aria-label="Price"/>')).toEqual(['Price', 'Price'])
+        expect(labels(`<BSlider :value="[1, 5]" :aria-label="['From', 'To']"/>`))
+            .toEqual(['From', 'To'])
+
+        // uses the label of the closest field that has one
+        expect(labels('<BField label="Volume"><BSlider/></BField>')).toEqual(['Volume'])
+        expect(labels('<BField label="Volume"><BSlider/><i/></BField>')).toEqual(['Volume'])
+        expect(labels('<BField label="A"><BField label="B"><BSlider/></BField></BField>'))
+            .toEqual(['B'])
+        expect(labels('<BField label="Volume"><BSlider aria-label="Fan"/></BField>'))
+            .toEqual(['Fan'])
     })
 })

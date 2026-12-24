@@ -31,7 +31,7 @@
                 :aria-valuemin="min"
                 :aria-valuemax="max"
                 aria-orientation="horizontal"
-                :aria-label="Array.isArray(ariaLabel) ? ariaLabel[0] : ariaLabel"
+                :aria-label="getThumbLabel(0)"
                 :aria-disabled="disabled"
                 @dragstart="onDragStart"
                 @dragend="onDragEnd" />
@@ -51,7 +51,7 @@
                 :aria-valuemin="min"
                 :aria-valuemax="max"
                 aria-orientation="horizontal"
-                :aria-label="Array.isArray(ariaLabel) ? ariaLabel[1] : ''"
+                :aria-label="getThumbLabel(1)"
                 :aria-disabled="disabled"
                 @dragstart="onDragStart"
                 @dragend="onDragEnd" />
@@ -63,6 +63,7 @@
 import SliderThumb from './SliderThumb.vue'
 import SliderTick from './SliderTick.vue'
 import config from '../../utils/config'
+import FieldLabelMixin from '../../utils/FieldLabelMixin'
 import {bound} from '../../utils/helpers'
 
 export default {
@@ -71,6 +72,7 @@ export default {
         [SliderThumb.name]: SliderThumb,
         [SliderTick.name]: SliderTick
     },
+    mixins: [FieldLabelMixin],
     props: {
         value: {
             type: [Number, Array],
@@ -226,6 +228,10 @@ export default {
         }
     },
     methods: {
+        getThumbLabel(index) {
+            const label = this.accessibleLabel
+            return Array.isArray(label) ? label[index] : label
+        },
         setValues(newValue) {
             if (this.min > this.max) {
                 return

@@ -5,6 +5,7 @@
             ref="progress"
             class="progress"
             :class="[newType, { 'is-squared': !rounded }]"
+            :aria-label="accessibleLabel"
             :max="max"
             :value="value">{{ newValue }}</progress>
         <slot v-else name="bar" />
@@ -16,11 +17,12 @@
 
 <script>
 import config from '../../utils/config'
+import FieldLabelMixin from '../../utils/FieldLabelMixin'
 import ProviderParentMixin from '../../utils/ProviderParentMixin'
 
 export default {
     name: 'BProgress',
-    mixins: [ProviderParentMixin('progress')],
+    mixins: [ProviderParentMixin('progress'), FieldLabelMixin],
     props: {
         type: {
             type: [String, Object],
@@ -66,7 +68,8 @@ export default {
             default: () => {
                 return config.defaultLocale
             }
-        }
+        },
+        ariaLabel: String
     },
     computed: {
         isIndeterminate() {

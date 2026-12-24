@@ -34,4 +34,14 @@ describe('BMessage', () => {
         })
         expect(wrapper.find('a').exists()).toBeTruthy()
     })
+
+    it('hides the countdown bar from screen readers', () => {
+        const wrapper = shallowMount(BMessage, {
+            propsData: { autoClose: true, progressBar: true },
+            stubs: ['b-progress']
+        })
+
+        expect(wrapper.find('.auto-close-progress').attributes('aria-hidden')).toBe('true')
+        wrapper.destroy()
+    })
 })
