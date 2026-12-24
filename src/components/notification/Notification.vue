@@ -46,8 +46,13 @@
 <script>
 import MessageMixin from '../../utils/MessageMixin'
 
+import Progress from '../progress/Progress.vue'
+
 export default {
     name: 'BNotification',
+    components: {
+        [Progress.name]: Progress
+    },
     mixins: [MessageMixin],
     props: {
         position: String,

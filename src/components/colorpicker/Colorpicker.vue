@@ -110,6 +110,7 @@ import Input from '../input/Input.vue'
 import Field from '../field/Field.vue'
 import Select from '../select/Select.vue'
 import Icon from '../icon/Icon.vue'
+import Button from '../button/Button.vue'
 
 import ColorpickerHSLRepresentationTriangle from './ColorpickerHSLRepresentationTriangle.vue'
 import ColorpickerHSLRepresentationSquare from './ColorpickerHSLRepresentationSquare.vue'
@@ -137,6 +138,7 @@ export default {
         [Field.name]: Field,
         [Select.name]: Select,
         [Icon.name]: Icon,
+        [Button.name]: Button,
         [Dropdown.name]: Dropdown,
         [DropdownItem.name]: DropdownItem
     },
