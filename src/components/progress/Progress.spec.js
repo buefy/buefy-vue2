@@ -1,5 +1,7 @@
-import { shallowMount } from '@vue/test-utils'
+import { mount, shallowMount } from '@vue/test-utils'
+import BField from '@components/field/Field'
 import BProgress from '@components/progress/Progress'
+import BProgressBar from '@components/progress/ProgressBar'
 
 describe('BProgress', () => {
     it('is called', () => {
@@ -78,5 +80,25 @@ describe('BProgress', () => {
                 expect(wrapper.find('.progress').text()).toEqual(`${value}.00`)
             })
         })
+    })
+
+    it('names the progress bar for screen readers', () => {
+        const labels = (template) => mount({
+            template,
+            components: { BField, BProgress, BProgressBar }
+        }).findAll('progress, [role=progressbar]').wrappers
+            .map((bar) => bar.attributes('aria-label'))
+
+        expect(labels('<BProgress/>')).toEqual([undefined])
+        expect(labels('<BProgress aria-label="Upload"/>')).toEqual(['Upload'])
+        expect(labels('<BField label="Upload"><BProgress/></BField>')).toEqual(['Upload'])
+        expect(labels(`
+            <BProgress aria-label="Disk">
+                <template #bar>
+                    <BProgressBar :value="10"/>
+                    <BProgressBar :value="20" aria-label="Photos"/>
+                </template>
+            </BProgress>
+        `)).toEqual(['Disk', 'Photos'])
     })
 })

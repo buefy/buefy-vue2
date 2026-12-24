@@ -1,5 +1,6 @@
 <template>
     <div>
+        <SiteAnnouncement/>
         <TheNavbar/>
 
         <section class="documentation">
@@ -29,6 +30,7 @@
 </template>
 
 <script>
+import SiteAnnouncement from '@/components/SiteAnnouncement'
 import TheHeader from '@/components/TheHeader'
 import TheNavbar from '@/components/TheNavbar'
 import TheFooter from '@/components/TheFooter'
@@ -38,6 +40,7 @@ import menuData from '@/data/menu'
 
 export default {
     components: {
+        SiteAnnouncement,
         TheHeader,
         TheNavbar,
         TheFooter,

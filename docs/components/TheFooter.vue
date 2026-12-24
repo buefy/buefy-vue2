@@ -69,7 +69,7 @@
                                     v-else
                                     :href="link.href"
                                     target="_blank"
-                                    rel="noopener">
+                                    :rel="link.rel || 'noopener'">
                                     {{ link.label }}
                                 </a>
                             </li>
@@ -82,6 +82,8 @@
 </template>
 
 <script>
+import AnnouncementMixin from '../announcement'
+
 const REPOSITORY = 'https://github.com/buefy/buefy-vue2'
 
 // Same groups as the footer of the Vue 3 documentation
@@ -128,8 +130,23 @@ const groups = [
 ]
 
 export default {
-    data() {
-        return { groups }
+    mixins: [AnnouncementMixin],
+    computed: {
+        groups() {
+            if (!this.isAnnouncementActive) return groups
+
+            const announcementLink = {
+                label: this.announcement.footerLabel,
+                href: this.announcement.url,
+                rel: 'noopener noreferrer'
+            }
+            return groups.map(({ title, links }) => ({
+                title,
+                links: links.reduce((result, link) => result.concat(
+                    link.label === 'GitHub Discussions' ? [link, announcementLink] : link
+                ), [])
+            }))
+        }
     }
 }
 </script>

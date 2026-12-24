@@ -97,6 +97,7 @@ import config from '../../utils/config'
 
 import Datepicker from '../datepicker/Datepicker.vue'
 import Timepicker from '../timepicker/Timepicker.vue'
+import Input from '../input/Input.vue'
 
 const AM = 'AM'
 const PM = 'PM'
@@ -104,7 +105,8 @@ export default {
     name: 'BDatetimepicker',
     components: {
         [Datepicker.name]: Datepicker,
-        [Timepicker.name]: Timepicker
+        [Timepicker.name]: Timepicker,
+        [Input.name]: Input
     },
     mixins: [FormElementMixin],
     inheritAttrs: false,

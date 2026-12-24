@@ -1,5 +1,6 @@
 <template>
     <section class="home">
+        <SiteAnnouncement/>
         <TheNavbar light/>
         <main id="content" tabindex="-1">
             <div class="hero is-fullheight is-primary">
@@ -164,6 +165,7 @@
 
 <script>
     import ScrollReveal from 'scrollreveal'
+    import SiteAnnouncement from '../components/SiteAnnouncement'
     import TheNavbar from '../components/TheNavbar'
     import TheFooter from '../components/TheFooter'
     import Package from '../../package.json'
@@ -174,6 +176,7 @@
     export default {
         name: 'App',
         components: {
+            SiteAnnouncement,
             TheNavbar,
             TheFooter
         },

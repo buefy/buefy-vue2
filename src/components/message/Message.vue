@@ -35,6 +35,7 @@
             <b-progress
                 v-if="autoClose && progressBar"
                 class="auto-close-progress"
+                aria-hidden="true"
                 :value="remainingTime - 1"
                 :max="duration / 1000 - 1"
                 :type="type"
@@ -46,8 +47,13 @@
 <script>
 import MessageMixin from '../../utils/MessageMixin'
 
+import Progress from '../progress/Progress.vue'
+
 export default {
     name: 'BMessage',
+    components: {
+        [Progress.name]: Progress
+    },
     mixins: [MessageMixin],
     props: {
         ariaCloseLabel: {

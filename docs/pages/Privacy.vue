@@ -82,13 +82,26 @@
             The StackBlitz button opens a new tab and sends the code of the example to StackBlitz.
             From then on, the privacy policy of that website applies.
         </p>
+        <p>
+            Our developer survey runs on Microsoft Forms, on Microsoft's website. Microsoft processes your visit
+            and the answers you submit there, and we read those answers.
+        </p>
 
         <h2>Cookies and browser storage</h2>
+        <p>The site's own code sets no cookies. It saves two things in your browser's local storage:</p>
+        <ul>
+            <li>
+                <code>buefy-vue2-customizer</code>: your theme, if you change colors or sizes in the theme customizer.
+                The customizer's <em>Reset</em> button deletes it.
+            </li>
+            <li>
+                <code>buefy:announcement:…:dismissed</code>: that you closed an announcement, so that it stays closed.
+                It contains no information about you.
+            </li>
+        </ul>
         <p>
-            The site's own code sets no cookies. If you change colors or sizes in the theme customizer, your theme is saved in
-            your browser's local storage under <code>buefy-vue2-customizer</code>, so that it is still there on your
-            next visit. It is never sent to us. The customizer's <em>Reset</em> button deletes it, and so does clearing
-            the data of this site in your browser.
+            Both are still there on your next visit and are never sent to us. Clearing the data of this site in your
+            browser deletes them.
         </p>
         <p>
             Earlier versions of this site used Google Analytics. If you visited before, your browser may
