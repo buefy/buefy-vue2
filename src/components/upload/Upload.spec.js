@@ -13,6 +13,18 @@ describe('BUpload', () => {
         expect(wrapper.isVueInstance()).toBeTruthy()
     })
 
+    it.each([
+        ['image/svg+xml', 'image/svg+xml', true],
+        ['image/svg+xml', 'image/png', false],
+        ['image/*', 'image/svg+xml', true],
+        ['*/*', 'image/png', true],
+        ['*/*', '', true],
+        ['*', 'image/png', true]
+    ])('checks accept="%s" against a file of type "%s"', (accept, type, isAccepted) => {
+        wrapper.setProps({ accept })
+        expect(wrapper.vm.checkType(new File(['a'], 'a', { type }))).toBe(isAccepted)
+    })
+
     it('render correctly', () => {
         expect(wrapper.html()).toMatchSnapshot()
     })

@@ -167,9 +167,11 @@ export default {
                         if (extension === type.toLowerCase()) {
                             valid = true
                         }
+                    } else if (type === '*' || type === '*/*') {
+                        valid = true
                     } else {
-                        // check mime type
-                        if (file.type.match(type)) {
+                        // check mime type, where `+` is a literal, e.g. image/svg+xml
+                        if (file.type.match(type.replace(/\+/g, '\\+'))) {
                             valid = true
                         }
                     }

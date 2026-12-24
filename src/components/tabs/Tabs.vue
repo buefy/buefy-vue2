@@ -30,7 +30,7 @@
                         :tabindex="childItem.isActive ? 0 : -1"
                         @focus.native="currentFocus = childIdx"
                         @click.native="childClick(childItem)"
-                        @keydown="manageTabKeydown($event, childItem)"
+                        @keydown.native="manageTabKeydown($event, childItem)"
                     />
                     <a
                         ref="tabLink"
