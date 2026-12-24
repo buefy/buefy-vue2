@@ -6,7 +6,17 @@ import config, {setOptions} from '@utils/config'
 let wrapper
 
 describe('BDialog', () => {
-    HTMLElement.prototype.focus = jest.fn()
+    // Shared with the specs that run later in the same process
+    const { focus } = HTMLElement.prototype
+
+    beforeAll(() => {
+        HTMLElement.prototype.focus = jest.fn()
+    })
+
+    afterAll(() => {
+        HTMLElement.prototype.focus = focus
+    })
+
     beforeEach(() => {
         wrapper = shallowMount(BDialog, {
             attachToDocument: true
