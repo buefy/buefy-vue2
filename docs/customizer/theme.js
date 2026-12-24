@@ -63,7 +63,11 @@ export const sections = [
 // Lists and maps, which do not fit in a text field
 const isCollection = (variable) => /-(colors|sizes)$/.test(variable)
 
-const stripTags = (html) => html.replace(/<[^>]*>/g, '').trim()
+// The tables contain HTML: `<code>$name</code>`
+const getCode = (html) => {
+    const match = /^<code>([^<]*)<\/code>$/.exec(html)
+    return match ? match[1].trim() : ''
+}
 
 /**
  * Settings of a component, from the data of its "Variables" table.
@@ -72,9 +76,9 @@ const stripTags = (html) => html.replace(/<[^>]*>/g, '').trim()
 export function getComponentSettings(variables) {
     return variables
         .map(({ name, description, default: value }) => ({
-            variable: stripTags(name),
+            variable: getCode(name),
             description,
-            default: stripTags(value)
+            default: getCode(value)
         }))
         .filter(({ variable }) => /^\$[\w-]+$/.test(variable) && !isCollection(variable))
 }
