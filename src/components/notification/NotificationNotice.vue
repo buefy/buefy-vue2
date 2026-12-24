@@ -15,8 +15,13 @@ import config from '../../utils/config'
 import NoticeMixin from '../../utils/NoticeMixin'
 import { removeElement } from '../../utils/helpers'
 
+import Notification from './Notification.vue'
+
 export default {
     name: 'BNotificationNotice',
+    components: {
+        [Notification.name]: Notification
+    },
     mixins: [NoticeMixin],
     data() {
         return {
