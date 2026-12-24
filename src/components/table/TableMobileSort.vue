@@ -3,6 +3,7 @@
         <div class="field has-addons">
             <b-select
                 v-model="sortMultipleSelect"
+                :aria-label="ariaSortByLabel"
                 expanded
                 v-if="sortMultiple">
                 <option
@@ -23,6 +24,7 @@
             </b-select>
             <b-select
                 v-model="mobileSort"
+                :aria-label="ariaSortByLabel"
                 expanded
                 v-else>
                 <template v-if="placeholder">
@@ -48,6 +50,8 @@
                     v-if="sortMultiple && sortMultipleData.length > 0" >
                     <button
                         class="button is-primary"
+                        type="button"
+                        :aria-label="ariaSortDirectionLabel"
                         @click="sort">
                         <b-icon
                             :class="{ 'is-desc': columnIsDesc(sortMultipleSelect) }"
@@ -59,6 +63,7 @@
                     </button>
                     <button
                         class="button is-primary"
+                        type="button"
                         :aria-label="ariaRemoveSortLabel"
                         @click="removePriority">
                         <b-icon
@@ -71,6 +76,8 @@
                 <button
                     v-else-if="!sortMultiple"
                     class="button is-primary"
+                    type="button"
+                    :aria-label="ariaSortDirectionLabel"
                     @click="sort">
                     <b-icon
                         v-show="currentSortColumn === mobileSort"
@@ -115,6 +122,8 @@ export default {
             type: Boolean,
             default: false
         },
+        ariaSortByLabel: String,
+        ariaSortDirectionLabel: String,
         ariaRemoveSortLabel: String
     },
     data() {

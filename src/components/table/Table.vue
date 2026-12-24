@@ -14,6 +14,8 @@
             :icon-pack="iconPack"
             :sort-icon="sortIcon"
             :sort-icon-size="sortIconSize"
+            :aria-sort-by-label="ariaSortByLabel"
+            :aria-sort-direction-label="ariaSortDirectionLabel"
             :aria-remove-sort-label="ariaRemoveSortLabel"
             @sort="(column, event) => sort(column, null, event)"
             @removePriority="(column) => removeSortingPriority(column)"
@@ -82,12 +84,13 @@
                         <th
                             v-for="(column, index) in visibleColumns"
                             :key="column.newKey + ':' + index + 'header'"
-                            v-bind="column.thAttrs(column)"
+                            v-bind="getHeaderAttrs(column)"
                             :class="[column.thClasses, {
                                 'is-current-sort': !sortMultiple && currentSortColumn === column,
                             }]"
                             :style="column.thStyle"
                             @click.stop="sort(column, null, $event)"
+                            @keydown.enter.space.self="sortOnKeydown(column, $event)"
                             :draggable="canDragColumn"
                             @dragstart="handleColumnDragStart($event, column, index)"
                             @dragend="handleColumnDragEnd($event, column, index)"
@@ -612,6 +615,14 @@ export default {
         ariaPreviousLabel: String,
         ariaPageLabel: String,
         ariaCurrentLabel: String,
+        ariaSortByLabel: {
+            type: String,
+            default: 'Sort by'
+        },
+        ariaSortDirectionLabel: {
+            type: String,
+            default: 'Change sort direction'
+        },
         ariaRemoveSortLabel: {
             type: String,
             default: 'Remove sorting'
@@ -1069,6 +1080,36 @@ export default {
                 }
                 this.currentSortColumn = column
             }
+        },
+
+        /**
+        * Enter and Space on the header cell do the same as a click.
+        */
+        sortOnKeydown(column, event) {
+            if (!column.sortable) return
+            // Space would scroll the page
+            event.preventDefault()
+            // A held key would keep flipping the direction
+            if (event.repeat) return
+            this.sort(column, null, event)
+        },
+
+        /**
+        * Attributes of a header cell. Those of the `th-attrs` prop take precedence.
+        */
+        getHeaderAttrs(column) {
+            const attrs = column.sortable
+                ? { tabindex: 0, 'aria-sort': this.getAriaSort(column) }
+                : {}
+            return Object.assign(attrs, column.thAttrs(column))
+        },
+
+        getAriaSort(column) {
+            const priority = this.sortMultiple && this.sortMultipleDataComputed.filter((i) =>
+                i.field === column.field)[0]
+            if (priority) return priority.order === 'desc' ? 'descending' : 'ascending'
+            if (this.currentSortColumn !== column) return null
+            return this.isAsc ? 'ascending' : 'descending'
         },
 
         doSortSingleColumn(column) {
