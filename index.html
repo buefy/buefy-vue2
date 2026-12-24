@@ -41,6 +41,20 @@
     <meta name="twitter:image" content="https://buefy.org/static/img/buefy-banner.png">
 
     <title>Buefy: lightweight UI components for Vue.js based on Bulma</title>
+
+    <!-- The saved HTML contains the announcement (docs/announcement.js). Hide it before the first
+         paint when this visitor dismissed it, or when it has not started or is over. -->
+    <script>
+        (function (announcement) {
+            var now = Date.now()
+            var isHidden = now < Date.parse(announcement.startsAt) || now >= Date.parse(announcement.endsAt)
+            try {
+                isHidden = isHidden ||
+                    localStorage.getItem('buefy:announcement:' + announcement.id + ':dismissed') === 'true'
+            } catch (e) {}
+            if (isHidden) document.documentElement.className += ' is-announcement-hidden'
+        })(<%= JSON.stringify(require('./docs/data/announcement.json')) %>)
+    </script>
 </head>
 
 <body>

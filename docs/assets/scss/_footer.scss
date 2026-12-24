@@ -1,11 +1,33 @@
 .footer {
     position: relative;
-    .footer-label {
-        text-transform: uppercase;
-        font-weight: $weight-bold;
-        padding-bottom: 1rem;
-        &:not(:first-child) {
-            padding-top: 1rem;
+    .footer-links {
+        .footer-label {
+            margin: 0 0 0.75rem;
+            color: $grey-dark;
+            font-size: 0.75rem;
+            font-weight: $weight-bold;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+        ul {
+            margin: 0;
+            list-style: none;
+        }
+        li {
+            margin: 0 0 0.6rem;
+        }
+        a {
+            color: $text;
+            font-size: 0.875rem;
+            font-weight: $weight-medium;
+            text-decoration: none;
+            &:hover,
+            &:focus {
+                text-decoration: underline;
+            }
+            &.is-active {
+                color: $primary;
+            }
         }
     }
 }

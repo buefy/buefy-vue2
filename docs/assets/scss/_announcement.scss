@@ -1,0 +1,85 @@
+.site-announcement {
+    background-color: $background;
+    border-bottom: 1px solid $border;
+    color: $text;
+    font-size: 0.875rem;
+
+    // Set before the first paint by the script in index.html
+    .is-announcement-hidden & {
+        display: none;
+    }
+
+    > .container {
+        display: flex;
+        align-items: center;
+        padding: 0.375rem 0.75rem;
+    }
+
+    strong {
+        color: inherit;
+    }
+
+    .site-announcement-content {
+        display: flex;
+        flex: 1;
+        flex-wrap: wrap;
+        align-items: center;
+
+        > p {
+            margin: 0.1875rem 1rem 0.1875rem 0;
+        }
+    }
+
+    .button {
+        min-height: 2.25rem;
+    }
+
+    .site-announcement-dismiss {
+        display: inline-flex;
+        flex-shrink: 0;
+        align-items: center;
+        justify-content: center;
+        width: 2.25rem;
+        height: 2.25rem;
+        margin-left: 0.5rem;
+        padding: 0;
+        border: none;
+        border-radius: $radius;
+        background: none;
+        color: inherit;
+        cursor: pointer;
+
+        &:hover {
+            background-color: $border;
+        }
+    }
+
+    .button:focus-visible,
+    .site-announcement-dismiss:focus-visible {
+        outline: 2px solid $text;
+        outline-offset: 2px;
+    }
+
+    // Lines up with the logo of the navbar
+    @include desktop {
+        > .container {
+            padding-right: 0;
+            padding-left: 0;
+        }
+    }
+
+    @include touch {
+        > .container {
+            align-items: flex-start;
+        }
+
+        .button {
+            min-height: 2.75rem;
+        }
+
+        .site-announcement-dismiss {
+            width: 2.75rem;
+            height: 2.75rem;
+        }
+    }
+}
