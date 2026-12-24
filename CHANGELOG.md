@@ -1,5 +1,17 @@
 # Buefy Changelog
 
+## 0.9.32
+
+### Fixes
+
+* Fix [#68](https://github.com/buefy/buefy-vue2/pull/68) `Color` - parsing a very long invalid `rgb()` / `rgba()` value could freeze the page
+* Fix [#71](https://github.com/buefy/buefy-vue2/pull/71) `Modal`, `Sidebar` and `Dropdown` - the page could not scroll after navigating away from a `<keep-alive>` page with an open overlay. Overlays that stay visible (fixed sidebar, `append-to-body` dropdown, programmatic modal) still lock it.
+
+### Documentation
+
+* [#69](https://github.com/buefy/buefy-vue2/pull/69) Examples open in StackBlitz instead of CodePen, with Vue 2 and Buefy 0.9
+* [#70](https://github.com/buefy/buefy-vue2/pull/70) The CDN links now load Buefy 0.x instead of Buefy 3
+
 ## 0.9.31
 
 ### Fixes
