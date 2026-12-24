@@ -14,7 +14,10 @@
                     <a
                         class="step-link"
                         :class="{'is-clickable': isItemClickable(childItem)}"
-                        @click="isItemClickable(childItem) && childClick(childItem)">
+                        :role="isItemClickable(childItem) ? 'button' : null"
+                        :tabindex="getItemTabindex(childItem)"
+                        @click="isItemClickable(childItem) && childClick(childItem)"
+                        @keydown.enter.space="onItemKeydown($event, childItem)">
                         <div class="step-marker">
                             <b-icon
                                 v-if="childItem.icon"
@@ -41,8 +44,11 @@
                 <a
                     role="button"
                     class="pagination-previous"
+                    tabindex="0"
                     :disabled="navigationProps.previous.disabled"
+                    :aria-disabled="navigationProps.previous.disabled ? 'true' : null"
                     @click.prevent="navigationProps.previous.action"
+                    @keydown.enter.space.prevent="navigationProps.previous.action"
                     :aria-label="ariaPreviousLabel">
                     <b-icon
                         :icon="iconPrev"
@@ -53,8 +59,11 @@
                 <a
                     role="button"
                     class="pagination-next"
+                    tabindex="0"
                     :disabled="navigationProps.next.disabled"
+                    :aria-disabled="navigationProps.next.disabled ? 'true' : null"
                     @click.prevent="navigationProps.next.action"
+                    @keydown.enter.space.prevent="navigationProps.next.action"
                     :aria-label="ariaNextLabel">
                     <b-icon
                         :icon="iconNext"
@@ -123,8 +132,14 @@ export default {
             },
             default: 'minimalist'
         },
-        ariaNextLabel: String,
-        ariaPreviousLabel: String
+        ariaNextLabel: {
+            type: String,
+            default: 'Next step'
+        },
+        ariaPreviousLabel: {
+            type: String,
+            default: 'Previous step'
+        }
     },
     computed: {
         // Override mixin implementation to always have a value
@@ -230,6 +245,26 @@ export default {
                 return stepItem.index < this.activeItem.index
             }
             return stepItem.clickable
+        },
+
+        /**
+         * Clickable steps can be reached with the Tab key. The active step can
+         * only hold the focus, so that it is not lost when a step is selected
+         * with the keyboard.
+         */
+        getItemTabindex(stepItem) {
+            if (this.isItemClickable(stepItem)) return 0
+            return stepItem.isActive ? -1 : null
+        },
+
+        /**
+         * Select a clickable step with Enter or Space.
+         */
+        onItemKeydown(event, stepItem) {
+            if (!this.isItemClickable(stepItem)) return
+
+            event.preventDefault()
+            this.childClick(stepItem)
         },
 
         /**

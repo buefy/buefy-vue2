@@ -121,18 +121,18 @@ export default [
                 default: '<code>minimalist</code>'
             },
             {
-                name: '<code>aria-page-label</code>',
-                description: 'Accessibility label for the page link. If passed, this text will be prepended to the number of the page.',
+                name: '<code>aria-next-label</code>',
+                description: 'Accessibility label for the next step button.',
                 type: 'String',
                 values: '—',
-                default: '—'
+                default: '<code>Next step</code>'
             },
             {
-                name: '<code>aria-current-label</code>',
-                description: 'Accessibility label for the current page link. If passed, this text will be prepended to the current page.',
+                name: '<code>aria-previous-label</code>',
+                description: 'Accessibility label for the previous step button.',
                 type: 'String',
                 values: '—',
-                default: '—'
+                default: '<code>Previous step</code>'
             }
         ],
         slots: [

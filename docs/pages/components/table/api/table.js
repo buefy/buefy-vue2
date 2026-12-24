@@ -437,14 +437,14 @@ export default [
                 description: 'Accessibility label for the next page link (if <code>paginated</code>)',
                 type: 'String',
                 values: '—',
-                default: '—'
+                default: '<code>Next page</code>'
             },
             {
                 name: '<code>aria-previous-label</code>',
                 description: 'Accessibility label for the previous page link (if <code>paginated</code>)',
                 type: 'String',
                 values: '—',
-                default: '—'
+                default: '<code>Previous page</code>'
             },
             {
                 name: '<code>aria-page-label</code>',

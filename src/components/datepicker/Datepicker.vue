@@ -62,7 +62,8 @@
                                 role="button"
                                 href="#"
                                 :disabled="disabled"
-                                :aria-label="ariaPreviousLabel"
+                                :aria-label="ariaPreviousLabel ||
+                                (isTypeMonth ? 'Previous year' : 'Previous month')"
                                 @click.prevent="prev"
                                 @keydown.enter.prevent="prev"
                                 @keydown.space.prevent="prev">
@@ -79,7 +80,8 @@
                                 role="button"
                                 href="#"
                                 :disabled="disabled"
-                                :aria-label="ariaNextLabel"
+                                :aria-label="ariaNextLabel ||
+                                (isTypeMonth ? 'Next year' : 'Next month')"
                                 @click.prevent="next"
                                 @keydown.enter.prevent="next"
                                 @keydown.space.prevent="next">

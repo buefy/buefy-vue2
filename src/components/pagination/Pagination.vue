@@ -159,8 +159,14 @@ export default {
                 return config.defaultIconNext
             }
         },
-        ariaNextLabel: String,
-        ariaPreviousLabel: String,
+        ariaNextLabel: {
+            type: String,
+            default: 'Next page'
+        },
+        ariaPreviousLabel: {
+            type: String,
+            default: 'Previous page'
+        },
         ariaPageLabel: String,
         ariaCurrentLabel: String,
         pageInput: {
