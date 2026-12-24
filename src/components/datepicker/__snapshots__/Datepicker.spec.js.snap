@@ -4,7 +4,7 @@ exports[`BDatepicker render correctly 1`] = `
 <div class="datepicker control"><b-dropdown-stub maxheight="200" triggers="click" mobilemodal="true" ariarole="dialog" animation="fade" trapfocus="true" closeonclick="true" canclose="true" appendtobodycopyparent="true" triggertabindex="-1"> <b-dropdown-item-stub custom="true" focusable="true" ariarole="" class="">
       <div>
         <header class="datepicker-header">
-          <div class="pagination field is-centered"><a role="button" href="#" class="pagination-previous"><b-icon-stub type="is-primary is-clickable" icon="chevron-left" both="true"></b-icon-stub></a> <a role="button" href="#" class="pagination-next"><b-icon-stub type="is-primary is-clickable" icon="chevron-right" both="true"></b-icon-stub></a>
+          <div class="pagination field is-centered"><a role="button" href="#" aria-label="Previous month" class="pagination-previous"><b-icon-stub type="is-primary is-clickable" icon="chevron-left" both="true"></b-icon-stub></a> <a role="button" href="#" aria-label="Next month" class="pagination-next"><b-icon-stub type="is-primary is-clickable" icon="chevron-right" both="true"></b-icon-stub></a>
             <div class="pagination-list"><b-field-stub addons="true"><b-select-stub usehtml5validation="true" statusicon="true" value="7">
                   <option value="0">
                     January

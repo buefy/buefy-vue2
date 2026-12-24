@@ -30,6 +30,23 @@ describe('BPagination', () => {
         expect(wrapper.html()).toMatchSnapshot()
     })
 
+    it('reacts to Space like a button', () => {
+        const press = (tag) => {
+            const click = jest.fn()
+            const wrapper = shallowMount(BPaginationButton, {
+                propsData: { tag, page: { ...defaultProps.page, click } }
+            })
+            const event = new KeyboardEvent('keydown', { key: ' ', cancelable: true })
+            wrapper.element.dispatchEvent(event)
+            return [click.mock.calls.length, event.defaultPrevented]
+        }
+
+        // prevents the default so that Space does not scroll the page
+        expect(press('a')).toEqual([1, true])
+        // the browser already clicks native buttons
+        expect(press('button')).toEqual([0, false])
+    })
+
     it('returns href as expected', () => {
         expect(wrapper.vm.href).toBe('#')
 

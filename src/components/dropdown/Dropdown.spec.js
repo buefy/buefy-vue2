@@ -23,6 +23,24 @@ describe('BDropdown', () => {
         expect(wrapper.html()).toMatchSnapshot()
     })
 
+    it('hides the menu from screen readers only when it is not visible', () => {
+        const isHidden = () => wrapper.find('.dropdown-menu').attributes('aria-hidden') === 'true'
+
+        expect(isHidden()).toBe(true)
+
+        wrapper.setData({ isActive: true })
+        expect(isHidden()).toBe(false)
+
+        wrapper.setData({ isActive: false, isHoverable: true })
+        expect(isHidden()).toBe(false)
+
+        wrapper.setData({ isHoverable: false })
+        expect(isHidden()).toBe(true)
+
+        wrapper.setProps({ inline: true })
+        expect(isHidden()).toBe(false)
+    })
+
     it('manage props validator', () => {
         const position = wrapper.vm.$options.props.position
 

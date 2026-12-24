@@ -83,6 +83,20 @@ describe('BDatepicker', () => {
         expect(wrapper.isVueInstance()).toBeTruthy()
     })
 
+    it('names the previous and next buttons for screen readers', () => {
+        const labels = () => ['previous', 'next'].map((name) => {
+            return wrapper.find(`.pagination-${name}`).attributes('aria-label')
+        })
+
+        expect(labels()).toEqual(['Previous month', 'Next month'])
+
+        wrapper.setProps({ type: 'month' })
+        expect(labels()).toEqual(['Previous year', 'Next year'])
+
+        wrapper.setProps({ ariaPreviousLabel: 'Back', ariaNextLabel: 'Forward' })
+        expect(labels()).toEqual(['Back', 'Forward'])
+    })
+
     it('render correctly', () => {
         wrapper.setProps({dateCreator: () => {}})
         expect(wrapper.html()).toMatchSnapshot()

@@ -14,7 +14,10 @@
                     <a
                         class="step-link"
                         :class="{'is-clickable': isItemClickable(childItem)}"
-                        @click="isItemClickable(childItem) && childClick(childItem)">
+                        :role="isItemClickable(childItem) ? 'button' : null"
+                        :tabindex="getItemTabindex(childItem)"
+                        @click="isItemClickable(childItem) && childClick(childItem)"
+                        @keydown.enter.space="onItemKeydown($event, childItem)">
                         <div class="step-marker">
                             <b-icon
                                 v-if="childItem.icon"
@@ -242,6 +245,26 @@ export default {
                 return stepItem.index < this.activeItem.index
             }
             return stepItem.clickable
+        },
+
+        /**
+         * Clickable steps can be reached with the Tab key. The active step can
+         * only hold the focus, so that it is not lost when a step is selected
+         * with the keyboard.
+         */
+        getItemTabindex(stepItem) {
+            if (this.isItemClickable(stepItem)) return 0
+            return stepItem.isActive ? -1 : null
+        },
+
+        /**
+         * Select a clickable step with Enter or Space.
+         */
+        onItemKeydown(event, stepItem) {
+            if (!this.isItemClickable(stepItem)) return
+
+            event.preventDefault()
+            this.childClick(stepItem)
         },
 
         /**
