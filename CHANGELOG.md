@@ -1,5 +1,24 @@
 # Buefy Changelog
 
+## 0.9.34
+
+This release fixes components that were incomplete when installed on their own, e.g. with `Vue.use(Message)`, and continues the screen reader improvements of 0.9.33. Snapshot tests that render sliders, progress bars or auto-closing messages and notifications may show changed attributes.
+
+### Fixes
+
+* Fix [#87](https://github.com/buefy/buefy-vue2/pull/87) Components that were missing parts when they were the only ones installed:
+    * `Message` and `Notification` - the countdown bar of `progress-bar`
+    * `Tag` - the icon and the custom close icon
+    * `Datetimepicker` - the input on mobile devices with the native picker
+    * `Colorpicker` - the button that opens it
+* Fix [#85](https://github.com/buefy/buefy-vue2/pull/85) `Slider` - had no name for screen readers inside a `Field`, and a range with a single `aria-label` only named its first thumb. The `label` of the field now names the slider, and a single `aria-label` names both thumbs.
+* Fix [#85](https://github.com/buefy/buefy-vue2/pull/85) `Progress` - `aria-label` did not name the progress bar for screen readers. It now does, with the `label` of the surrounding `Field` as fallback, and each `b-progress-bar` can have its own.
+* Fix [#85](https://github.com/buefy/buefy-vue2/pull/85) `Message` and `Notification` - screen readers no longer announce the countdown bar of `progress-bar`, which is only visual
+
+### Documentation
+
+* [#86](https://github.com/buefy/buefy-vue2/pull/86) The footer has the same link groups as the Buefy for Vue 3 docs, and the site announces the 2027 developer survey
+
 ## 0.9.33
 
 This release improves screen reader and keyboard support. The new default labels are in English: set the label props if your site uses another language. Snapshot tests that render these components may show the new attributes.
