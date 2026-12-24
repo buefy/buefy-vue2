@@ -5,7 +5,6 @@ import router from './router'
 import Buefy from '../src'
 import Axios from 'axios'
 import VueProgressBar from 'vue-progressbar'
-import VueAnalytics from 'vue-analytics'
 import Bluebird from 'bluebird'
 import hljs from 'highlight.js'
 import { createNewEvent } from '../src/utils/helpers'
@@ -36,10 +35,6 @@ Vue.use(VueProgressBar, {
         speed: '0.2s',
         opacity: '0.1s'
     }
-})
-Vue.use(VueAnalytics, {
-    id: 'UA-75199408-3',
-    router
 })
 Vue.component('ApiView', ApiView)
 Vue.component('CodeView', CodeView)
