@@ -1,0 +1,12 @@
+{
+    "id": "developer-survey-2027",
+    "enabled": true,
+    "title": "Help shape Buefy in 2027.",
+    "description": "Take our 5-minute developer survey.",
+    "actionLabel": "Take the survey",
+    "url": "https://forms.cloud.microsoft/r/39Rr3JSnse",
+    "startsAt": "2026-12-24T00:00:00Z",
+    "endsAt": "2027-02-01T00:00:00Z",
+    "footerLabel": "2027 Developer Survey",
+    "dismissLabel": "Dismiss developer survey announcement"
+}

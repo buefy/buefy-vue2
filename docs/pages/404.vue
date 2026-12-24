@@ -1,5 +1,6 @@
 <template>
     <section>
+        <SiteAnnouncement/>
         <TheNavbar/>
 
         <section class="hero is-medium is-light">
@@ -24,12 +25,14 @@
 </template>
 
 <script>
+import SiteAnnouncement from '../components/SiteAnnouncement'
 import TheNavbar from '../components/TheNavbar'
 import TheFooter from '../components/TheFooter'
 
 export default {
     name: 'App',
     components: {
+        SiteAnnouncement,
         TheNavbar,
         TheFooter
     }
