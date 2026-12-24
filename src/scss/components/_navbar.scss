@@ -14,16 +14,18 @@ $navbar-breakpoint: $desktop !default;
 
     // Below this width, Bulma always shows the items as a part of the menu
     @include from($navbar-breakpoint) {
+        // Bulma only makes these transparent when closed, so Tab would still reach their items
+        &.is-spaced .navbar-dropdown,
         .navbar-dropdown.is-boxed {
             visibility: hidden;
             transition-property: opacity, visibility, transform;
         }
 
         // The same states in which Bulma opens the dropdown
-        .navbar-item.has-dropdown.is-active .is-boxed,
-        .navbar-item.has-dropdown.is-hoverable:focus .is-boxed,
-        .navbar-item.has-dropdown.is-hoverable:focus-within .is-boxed,
-        .navbar-item.has-dropdown.is-hoverable:hover .is-boxed {
+        .navbar-item.has-dropdown.is-active .navbar-dropdown,
+        .navbar-item.has-dropdown.is-hoverable:focus .navbar-dropdown,
+        .navbar-item.has-dropdown.is-hoverable:focus-within .navbar-dropdown,
+        .navbar-item.has-dropdown.is-hoverable:hover .navbar-dropdown {
             visibility: visible;
         }
     }
