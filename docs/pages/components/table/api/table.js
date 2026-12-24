@@ -461,6 +461,13 @@ export default [
                 default: '—'
             },
             {
+                name: '<code>aria-remove-sort-label</code>',
+                description: 'Accessibility label for the button that removes a column from the sorting (if <code>sort-multiple</code>)',
+                type: 'String',
+                values: '—',
+                default: '<code>Remove sorting</code>'
+            },
+            {
                 name: '<code>debounce-search</code>',
                 description: 'Sets the filtering debounce time (in milliseconds)',
                 type: 'Number',

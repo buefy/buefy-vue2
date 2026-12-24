@@ -59,6 +59,7 @@
                     </button>
                     <button
                         class="button is-primary"
+                        :aria-label="ariaRemoveSortLabel"
                         @click="removePriority">
                         <b-icon
                             icon="delete"
@@ -113,7 +114,8 @@ export default {
         sortMultiple: {
             type: Boolean,
             default: false
-        }
+        },
+        ariaRemoveSortLabel: String
     },
     data() {
         return {

@@ -334,6 +334,22 @@ describe('BTable', () => {
             })
         })
 
+        it('names the buttons that remove a column from the sorting', () => {
+            const wrapper = mount(BTable, {
+                propsData: { columns, data, sortMultiple: true }
+            })
+            wrapper.vm.sort(columns[2])
+            const getLabels = () => [
+                '.multi-sort-cancel-icon',
+                '.table-mobile-sort .button:last-child'
+            ].map((selector) => wrapper.find(selector).attributes('aria-label'))
+
+            expect(getLabels()).toEqual(['Remove sorting', 'Remove sorting'])
+
+            wrapper.setProps({ ariaRemoveSortLabel: 'Sortierung entfernen' })
+            expect(getLabels()).toEqual(['Sortierung entfernen', 'Sortierung entfernen'])
+        })
+
         it('should be able to sort by Age then Name', () => {
             wrapper.vm.sort(columns[2])
             wrapper.vm.sort(columns[1])
