@@ -27,7 +27,7 @@ export default [
     {
         name: '<code>$carousel-indicator-background</code>',
         description: 'The carousel indicator background',
-        default: '<code>rgba($scheme-invert, 0.45)</code>'
+        default: '<code>rgba($scheme-invert, 0.50)</code>'
     },
     {
         name: '<code>$carousel-indicator-border</code>',

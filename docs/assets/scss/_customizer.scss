@@ -148,6 +148,23 @@ $customizer-z: 900;
     font-size: 0.8rem;
 }
 
+.customizer-variable {
+    margin-top: 1rem;
+    font-size: 0.8rem;
+    label {
+        color: $text-strong;
+        font-family: $family-monospace;
+        overflow-wrap: break-word;
+    }
+    p:not(.help) {
+        color: $grey;
+    }
+    .input {
+        margin-top: 0.35rem;
+        font-family: $family-monospace;
+    }
+}
+
 .customizer-footer {
     display: flex;
     flex-shrink: 0;

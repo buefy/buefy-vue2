@@ -10,7 +10,7 @@ export default [
         default: '<code>rgba($scheme-invert, 0.86)</code>'
     },
     {
-        name: '<code>$dropdown-disabled-opacity:</code>',
+        name: '<code>$dropdown-disabled-opacity</code>',
         description: 'Defines dropdown disabled opacity.',
         default: '<code>0.5</code>'
     },
