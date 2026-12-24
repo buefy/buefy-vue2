@@ -14,6 +14,7 @@
             :icon-pack="iconPack"
             :sort-icon="sortIcon"
             :sort-icon-size="sortIconSize"
+            :aria-remove-sort-label="ariaRemoveSortLabel"
             @sort="(column, event) => sort(column, null, event)"
             @removePriority="(column) => removeSortingPriority(column)"
         />
@@ -136,6 +137,7 @@
                                             <button
                                                 class="delete is-small multi-sort-cancel-icon"
                                                 type="button"
+                                                :aria-label="ariaRemoveSortLabel"
                                                 @click.stop="removeSortingPriority(column)"/>
                                         </span>
                                     </template>
@@ -610,6 +612,10 @@ export default {
         ariaPreviousLabel: String,
         ariaPageLabel: String,
         ariaCurrentLabel: String,
+        ariaRemoveSortLabel: {
+            type: String,
+            default: 'Remove sorting'
+        },
         stickyHeader: Boolean,
         height: [Number, String],
         filtersEvent: {
