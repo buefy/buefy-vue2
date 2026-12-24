@@ -18,6 +18,16 @@
             border-bottom: 2px solid $scheme-main-ter;
         }
     }
+    // Color alone does not set these links apart from the text around them
+    .content p a:not(.button),
+    .content li a,
+    p.content a,
+    .table td a {
+        text-decoration: underline;
+    }
+    .example-component a {
+        text-decoration: none;
+    }
     .docs-improve-this {
         text-align: center;
         margin-top: 5em;

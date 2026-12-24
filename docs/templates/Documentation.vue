@@ -1,5 +1,5 @@
 <template>
-    <main>
+    <div>
         <TheNavbar/>
 
         <section class="documentation">
@@ -7,7 +7,10 @@
 
             <div class="container is-fullhd docs-template-horizontal">
                 <TheSidebar v-if="!meta.hideSidebar" :data="menu"/>
-                <div class="docs-main">
+                <main
+                    id="content"
+                    class="docs-main"
+                    tabindex="-1">
                     <div class="docs-main-container">
                         <TheHeader v-bind="meta"/>
 
@@ -17,12 +20,12 @@
                             <ImproveThis v-bind="meta"/>
                         </template>
                     </div>
-                </div>
+                </main>
             </div>
         </section>
 
         <TheFooter/>
-    </main>
+    </div>
 </template>
 
 <script>
@@ -42,9 +45,11 @@ export default {
         ImproveThis
     },
     data() {
+        // Same as the prerendered page, or it cannot be hydrated
+        const { meta } = this.$route
         return {
-            menu: [],
-            meta: {}
+            menu: menuData[meta.menu],
+            meta
         }
     },
     methods: {

@@ -1,9 +1,15 @@
 <template>
     <section class="example-section">
-        <p :id="`${slugifiedTitle}`" class="title is-4">
-            <router-link v-if="title" :to="`#${slugifiedTitle}`">#</router-link>
+        <component
+            :is="title ? 'h2' : 'p'"
+            :id="slugifiedTitle"
+            class="title is-4">
+            <router-link
+                v-if="title"
+                :to="`#${slugifiedTitle}`"
+                :aria-label="`Link to ${title}`">#</router-link>
             {{ title }}
-        </p>
+        </component>
         <div class="content">
             <slot/>
         </div>

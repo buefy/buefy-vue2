@@ -2,22 +2,22 @@
     <section>
         <TheNavbar/>
 
-        <section class="hero is-medium is-light">
+        <main id="content" class="hero is-medium is-light" tabindex="-1">
             <div class="hero-body">
                 <div class="container has-text-centered">
                     <b-icon icon="emoticon-sad" size="is-large" type="is-primary"/>
                     <h1 class="title">
                         {{ $route.meta.title }}
                     </h1>
-                    <h2 class="subtitle">
+                    <p class="subtitle">
                         {{ $route.meta.subtitle }}
-                    </h2>
+                    </p>
                     <b-button tag="router-link" to="/" type="is-primary">
                         Go to Homepage
                     </b-button>
                 </div>
             </div>
-        </section>
+        </main>
 
         <TheFooter/>
     </section>

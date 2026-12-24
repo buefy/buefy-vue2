@@ -9,6 +9,31 @@ html.is-clipped-touch {
     }
 }
 
+.skip-link {
+    left: 1rem;
+    position: absolute !important;
+    top: 1rem;
+    z-index: 100;
+    &:not(:focus) {
+        opacity: 0;
+        pointer-events: none;
+    }
+}
+
+#content:focus {
+    outline: none;
+}
+
+.tmdb-notice {
+    align-items: center;
+    display: flex;
+    img {
+        display: block;
+        margin-right: 1rem;
+        max-width: none;
+    }
+}
+
 .media-content {
     overflow-y: hidden;
     overflow-x: auto;

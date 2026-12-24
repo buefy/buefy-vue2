@@ -51,14 +51,17 @@
                     />
                 </a>
 
-                <span
+                <button
+                    type="button"
                     class="navbar-burger burger"
                     :class="{ 'is-active': isMenuActive }"
+                    aria-label="Menu"
+                    :aria-expanded="String(isMenuActive)"
                     @click="isMenuActive = !isMenuActive">
                     <span/>
                     <span/>
                     <span/>
-                </span>
+                </button>
             </div>
 
             <div class="navbar-menu" :class="{ 'is-active': isMenuActive }">
@@ -83,16 +86,20 @@
                     </router-link>
 
                     <div class="navbar-item has-dropdown is-hoverable">
-                        <div class="navbar-link">Info</div>
+                        <div
+                            class="navbar-link"
+                            role="button"
+                            tabindex="0"
+                            aria-haspopup="true">Info</div>
 
                         <div class="navbar-dropdown is-boxed">
                             <strong class="navbar-item is-version">
                                 <span class="has-text-primary">Buefy version</span>
-                                <span class="has-text-grey">{{ version }}</span>
+                                <span class="has-text-grey-dark">{{ version }}</span>
                             </strong>
                             <strong class="navbar-item is-version">
-                                <span class="has-text-bulma">Bulma version</span>
-                                <span class="has-text-grey">{{ bulmaVersion }}</span>
+                                <span class="has-text-dark">Bulma version</span>
+                                <span class="has-text-grey-dark">{{ bulmaVersion }}</span>
                             </strong>
 
                             <hr class="navbar-divider">

@@ -10,7 +10,7 @@ $primary-invert: findColorInvert($primary);
 $primary-dark: findLightColor($primary);
 $primary-light: findDarkColor($primary);
 $twitter: #000000;
-$discord: #7289DA;
+$discord: #5865F2;
 $bulma: #00D1B2;
 $vuetelemetry: #0bdca0;
 
@@ -29,7 +29,7 @@ $colors: (
     "twitter": ($twitter, $white, findLightColor($twitter), findDarkColor($twitter)),
     "discord": ($discord, $white, findLightColor($discord), findDarkColor($discord)),
     "bulma": ($bulma, $white, findLightColor($bulma), findDarkColor($bulma)),
-    "vuetelemetry": ($vuetelemetry, $white, findLightColor($vuetelemetry), findDarkColor($vuetelemetry))
+    "vuetelemetry": ($vuetelemetry, $dark, findLightColor($vuetelemetry), findDarkColor($vuetelemetry))
 );
 
 $navbar-height: 3.25rem;

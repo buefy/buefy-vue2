@@ -1,5 +1,14 @@
 <template>
     <div id="app">
+        <a
+            class="skip-link button is-primary"
+            href="#content"
+            @click.prevent="skipToContent">
+            Skip to content
+        </a>
+        <!-- Tells screen readers about the new page, which loads without a page change -->
+        <p class="is-sr-only" role="status">{{ announcement }}</p>
+
         <vue-progress-bar/>
 
         <router-view/>
@@ -19,10 +28,14 @@ export default {
     },
     data() {
         return {
-            clipboard: null
+            clipboard: null,
+            announcement: ''
         }
     },
     methods: {
+        skipToContent() {
+            document.getElementById('content').focus()
+        },
         setupClipboardControls() {
             // Destroy clipboard instance if there's any
             this.clipboard && this.clipboard.destroy()
@@ -51,6 +64,7 @@ export default {
         })
         this.$router.afterEach((to, from) => {
             this.$Progress.finish()
+            if (from.name && to.path !== from.path) this.announcement = to.meta.title
         })
 
         this.setupClipboardControls()

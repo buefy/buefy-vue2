@@ -1,7 +1,7 @@
 <template>
     <div>
-        <p :id="slugifyTitle('Icons')" class="title">
-            <router-link :to="`#${slugifyTitle('Icons')}`">#</router-link>
+        <p :id="slugifyTitle('Icons')" class="title" role="heading" aria-level="2">
+            <router-link :to="`#${slugifyTitle('Icons')}`" aria-label="Link to Icons">#</router-link>
             Icons
         </p>
         <p class="subtitle">Several components use icons, you might want to add a pack</p>
@@ -29,8 +29,8 @@
 
         <div class="media">
             <div class="media-left">
-                <p :id="slugifyTitle('NPM or Yarn')" class="title">
-                    <router-link :to="`#${slugifyTitle('NPM or Yarn')}`">#</router-link>
+                <p :id="slugifyTitle('NPM or Yarn')" class="title" role="heading" aria-level="2">
+                    <router-link :to="`#${slugifyTitle('NPM or Yarn')}`" aria-label="Link to NPM or Yarn">#</router-link>
                     1
                 </p>
             </div>
@@ -63,8 +63,8 @@
 
         <div class="media">
             <div class="media-left">
-                <p :id="slugifyTitle('Standalone')" class="title">
-                    <router-link :to="`#${slugifyTitle('Standalone')}`">#</router-link>
+                <p :id="slugifyTitle('Standalone')" class="title" role="heading" aria-level="2">
+                    <router-link :to="`#${slugifyTitle('Standalone')}`" aria-label="Link to Standalone">#</router-link>
                     2
                 </p>
             </div>
@@ -91,8 +91,8 @@
 
         <div class="media">
             <div class="media-left">
-                <p :id="slugifyTitle('Nuxt.js')" class="title">
-                    <router-link :to="`#${slugifyTitle('Nuxt.js')}`">#</router-link>
+                <p :id="slugifyTitle('Nuxt.js')" class="title" role="heading" aria-level="2">
+                    <router-link :to="`#${slugifyTitle('Nuxt.js')}`" aria-label="Link to Nuxt.js">#</router-link>
                     3
                 </p>
             </div>

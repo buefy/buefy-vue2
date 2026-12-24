@@ -15,7 +15,7 @@
                 <template slot-scope="props">
                     <div class="media">
                         <div class="media-left">
-                            <img width="32" :src="`https://image.tmdb.org/t/p/w500/${props.option.poster_path}`">
+                            <img width="32" alt="" :src="`https://image.tmdb.org/t/p/w500/${props.option.poster_path}`">
                         </div>
                         <div class="media-content">
                             {{ props.option.title }}

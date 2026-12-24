@@ -21,7 +21,7 @@
         width: 100%;
         .sidebar-label {
             margin-bottom: 0.5em;
-            color: $grey;
+            color: $grey-dark;
             font-size: 0.9em;
             text-transform: uppercase;
             letter-spacing: 0.1em;
@@ -62,6 +62,12 @@
         }
     }
     .sidebar-btt {
+        align-self: flex-start;
+        background: none;
+        border: 0;
+        cursor: pointer;
+        font-family: inherit;
+        padding: 0;
         position: sticky;
         margin-top: 1.5rem;
         top: calc(100vh - 3rem);

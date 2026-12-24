@@ -1,0 +1,113 @@
+<template>
+    <article class="content">
+        <p><small>Last updated: <time datetime="2026-12-24">December 24, 2026</time></small></p>
+
+        <p>
+            This policy covers <strong>v2.buefy.org</strong>, the documentation of Buefy for Vue 2.
+            It does not cover the documentation of Buefy for Vue 3 on buefy.org, or the websites we link to.
+        </p>
+
+        <h2>In short</h2>
+        <ul>
+            <li>There are no accounts, newsletters, payments or ads on this site.</li>
+            <li>The site's own code sets no cookies and does not track you.</li>
+            <li>We do not sell your personal information or share it for advertising.</li>
+            <li>Some pages load demo content from other companies, which then receive your IP address.</li>
+        </ul>
+
+        <h2>Visiting the site</h2>
+        <p>
+            To deliver the pages and protect them from abuse, our providers receive the technical data
+            that every browser sends: your IP address, browser type, the page you asked for and the time.
+            Where the law requires a legal basis for this, it is our legitimate interest in running a
+            working and secure website.
+        </p>
+        <ul>
+            <li>
+                <strong>Netlify</strong> hosts the site
+                (<a href="https://www.netlify.com/privacy/" target="_blank" rel="noopener">Netlify's privacy statement</a>).
+            </li>
+            <li>
+                <strong>Cloudflare</strong> delivers and protects it. It can also add a script, Cloudflare Web Analytics,
+                that measures how fast pages load, together with the address of the page and of the page you came from.
+                Cloudflare states that this script stores nothing in your browser and that it does not keep your IP address
+                (<a href="https://developers.cloudflare.com/speed/observatory/rum-beacon/" target="_blank" rel="noopener">what the script collects</a>,
+                <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">Cloudflare's privacy policy</a>).
+            </li>
+        </ul>
+        <p>
+            These companies work internationally, so your data may be processed outside your country.
+            They decide how long they keep their technical logs.
+        </p>
+
+        <h2>Examples that load content from others</h2>
+        <p>
+            Your browser connects directly to these services when you open the pages below.
+            They receive your IP address, browser type and usually the address of this website.
+        </p>
+        <ul>
+            <li>
+                <strong>Lorem Picsum</strong> provides photos for the
+                <router-link to="/documentation/carousel">Carousel</router-link> and
+                <router-link to="/documentation/image">Image</router-link> examples.
+            </li>
+            <li>
+                <strong>TMDB</strong> provides movie data for the
+                <router-link to="/documentation/table">Table</router-link> and
+                <router-link to="/documentation/autocomplete">Autocomplete</router-link> examples.
+                What you type in the two movie searches is sent to TMDB
+                (<a href="https://www.themoviedb.org/privacy-policy" target="_blank" rel="noopener">TMDB's privacy policy</a>).
+            </li>
+            <li>
+                <strong>unpkg</strong> and <strong>Iconscout</strong> provide two icon fonts for the
+                <router-link to="/documentation/icon">Icon</router-link> examples.
+            </li>
+        </ul>
+        <p>
+            Everything else you enter in an example, including files, passwords and dates, stays in your browser.
+            Please use made-up data anyway.
+        </p>
+
+        <h2>Links and buttons</h2>
+        <p>
+            Links to GitHub, Discord, X and other websites send nothing until you follow them.
+            The StackBlitz button opens a new tab and sends the code of the example to StackBlitz.
+            From then on, the privacy policy of that website applies.
+        </p>
+
+        <h2>Cookies and browser storage</h2>
+        <p>
+            The site's own code sets no cookies. If you change colors or sizes in the theme customizer, your theme is saved in
+            your browser's local storage under <code>buefy-vue2-customizer</code>, so that it is still there on your
+            next visit. It is never sent to us. The customizer's <em>Reset</em> button deletes it, and so does clearing
+            the data of this site in your browser.
+        </p>
+        <p>
+            Earlier versions of this site used Google Analytics. If you visited before, your browser may
+            still hold its cookies <code>_ga</code> and <code>_gid</code> for buefy.org.
+            This site no longer uses them. You can delete them in your browser's settings.
+        </p>
+        <p>
+            Because this site does not track, sell or share your data for advertising, it works the same
+            with or without a Do Not Track or Global Privacy Control signal.
+        </p>
+
+        <h2>Your rights and how to contact us</h2>
+        <p>
+            Depending on where you live, you may have the right to access, correct or delete your personal data, to object
+            to its use, and to complain to your data protection authority. We keep no database of visitors,
+            so we usually cannot tell which technical data belongs to you.
+        </p>
+        <p>
+            For questions about this policy,
+            <a href="https://github.com/buefy/buefy-vue2/issues" target="_blank" rel="noopener">open an issue on GitHub</a>.
+            Issues are public, so do not include personal information.
+        </p>
+
+        <h2>Changes</h2>
+        <p>
+            When the site changes how it handles data, we update this page and its date. Earlier versions are in the
+            <a href="https://github.com/buefy/buefy-vue2/commits/main/docs/pages/Privacy.vue" target="_blank" rel="noopener">history of this page on GitHub</a>.
+        </p>
+    </article>
+</template>
