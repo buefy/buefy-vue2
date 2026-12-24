@@ -17,6 +17,14 @@ describe('BNotification', () => {
         expect(wrapper.html()).toMatchSnapshot()
     })
 
+    it('names the close button for screen readers', () => {
+        const label = () => wrapper.find('.delete').attributes('aria-label')
+
+        expect(label()).toBe('Close')
+        wrapper.setProps({ ariaCloseLabel: 'Custom label' })
+        expect(label()).toBe('Custom label')
+    })
+
     it('renders the icon with has-icon and a compound type', () => {
         wrapper = shallowMount(BNotification, {
             propsData: { type: 'is-danger is-light', hasIcon: true, message: 'x' }

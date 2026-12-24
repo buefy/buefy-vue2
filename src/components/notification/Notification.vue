@@ -50,7 +50,10 @@ export default {
     mixins: [MessageMixin],
     props: {
         position: String,
-        ariaCloseLabel: String,
+        ariaCloseLabel: {
+            type: String,
+            default: 'Close'
+        },
         animation: {
             type: String,
             default: 'fade'

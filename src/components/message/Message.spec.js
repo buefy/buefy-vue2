@@ -17,6 +17,15 @@ describe('BMessage', () => {
         expect(wrapper.html()).toMatchSnapshot()
     })
 
+    it('names the close button for screen readers', () => {
+        wrapper.setProps({ title: 'Title' })
+        const label = () => wrapper.find('.message-header .delete').attributes('aria-label')
+
+        expect(label()).toBe('Close')
+        wrapper.setProps({ ariaCloseLabel: 'Custom label' })
+        expect(label()).toBe('Custom label')
+    })
+
     it('custom header contains html element', () => {
         wrapper = shallowMount(BMessage, {
             slots: {

@@ -17,6 +17,18 @@ describe('BTag', () => {
         expect(wrapper.html()).toMatchSnapshot()
     })
 
+    it('names the delete button for screen readers', () => {
+        const label = (propsData) => shallowMount(BTag, { propsData })
+            .find('a[role=button]')
+            .attributes('aria-label')
+
+        ;[false, true].forEach((attached) => {
+            expect(label({ closable: true, attached })).toBe('Remove')
+            expect(label({ closable: true, attached, ariaCloseLabel: 'Custom label' }))
+                .toBe('Custom label')
+        })
+    })
+
     it('emit close event when closing if not disabled', () => {
         wrapper.setProps({ disabled: false })
 
