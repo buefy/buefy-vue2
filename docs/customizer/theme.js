@@ -60,11 +60,55 @@ export const sections = [
     }
 ]
 
+// Lists and maps, which do not fit in a text field
+const isCollection = (variable) => /-(colors|sizes)$/.test(variable)
+
+// The tables contain HTML: `<code>$name</code>`
+const getCode = (html) => {
+    const match = /^<code>([^<]*)<\/code>$/.exec(html)
+    return match ? match[1].trim() : ''
+}
+
+/**
+ * Settings of a component, from the data of its "Variables" table.
+ * Links to Bulma's variables are left out.
+ */
+export function getComponentSettings(variables) {
+    return variables
+        .map(({ name, description, default: value }) => ({
+            variable: getCode(name),
+            description,
+            default: getCode(value)
+        }))
+        .filter(({ variable }) => /^\$[\w-]+$/.test(variable) && !isCollection(variable))
+}
+
+/**
+ * Clean up a value typed by the user. Returns `null` when it is not a single
+ * Sass value; whether it makes sense is left to the Sass compiler.
+ */
+export function parseComponentValue(text) {
+    const value = text.trim().replace(/\s*;$/, '')
+    return /[;{}\r\n]/.test(value) ? null : value
+}
+
+function getComponentChanges(values) {
+    const changes = {}
+    Object.keys(values || {}).forEach((variable) => {
+        const value = values[variable]
+        if (/^\$[\w-]+$/.test(variable) && typeof value === 'string' && parseComponentValue(value)) {
+            changes[variable] = parseComponentValue(value)
+        }
+    })
+    return changes
+}
+
 const settings = sections.reduce((all, section) => all.concat(section.settings), [])
 
 /**
  * Keep only valid settings that differ from the default.
- * What is left can safely be written to Sass.
+ * What is left can safely be written to Sass. Variables of components are
+ * in `components`, by name.
  */
 export function getChanges(values) {
     const changes = {}
@@ -74,6 +118,8 @@ export function getChanges(values) {
             changes[setting.key] = value
         }
     })
+    const components = getComponentChanges(values && values.components)
+    if (Object.keys(components).length) changes.components = components
     return changes
 }
 
@@ -100,11 +146,25 @@ function getVariables(changes) {
         .join('\n')
 }
 
+// Bulma's core comes first, so that the values can use its variables and
+// functions, such as `$grey-light` or `findColorInvert($primary)`
+function getComponentVariables({ components }) {
+    if (!components) return ''
+    const lines = Object.keys(components).map((variable) => `${variable}: ${components[variable]};`)
+    return `
+// Import Bulma's core
+@import "~bulma/sass/utilities/_all";
+
+// Components
+${lines.join('\n')}
+`
+}
+
 /** Sass for the user's own project */
 export function getSass(changes) {
     return `// Buefy theme
 ${getVariables(changes)}
-
+${getComponentVariables(changes)}
 // Import Bulma and Buefy styles
 @import "~bulma";
 @import "~buefy/src/scss/buefy";
@@ -116,6 +176,13 @@ export function getPreviewSass(changes) {
     return `${getVariables(changes)}
 $docs-primary: $primary;
 $docs-link: $link;
+${getComponentVariables(changes)}
 @import "docs/assets/scss/site";
 `
+}
+
+/** Name of the variable that is set on a line (from 0) of the Sass */
+export function getVariableAt(source, line) {
+    const match = /^(\$[\w-]+):/.exec(source.split('\n')[line])
+    return match && match[1]
 }

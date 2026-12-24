@@ -1,7 +1,11 @@
 export default [
     {
+        name: '<code>$skeleton-color</code>',
+        default: '<code>$grey-lighter</code>'
+    },
+    {
         name: '<code>$skeleton-background</code>',
-        default: '<code>linear-gradient(90deg, $grey-lighter 25%, rgba($grey-lighter, 0.5) 50%, $grey-lighter 75%)</code>'
+        default: '<code>linear-gradient(90deg, $skeleton-color 25%, rgba($skeleton-color, 0.5) 50%, $skeleton-color 75%)</code>'
     },
     {
         name: '<code>$skeleton-border-radius</code>',

@@ -17,6 +17,10 @@
             </div>
             <div class="media-content">
                 <h3 class="subtitle">Set your variables with Sass</h3>
+                <p class="content">Pick your colors, sizes and component variables in the theme customizer, see them on this site, and copy the Sass for your project. Or write it yourself, as in the example below.</p>
+                <div class="buttons">
+                    <b-button type="is-primary" icon-left="palette" @click="$eventHub.$emit('customize')">Open the theme customizer</b-button>
+                </div>
                 <b-message type="is-info">
                     <div class="content">
                         <p><b>Tip:</b> You can see <a href="https://versions.bulma.io/0.9.4/documentation/customize/variables/" target="_blank">all of Bulma's variables</a>.</p>

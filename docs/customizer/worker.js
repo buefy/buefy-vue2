@@ -62,6 +62,12 @@ onmessage = ({ data }) => {
         })
         postMessage({ css })
     }).catch((error) => {
-        postMessage({ error: error.sassMessage || error.message || String(error) })
+        const { span } = error
+        postMessage({
+            error: error.sassMessage || error.message || String(error),
+            // Where it went wrong: a line of the theme, or a file that uses it
+            line: span && !span.url ? span.start.line : null,
+            file: span && span.url ? span.url.pathname.split('/').pop() : null
+        })
     })
 }

@@ -36,6 +36,7 @@
                         role="alert">
                         <p>The preview could not be updated: {{ error }}</p>
                         <button
+                            v-if="!isInvalid"
                             type="button"
                             class="button is-small"
                             @click="retry">
@@ -74,6 +75,47 @@
                                 @input="change(setting, Number($event.target.value))">
                         </div>
                     </div>
+
+                    <div class="customizer-section">
+                        <h4 class="customizer-section-title">Component variables</h4>
+                        <b-select
+                            v-model="component"
+                            placeholder="Select a component"
+                            aria-label="Component"
+                            size="is-small"
+                            expanded>
+                            <option
+                                v-for="{ name, label, settings } in components"
+                                :key="name"
+                                :value="name">
+                                {{ label }}{{ settings.some(isChanged) ? ' (changed)' : '' }}
+                            </option>
+                        </b-select>
+
+                        <div
+                            v-for="setting in componentSettings"
+                            :key="setting.variable"
+                            class="customizer-variable">
+                            <label :for="`customizer-${setting.variable}`">
+                                {{ setting.variable }}
+                            </label>
+                            <p v-if="setting.description">{{ setting.description }}</p>
+                            <input
+                                :id="`customizer-${setting.variable}`"
+                                type="text"
+                                class="input is-small"
+                                :class="{ 'is-danger': setting.variable in rejected }"
+                                autocomplete="off"
+                                autocapitalize="off"
+                                spellcheck="false"
+                                :placeholder="setting.default"
+                                :value="componentValueOf(setting)"
+                                @change="changeComponent(setting, $event.target.value)">
+                            <p v-if="setting.variable in rejected" class="help is-danger">
+                                Enter a single Sass value, without braces or semicolons.
+                            </p>
+                        </div>
+                    </div>
                 </div>
 
                 <div class="customizer-footer">
@@ -87,6 +129,7 @@
                     <button
                         type="button"
                         class="button is-primary"
+                        :disabled="isInvalid"
                         @click="copy">
                         Copy Sass
                     </button>
@@ -97,7 +140,16 @@
 </template>
 
 <script>
-import { sections, getChanges, getValue, getSass, getPreviewSass } from '@/customizer/theme'
+import components from '@/customizer/components'
+import {
+    sections,
+    getChanges,
+    getValue,
+    getSass,
+    getPreviewSass,
+    getVariableAt,
+    parseComponentValue
+} from '@/customizer/theme'
 
 const STORAGE_KEY = 'buefy-vue2-customizer'
 const WORKER_URL = '/static/customizer/worker.js'
@@ -108,10 +160,16 @@ export default {
     data() {
         return {
             sections,
+            components,
+            component: null,
             isOpen: false,
             changes: {},
+            // Text of component settings that cannot be used, by variable
+            rejected: {},
             isUpdating: false,
-            error: null
+            error: null,
+            // Whether the error is in the theme itself
+            isInvalid: false
         }
     },
     computed: {
@@ -120,6 +178,16 @@ export default {
         },
         status() {
             return this.isUpdating && !this.error ? 'Updating…' : ''
+        },
+        componentSettings() {
+            const component = components.find(({ name }) => name === this.component)
+            return component ? component.settings : []
+        }
+    },
+    watch: {
+        '$route.path': {
+            handler: 'selectComponent',
+            immediate: true
         }
     },
     methods: {
@@ -141,8 +209,36 @@ export default {
             this.save()
             this.schedulePreview()
         },
+        // Preselects the component of the current page
+        selectComponent(path) {
+            const page = path.replace(/\/$/, '').split('/').pop()
+            if (components.some(({ name }) => name === page)) this.component = page
+        },
+        isChanged({ variable }) {
+            return variable in (this.changes.components || {})
+        },
+        componentValueOf({ variable }) {
+            if (variable in this.rejected) return this.rejected[variable]
+            return (this.changes.components || {})[variable] || ''
+        },
+        changeComponent({ variable }, text) {
+            const value = parseComponentValue(text)
+            this.$delete(this.rejected, variable)
+            if (value === null) {
+                this.$set(this.rejected, variable, text)
+                return
+            }
+            // An empty value goes back to the default
+            this.changes = getChanges({
+                ...this.changes,
+                components: { ...this.changes.components, [variable]: value }
+            })
+            this.save()
+            this.updatePreview()
+        },
         reset() {
             this.changes = {}
+            this.rejected = {}
             this.save()
             this.updatePreview()
         },
@@ -182,6 +278,7 @@ export default {
         updatePreview() {
             clearTimeout(this.previewTimer)
             this.error = null
+            this.isInvalid = false
             if (!this.hasChanges) {
                 this.requested = null
                 this.applyStyles('')
@@ -201,8 +298,9 @@ export default {
             this.compiling = this.requested
             this.worker.postMessage(this.compiling)
         },
-        onCompiled({ css, error }) {
-            const isLatest = this.compiling === this.requested
+        onCompiled({ css, error, line, file }) {
+            const source = this.compiling
+            const isLatest = source === this.requested
             this.compiling = null
             if (!isLatest && this.requested) {
                 this.compile()
@@ -212,7 +310,9 @@ export default {
             // Without a requested theme, the customizer was reset meanwhile
             if (!this.requested) return
             if (error) {
-                this.error = error
+                const place = line === null ? file : getVariableAt(source, line)
+                this.error = place ? `${place}: ${error}` : error
+                this.isInvalid = true
             } else {
                 this.applyStyles(css)
             }
@@ -260,10 +360,12 @@ export default {
         this.previewTimer = null
     },
     mounted() {
+        this.$eventHub.$on('customize', this.open)
         this.load()
         if (this.hasChanges) this.updatePreview()
     },
     beforeDestroy() {
+        this.$eventHub.$off('customize', this.open)
         clearTimeout(this.previewTimer)
         this.stopWorker()
         if (this.styles) this.styles.remove()
