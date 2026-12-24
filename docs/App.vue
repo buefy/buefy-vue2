@@ -3,14 +3,20 @@
         <vue-progress-bar/>
 
         <router-view/>
+
+        <TheCustomizer/>
     </div>
 </template>
 
 <script>
 import Clipboard from 'clipboard'
+import TheCustomizer from '@/components/TheCustomizer'
 
 export default {
     name: 'Buefy',
+    components: {
+        TheCustomizer
+    },
     data() {
         return {
             clipboard: null
