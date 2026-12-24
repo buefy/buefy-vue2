@@ -1,3 +1,5 @@
+$navbar-breakpoint: $desktop !default;
+
 .navbar {
     &.has-navbar-centered {
         .navbar-start {
@@ -10,13 +12,19 @@
         }
     }
 
-    .navbar-dropdown.is-boxed {
-        visibility: hidden;
-        transition-property: opacity, visibility, transform;
-    }
+    // Below this width, Bulma always shows the items as a part of the menu
+    @include from($navbar-breakpoint) {
+        .navbar-dropdown.is-boxed {
+            visibility: hidden;
+            transition-property: opacity, visibility, transform;
+        }
 
-    .navbar-item.has-dropdown.is-active .is-boxed,
-    .navbar-item.has-dropdown.is-hoverable:hover .is-boxed {
-        visibility: visible;
+        // The same states in which Bulma opens the dropdown
+        .navbar-item.has-dropdown.is-active .is-boxed,
+        .navbar-item.has-dropdown.is-hoverable:focus .is-boxed,
+        .navbar-item.has-dropdown.is-hoverable:focus-within .is-boxed,
+        .navbar-item.has-dropdown.is-hoverable:hover .is-boxed {
+            visibility: visible;
+        }
     }
 }
