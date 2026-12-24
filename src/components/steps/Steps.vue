@@ -41,8 +41,11 @@
                 <a
                     role="button"
                     class="pagination-previous"
+                    tabindex="0"
                     :disabled="navigationProps.previous.disabled"
+                    :aria-disabled="navigationProps.previous.disabled ? 'true' : null"
                     @click.prevent="navigationProps.previous.action"
+                    @keydown.enter.space.prevent="navigationProps.previous.action"
                     :aria-label="ariaPreviousLabel">
                     <b-icon
                         :icon="iconPrev"
@@ -53,8 +56,11 @@
                 <a
                     role="button"
                     class="pagination-next"
+                    tabindex="0"
                     :disabled="navigationProps.next.disabled"
+                    :aria-disabled="navigationProps.next.disabled ? 'true' : null"
                     @click.prevent="navigationProps.next.action"
+                    @keydown.enter.space.prevent="navigationProps.next.action"
                     :aria-label="ariaNextLabel">
                     <b-icon
                         :icon="iconNext"
@@ -123,8 +129,14 @@ export default {
             },
             default: 'minimalist'
         },
-        ariaNextLabel: String,
-        ariaPreviousLabel: String
+        ariaNextLabel: {
+            type: String,
+            default: 'Next step'
+        },
+        ariaPreviousLabel: {
+            type: String,
+            default: 'Previous step'
+        }
     },
     computed: {
         // Override mixin implementation to always have a value

@@ -1,4 +1,4 @@
-import { shallowMount } from '@vue/test-utils'
+import { mount, shallowMount } from '@vue/test-utils'
 import BPagination from '@components/pagination/Pagination'
 
 let wrapper
@@ -15,6 +15,19 @@ describe('BPagination', () => {
 
     it('render correctly', () => {
         expect(wrapper.html()).toMatchSnapshot()
+    })
+
+    it('names the previous and next buttons for screen readers', () => {
+        const labels = (propsData) => {
+            const wrapper = mount(BPagination, { propsData })
+            return ['previous', 'next'].map((name) => {
+                return wrapper.find(`.pagination-${name}`).attributes('aria-label')
+            })
+        }
+
+        expect(labels({ total: 100 })).toEqual(['Previous page', 'Next page'])
+        expect(labels({ total: 100, ariaPreviousLabel: 'Back', ariaNextLabel: 'Forward' }))
+            .toEqual(['Back', 'Forward'])
     })
 
     it('returns 1 for default firstItem', () => {
