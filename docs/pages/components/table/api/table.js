@@ -461,6 +461,27 @@ export default [
                 default: '—'
             },
             {
+                name: '<code>aria-sort-by-label</code>',
+                description: 'Accessibility label for the select of the sort controls on mobile',
+                type: 'String',
+                values: '—',
+                default: '<code>Sort by</code>'
+            },
+            {
+                name: '<code>aria-sort-direction-label</code>',
+                description: 'Accessibility label for the button that changes the sort direction on mobile',
+                type: 'String',
+                values: '—',
+                default: '<code>Change sort direction</code>'
+            },
+            {
+                name: '<code>aria-remove-sort-label</code>',
+                description: 'Accessibility label for the button that removes a column from the sorting (if <code>sort-multiple</code>)',
+                type: 'String',
+                values: '—',
+                default: '<code>Remove sorting</code>'
+            },
+            {
                 name: '<code>debounce-search</code>',
                 description: 'Sets the filtering debounce time (in milliseconds)',
                 type: 'Number',

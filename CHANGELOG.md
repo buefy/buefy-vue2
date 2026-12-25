@@ -1,5 +1,35 @@
 # Buefy Changelog
 
+## 0.9.36
+
+This release fixes how the time pickers read typed times, and several bugs in `Table`, `Upload` and `Tabs`. If you use an `editable` time picker with `hour-format="12"`, note that times typed without AM or PM are now read as written.
+
+### Fixes
+
+* Fix [#98](https://github.com/buefy/buefy-vue2/pull/98) `Timepicker`, `Clockpicker` and `Datetimepicker` - typed times with AM or PM could be read wrongly, e.g. "2:00 PM" as 02:00 and "12:30 AM" as 12:30
+* Fix [#98](https://github.com/buefy/buefy-vue2/pull/98) `Timepicker` and `Clockpicker` - with `hour-format="12"`, "2:00" typed without AM or PM became 14:00, while "2:30" became 02:30. Both are now in the morning, and "14:00" is now accepted.
+* Fix [#98](https://github.com/buefy/buefy-vue2/pull/98) `Timepicker`, `Clockpicker` and `Datetimepicker` - some typed times were rejected in languages that write AM or PM before the time, e.g. Korean and Chinese, and in Finnish
+* Fix [#99](https://github.com/buefy/buefy-vue2/pull/99) `Table` - with `sort-multiple`, new `data` was not sorted, and caused an error after a click without the `sort-multiple-key`
+* Fix [#99](https://github.com/buefy/buefy-vue2/pull/99) `Table` - with `sort-multiple`, removing the last column from the sorting or calling `resetMultiSorting()` showed all rows again during a search
+* Fix [#99](https://github.com/buefy/buefy-vue2/pull/99) `Table` - the arrow keys passed `undefined` to `is-row-selectable`, `click` and `select` when there was no selectable row left in that direction
+* Fix [#96](https://github.com/buefy/buefy-vue2/pull/96) `Upload` - `accept="image/svg+xml"` and other types with a `+` rejected matching files, and `accept="*/*"` or `accept="*"` caused an error
+* Fix [#96](https://github.com/buefy/buefy-vue2/pull/96) `Tabs` - Enter and Space did not open tabs with a custom `header` slot
+
+## 0.9.35
+
+This release makes table sorting work with the keyboard and screen readers, and fixes dropdowns in the navbar. Snapshot tests that render tables with sortable columns may show new attributes.
+
+### Fixes
+
+* Fix [#93](https://github.com/buefy/buefy-vue2/pull/93) `Table` - sorting only worked with a mouse. Sortable headers can now be reached with Tab and sorted with Enter or Space. To take a header out of the Tab order, set `tabindex: -1` through `th-attrs`.
+* Fix [#93](https://github.com/buefy/buefy-vue2/pull/93) `Table` - screen readers were not told how the table is sorted. Sorted columns now have `aria-sort`.
+* Fix [#93](https://github.com/buefy/buefy-vue2/pull/93) `Table` - the sort controls on mobile had no name for screen readers. The new `aria-sort-by-label` and `aria-sort-direction-label` props default to "Sort by" and "Change sort direction".
+* Fix [#93](https://github.com/buefy/buefy-vue2/pull/93) `Table` - the sort buttons on mobile submitted the surrounding form
+* Fix [#91](https://github.com/buefy/buefy-vue2/pull/91) `Table` - with `sort-multiple`, the buttons that remove a column from the sorting had no name for screen readers. The new `aria-remove-sort-label` prop defaults to "Remove sorting".
+* Fix [#89](https://github.com/buefy/buefy-vue2/pull/89) `Navbar` - the items of a `boxed` dropdown were hidden on touch screens until its label was tapped, which left a blank gap in the menu. They now show as soon as the menu is open. Set `collapsible` to keep them closed until the label is tapped.
+* Fix [#89](https://github.com/buefy/buefy-vue2/pull/89) `Navbar` - the items of a `boxed` and `hoverable` dropdown could not be reached with the keyboard
+* Fix [#90](https://github.com/buefy/buefy-vue2/pull/90) `Navbar` - in a `spaced` navbar, Tab moved into the invisible links of closed dropdowns. Custom CSS that opens these dropdowns without the `is-active` or `is-hoverable` class now also has to set `visibility: visible`.
+
 ## 0.9.34
 
 This release fixes components that were incomplete when installed on their own, e.g. with `Vue.use(Message)`, and continues the screen reader improvements of 0.9.33. Snapshot tests that render sliders, progress bars or auto-closing messages and notifications may show changed attributes.

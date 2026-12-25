@@ -334,6 +334,33 @@ describe('BTable', () => {
             })
         })
 
+        it('marks every sorted column for screen readers', () => {
+            const getAriaSort = () => wrapper.findAll('th').wrappers
+                .map((th) => th.attributes('aria-sort'))
+            expect(getAriaSort()).toEqual([undefined, undefined, undefined])
+
+            wrapper.vm.sort(columns[2])
+            wrapper.vm.sort(columns[1])
+            wrapper.vm.sort(columns[1])
+            expect(getAriaSort()).toEqual([undefined, 'descending', 'ascending'])
+        })
+
+        it('names the buttons that remove a column from the sorting', () => {
+            const wrapper = mount(BTable, {
+                propsData: { columns, data, sortMultiple: true }
+            })
+            wrapper.vm.sort(columns[2])
+            const getLabels = () => [
+                '.multi-sort-cancel-icon',
+                '.table-mobile-sort .button:last-child'
+            ].map((selector) => wrapper.find(selector).attributes('aria-label'))
+
+            expect(getLabels()).toEqual(['Remove sorting', 'Remove sorting'])
+
+            wrapper.setProps({ ariaRemoveSortLabel: 'Sortierung entfernen' })
+            expect(getLabels()).toEqual(['Sortierung entfernen', 'Sortierung entfernen'])
+        })
+
         it('should be able to sort by Age then Name', () => {
             wrapper.vm.sort(columns[2])
             wrapper.vm.sort(columns[1])
@@ -568,5 +595,61 @@ describe('BTable $attrs', () => {
         expect(pagination.props('simple')).toBe(true)
         expect(pagination.props('size')).toBe('is-small')
         expect(wrapper.find('.b-table').attributes('pagination-size')).toBeUndefined()
+    })
+
+    describe('Sorting with the keyboard', () => {
+        const columns = [
+            { field: 'id', label: 'ID' },
+            { field: 'name', label: 'Name', sortable: true }
+        ]
+        const data = [{ id: 1, name: 'B' }, { id: 2, name: 'A' }]
+        const mountTable = (propsData) => mount(BTable, {
+            propsData: { columns, data, ...propsData }
+        })
+        const getHeaders = (table) => table.findAll('th')
+        const getIds = (table) => table.vm.visibleData.map(({ id }) => id)
+
+        it('sorts with Enter and Space on the header', () => {
+            const table = mountTable()
+            const [id, name] = getHeaders(table).wrappers
+            expect(id.attributes('tabindex')).toBeUndefined()
+            expect(name.attributes('tabindex')).toBe('0')
+            expect(name.attributes('aria-sort')).toBeUndefined()
+
+            name.trigger('keydown.enter')
+            expect(getIds(table)).toEqual([2, 1])
+            expect(name.attributes('aria-sort')).toBe('ascending')
+
+            name.trigger('keydown.space')
+            expect(getIds(table)).toEqual([1, 2])
+            expect(name.attributes('aria-sort')).toBe('descending')
+            expect(table.emitted().sort).toHaveLength(2)
+
+            id.trigger('keydown.enter')
+            expect(table.emitted().sort).toHaveLength(2)
+        })
+
+        it('ignores a held key and keys inside the header', () => {
+            const table = mountTable()
+            const name = getHeaders(table).at(1)
+
+            name.trigger('keydown.enter', { repeat: true })
+            name.find('.th-wrap').trigger('keydown.enter')
+            expect(table.emitted().sort).toBeUndefined()
+        })
+
+        it('marks the column of default-sort', () => {
+            const table = mountTable({ defaultSort: ['name', 'desc'] })
+
+            expect(getHeaders(table).at(1).attributes('aria-sort')).toBe('descending')
+        })
+
+        it('keeps the attributes of th-attrs', () => {
+            const thAttrs = () => ({ tabindex: -1, title: 'My title' })
+            const table = mountTable({ columns: [{ ...columns[1], thAttrs }] })
+
+            expect(getHeaders(table).at(0).attributes())
+                .toMatchObject({ tabindex: '-1', title: 'My title' })
+        })
     })
 })
