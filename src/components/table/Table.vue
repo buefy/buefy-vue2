@@ -866,7 +866,11 @@ export default {
                     (row) => this.isRowFiltered(row))
             }
             if (!this.backendSorting) {
-                this.sort(this.currentSortColumn, true)
+                if (this.sortMultiple && this.sortMultipleDataLocal.length > 0) {
+                    this.doSortMultiColumn()
+                } else {
+                    this.sort(this.currentSortColumn, true)
+                }
             }
             if (!this.backendPagination) {
                 this.newDataTotal = this.newData.length
@@ -976,7 +980,9 @@ export default {
         resetMultiSorting() {
             this.sortMultipleDataLocal = []
             this.currentSortColumn = {}
-            this.newData = this.data
+            this.newData = this.backendFiltering
+                ? this.data
+                : this.data.filter((row) => this.isRowFiltered(row))
         },
         /**
         * Sort an array by key without mutating original data.
@@ -1054,7 +1060,7 @@ export default {
                 // if the correct key combination isnt pressed, sort like usual
                 !this.backendSorting &&
                 this.sortMultiple &&
-                ((this.sortMultipleKey && event[this.sortMultipleKey]) || !this.sortMultipleKey)
+                (!this.sortMultipleKey || (event && event[this.sortMultipleKey]))
             ) {
                 if (updatingData) {
                     this.doSortMultiColumn()
@@ -1391,7 +1397,7 @@ export default {
                         if (this.isRowSelectable(this.visibleData[i])) newIndex = i
                     }
                 }
-                if (newIndex >= 0) {
+                if (newIndex !== null) {
                     this.selectRow(this.visibleData[newIndex])
                 }
             } else {

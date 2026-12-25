@@ -148,6 +148,15 @@ describe('BTable interaction', () => {
             expect(getLast('select')[0]).toBe(data[0])
         })
 
+        it('stays on the last selectable row', () => {
+            const isRowSelectable = jest.fn(({ id }) => id < 3)
+            mountTable({ focusable: true, selected: data[1], isRowSelectable })
+            press('down')
+            expect(wrapper.emitted().click).toBeUndefined()
+            expect(wrapper.emitted().select).toBeUndefined()
+            expect(isRowSelectable).not.toHaveBeenCalledWith(undefined)
+        })
+
         it('is only focused by focus() if it is focusable', () => {
             mountTable({}, { attachToDocument: true })
             const isFocused = () => document.activeElement === wrapper.find('table').element
@@ -263,6 +272,50 @@ describe('BTable interaction', () => {
             sort('id')
             wrapper.setProps({ data: [{ id: 7 }, { id: 9 }, { id: 8 }] })
             expect(getVisibleIds()).toEqual([9, 8, 7])
+        })
+
+        describe('with sort-multiple', () => {
+            const newData = [{ id: 7, name: 'b' }, { id: 9, name: 'a' }, { id: 8, name: 'b' }]
+            const mountSortable = (propsData) => {
+                mountTable({
+                    columns: columns.map((column) => ({
+                        ...column, sortable: true, searchable: true
+                    })),
+                    sortMultiple: true,
+                    ...propsData
+                })
+            }
+            const clickHeader = (index, options) =>
+                wrapper.findAll('th').at(index).trigger('click', options)
+
+            it('keeps the order when the data changes', () => {
+                mountSortable()
+                clickHeader(1)
+                clickHeader(0)
+                clickHeader(0)
+                wrapper.setProps({ data: newData })
+                expect(getVisibleIds()).toEqual([9, 8, 7])
+            })
+
+            it('keeps the order of a click without sort-multiple-key when the data changes', () => {
+                mountSortable({ sortMultipleKey: 'shiftKey' })
+                clickHeader(0)
+                wrapper.setProps({ data: newData })
+                expect(getVisibleIds()).toEqual([7, 8, 9])
+
+                clickHeader(1, { shiftKey: true })
+                clickHeader(0, { shiftKey: true })
+                wrapper.setProps({ data: [...newData, { id: 6, name: 'b' }] })
+                expect(getVisibleIds()).toEqual([9, 6, 7, 8])
+            })
+
+            it('keeps the search when the last column is removed from the sorting', () => {
+                mountSortable()
+                wrapper.findAll('thead input').at(1).setValue('n')
+                clickHeader(1)
+                wrapper.find('.multi-sort-cancel-icon').trigger('click')
+                expect(getVisibleIds()).toEqual([1, 4])
+            })
         })
 
         it('starts with sort-multiple-data', () => {
