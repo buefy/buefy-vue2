@@ -15,6 +15,8 @@
 > Buefy is a lightweight library of responsive UI components for [Vue.js](https://vuejs.org/) based on [Bulma](http://bulma.io/) framework and design.
 >
 > *This repository is dedicated to `Vue 2` support and stays on the `v0.x.x` release line. For `Vue 3` support, see the [official Buefy docs](https://buefy.org/).*
+>
+> **Moving to Vue 3?** Buefy 3 is the version for Vue 3. To upgrade your app, read [Migrating from Vue 2](https://buefy.org/documentation/migration).
 
 ## Features
 
@@ -30,7 +32,7 @@
 
 The documentation is in the docs directory, it serves as the demo as well.
 
-Browse [online documentation here](https://buefy.org/).
+Read it online at [v2.buefy.org](https://v2.buefy.org/documentation).
 
 ## Quick start
 
@@ -73,7 +75,7 @@ Vue.use(Input)
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@mdi/font@5.8.55/css/materialdesignicons.min.css">
 ```
 
-If you want to customize the icons or the theme, refer to the [customization section on the documentation](https://buefy.org/documentation/customization).
+If you want to customize the icons or the theme, refer to the [customization section on the documentation](https://v2.buefy.org/documentation/customization).
 
 ### Alternatively, you can use a CDN or even download
 
