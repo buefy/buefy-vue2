@@ -50,6 +50,7 @@
 
 <script>
 import { findFocusableDate } from '../../utils/dateFocus'
+import { isDateSelectable, isSameDay } from '../../utils/dateSelectable'
 
 const addDays = (date, days) => {
     const result = new Date(date.getTime())
@@ -161,64 +162,9 @@ export default {
          * is within the shown month
          */
         selectableDate(day, shownMonth = this.month) {
-            const validity = []
-
-            if (this.minDate) {
-                validity.push(day >= this.minDate)
-            }
-
-            if (this.maxDate) {
-                validity.push(day <= this.maxDate)
-            }
-
-            if (this.nearbyMonthDays && !this.nearbySelectableMonthDays) {
-                validity.push(day.getMonth() === shownMonth)
-            }
-
-            if (this.selectableDates) {
-                if (typeof this.selectableDates === 'function') {
-                    if (this.selectableDates(day)) {
-                        return true
-                    } else {
-                        validity.push(false)
-                    }
-                } else {
-                    for (let i = 0; i < this.selectableDates.length; i++) {
-                        const enabledDate = this.selectableDates[i]
-                        if (day.getDate() === enabledDate.getDate() &&
-                            day.getFullYear() === enabledDate.getFullYear() &&
-                            day.getMonth() === enabledDate.getMonth()) {
-                            return true
-                        } else {
-                            validity.push(false)
-                        }
-                    }
-                }
-            }
-
-            if (this.unselectableDates) {
-                if (typeof this.unselectableDates === 'function') {
-                    validity.push(!this.unselectableDates(day))
-                } else {
-                    for (let i = 0; i < this.unselectableDates.length; i++) {
-                        const disabledDate = this.unselectableDates[i]
-                        validity.push(
-                            day.getDate() !== disabledDate.getDate() ||
-                                day.getFullYear() !== disabledDate.getFullYear() ||
-                                day.getMonth() !== disabledDate.getMonth()
-                        )
-                    }
-                }
-            }
-
-            if (this.unselectableDaysOfWeek) {
-                for (let i = 0; i < this.unselectableDaysOfWeek.length; i++) {
-                    const dayOfWeek = this.unselectableDaysOfWeek[i]
-                    validity.push(day.getDay() !== dayOfWeek)
-                }
-            }
-
-            return validity.indexOf(false) < 0
+            const isShown = !this.nearbyMonthDays || this.nearbySelectableMonthDays ||
+                day.getMonth() === shownMonth
+            return isDateSelectable(day, this, isSameDay, isShown)
         },
 
         /*

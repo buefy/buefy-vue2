@@ -214,6 +214,8 @@
 <script>
 import FormElementMixin from '../../utils/FormElementMixin'
 import { isMobile, getMonthNames, getWeekdayNames, matchWithGroups } from '../../utils/helpers'
+import { isDateSelectable, isSameDay, isSameMonth } from '../../utils/dateSelectable'
+import { createExistingDate, parseDateText } from '../../utils/parseDate'
 import config from '../../utils/config'
 
 import Dropdown from '../dropdown/Dropdown.vue'
@@ -235,42 +237,50 @@ const defaultDateFormatter = (date, vm) => {
     return !vm.multiple ? dates.join(' - ') : dates.join(', ')
 }
 
-const defaultDateParser = (date, vm) => {
-    if (vm.dtf.formatToParts && typeof vm.dtf.formatToParts === 'function') {
-        const formatRegex = (vm.isTypeMonth ? vm.dtfMonth : vm.dtf)
-            .formatToParts(new Date(2000, 11, 25)).map((part) => {
-                if (part.type === 'literal') {
-                    return part.value
-                }
-                return `((?!=<${part.type}>)\\d+)`
-            }).join('')
-        const dateGroups = matchWithGroups(formatRegex, date)
+// Read a date, or a month, in the format of the locale. Returns null if it is not in that format
+// or does not exist.
+const parseLocaleDate = (text, vm) => {
+    const dtf = vm.isTypeMonth ? vm.dtfMonth : vm.dtf
+    if (typeof dtf.formatToParts !== 'function') return null
 
-        // We do a simple validation for the group.
-        // If it is not valid, it will fallback to Date.parse below
-        if (
-            dateGroups.year &&
-            dateGroups.year.length === 4 &&
-            dateGroups.month &&
-            dateGroups.month <= 12
-        ) {
-            if (vm.isTypeMonth) return new Date(dateGroups.year, dateGroups.month - 1)
-            else if (dateGroups.day && dateGroups.day <= 31) {
-                return new Date(dateGroups.year, dateGroups.month - 1, dateGroups.day, 12)
-            }
+    const formatRegex = dtf.formatToParts(new Date(2000, 11, 25)).map((part) => {
+        if (part.type === 'literal') {
+            return part.value
         }
-    }
+        return `((?!=<${part.type}>)\\d+)`
+    }).join('')
+    const { year, month, day } = matchWithGroups(formatRegex, text)
+
+    if (!year || year.length !== 4 || !month) return null
+    if (vm.isTypeMonth) return createExistingDate(year, month, 1)
+    return day ? createExistingDate(year, month, day, 12) : null
+}
+
+const parseMonth = (text) => {
+    const s = text.split('/')
+    const [year, month] = s[0].length === 4 ? s : [s[1], s[0]]
+    return /^\d{4}$/.test(year) && /^\d{1,2}$/.test(month)
+        ? createExistingDate(year, month, 1) : null
+}
+
+const parseSingleDate = (text, vm) => parseLocaleDate(text, vm) ||
     // Fallback if formatToParts is not supported or if we were not able to parse a valid date
-    if (!vm.isTypeMonth) return new Date(Date.parse(date))
-    if (date) {
-        const s = date.split('/')
-        const year = s[0].length === 4 ? s[0] : s[1]
-        const month = s[0].length === 2 ? s[0] : s[1]
-        if (year && month) {
-            return new Date(parseInt(year, 10), parseInt(month - 1, 10), 1, 0, 0, 0, 0)
-        }
+    (vm.isTypeMonth ? parseMonth(text) : parseDateText(text))
+
+const defaultDateParser = (text, vm) => {
+    // Ranges and lists are read as `defaultDateFormatter` writes them
+    if (vm.range) {
+        const dates = text.split(/\s+[-–]\s+/).map((part) => parseSingleDate(part, vm))
+        const isRange = dates.length === 2 && dates.every((date) => date && !isNaN(date))
+        return isRange ? dates.sort((a, b) => a - b) : null
     }
-    return null
+    if (vm.multiple) {
+        // Without the fallback, which could read "April 5, 2020" as two dates
+        const dates = text.split(',').filter((part) => part.trim())
+            .map((part) => parseLocaleDate(part, vm))
+        return dates.length && dates.every(Boolean) ? dates : null
+    }
+    return parseSingleDate(text, vm)
 }
 
 export default {
@@ -625,9 +635,11 @@ export default {
          */
         onChange(value) {
             const date = this.dateParser(value, this)
-            if (date && (!isNaN(date) ||
-                (Array.isArray(date) && date.length === 2 && !isNaN(date[0]) && !isNaN(date[1])))) {
+            const dates = Array.isArray(date) ? date : [date]
+            if (dates.every((date) => date && !isNaN(date) && this.isSelectable(date))) {
                 this.computedValue = date
+                // Show the typed dates; for a single one, this is already done
+                if (Array.isArray(date) && date.length) this.changeFocus(date[0])
             } else {
                 // Force refresh input value when not valid date
                 this.computedValue = null
@@ -635,6 +647,16 @@ export default {
                     this.$refs.input.newValue = this.computedValue
                 }
             }
+        },
+
+        /*
+         * Whether a typed date could also be selected in the calendar
+         */
+        isSelectable(date) {
+            const day = new Date(date)
+            day.setHours(0, 0, 0, 0)
+            if (this.isTypeMonth) day.setDate(1)
+            return isDateSelectable(day, this, this.isTypeMonth ? isSameMonth : isSameDay)
         },
 
         /*
