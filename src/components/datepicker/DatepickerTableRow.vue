@@ -49,6 +49,14 @@
 </template>
 
 <script>
+import { findFocusableDate } from '../../utils/dateFocus'
+
+const addDays = (date, days) => {
+    const result = new Date(date.getTime())
+    result.setDate(date.getDate() + days)
+    return result
+}
+
 export default {
     name: 'BDatepickerTableRow',
     inject: {
@@ -150,9 +158,9 @@ export default {
         },
         /*
          * Check that selected day is within earliest/latest params and
-         * is within this month
+         * is within the shown month
          */
-        selectableDate(day) {
+        selectableDate(day, shownMonth = this.month) {
             const validity = []
 
             if (this.minDate) {
@@ -164,7 +172,7 @@ export default {
             }
 
             if (this.nearbyMonthDays && !this.nearbySelectableMonthDays) {
-                validity.push(day.getMonth() === this.month)
+                validity.push(day.getMonth() === shownMonth)
             }
 
             if (this.selectableDates) {
@@ -362,15 +370,14 @@ export default {
         },
 
         changeFocus(day, inc) {
-            const nextDay = new Date(day.getTime())
-            nextDay.setDate(day.getDate() + inc)
-            while (
-                (!this.minDate || nextDay > this.minDate) &&
-                (!this.maxDate || nextDay < this.maxDate) &&
-                !this.selectableDate(nextDay)
-            ) {
-                nextDay.setDate(nextDay.getDate() + Math.sign(inc))
-            }
+            const nextDay = findFocusableDate(day, inc, {
+                add: addDays,
+                // The picker shows the month of the day that gets the focus
+                isSelectable: (date) => this.selectableDate(date, date.getMonth()),
+                minDate: this.minDate,
+                maxDate: this.maxDate
+            })
+            if (!nextDay) return
             this.setRangeHoverEndDate(nextDay)
             this.$emit('change-focus', nextDay)
         }
