@@ -1,5 +1,21 @@
 # Buefy Changelog
 
+## 0.9.37
+
+This release fixes the arrow keys in the `Datepicker`, which could freeze the page or jump a year, and makes the `Colorpicker` work with taps and all its keys. Snapshot tests that render an open `Colorpicker` may show changed slider attributes.
+
+### Fixes
+
+* Fix [#104](https://github.com/buefy/buefy-vue2/pull/104) `Datepicker` - with a list of `selectable-dates` and no `max-date`, an arrow key on the last date froze the page
+* Fix [#104](https://github.com/buefy/buefy-vue2/pull/104) `Datepicker` - at the edge of a month, the arrow keys jumped to the same month of another year. They now move to the next or previous month.
+* Fix [#104](https://github.com/buefy/buefy-vue2/pull/104) `Datepicker` - the arrow keys could lose the focus, e.g. at `min-date` and `max-date`. It now stays where it is if no selectable day or month follows. With `type="month"`, months that cannot be selected are skipped.
+* Fix [#105](https://github.com/buefy/buefy-vue2/pull/105) `Colorpicker` - taps on touch screens did nothing, only dragging worked
+* Fix [#105](https://github.com/buefy/buefy-vue2/pull/105) `Colorpicker` - with `representation="square"`, the hue could not be changed with the keyboard, and screen readers were not told its value
+* Fix [#105](https://github.com/buefy/buefy-vue2/pull/105) `Colorpicker` - in the transparency slider, the left and down arrows moved by 0.01% instead of 1%, and Page Down got stuck
+* Fix [#105](https://github.com/buefy/buefy-vue2/pull/105) `Colorpicker` - in the hue slider, Page Down could skip a step, and End went to the lowest value instead of the highest
+* Fix [#105](https://github.com/buefy/buefy-vue2/pull/105) `Colorpicker` - the name of the transparency slider for screen readers was misspelled. It is now "Transparency".
+* Fix [#102](https://github.com/buefy/buefy-vue2/pull/102) `Timepicker`, `Clockpicker` and `Datetimepicker` - AM and PM typed with dots, e.g. "2:30 p.m.", were ignored, so the time was read as 02:30
+
 ## 0.9.36
 
 This release fixes how the time pickers read typed times, and several bugs in `Table`, `Upload` and `Tabs`. If you use an `editable` time picker with `hour-format="12"`, note that times typed without AM or PM are now read as written.

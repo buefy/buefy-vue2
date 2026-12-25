@@ -1,11 +1,12 @@
 import { escapeRegExpChars } from './helpers'
 
-// Spaces between and in the parts of a time may be non-breaking, depending on the browser
-const normalizeSpaces = (text) => text.replace(/\s/g, ' ')
+// AM and PM are written with or without dots and spaces: "PM", "p.m.", "p. m."
+const getDayPeriodLetters = (text) => text.replace(/[.\s]/g, '').toLowerCase()
 
 /**
- * Pattern for the fixed text between the parts of a formatted time. Not escaped on
- * purpose: where the separator is a dot, other separators are accepted too.
+ * Pattern for the fixed text between the parts of a formatted time. Its spaces may be
+ * non-breaking, depending on the browser. Not escaped on purpose: where the separator is
+ * a dot, other separators are accepted too.
  */
 export const getLiteralPattern = (text) => text.replace(/\s/g, '\\s?')
 
@@ -14,9 +15,11 @@ export const getLiteralPattern = (text) => text.replace(/\s/g, '\\s?')
  * because `matchWithGroups` counts them.
  */
 export const getDayPeriodPattern = (dayPeriods) => {
-    const patterns = dayPeriods.map((dayPeriod) =>
-        escapeRegExpChars(normalizeSpaces(dayPeriod)).replace(/ /g, '\\s'))
-    return `((?!=<dayPeriod>)(?:${patterns.join('|')})?)`
+    const patterns = dayPeriods.map((dayPeriod) => getDayPeriodLetters(dayPeriod)
+        .split('')
+        .map(escapeRegExpChars)
+        .join('\\.?\\s?'))
+    return `((?!=<dayPeriod>)(?:(?:${patterns.join('|')})\\.?)?)`
 }
 
 /**
@@ -24,8 +27,8 @@ export const getDayPeriodPattern = (dayPeriods) => {
  */
 export const to24Hours = (hour, dayPeriod, pmStrings) => {
     if (!dayPeriod) return hour
-    const normalize = (text) => normalizeSpaces(text).toLowerCase()
-    const isPm = pmStrings.some((pmString) => normalize(pmString) === normalize(dayPeriod))
+    const letters = getDayPeriodLetters(dayPeriod)
+    const isPm = pmStrings.some((pmString) => getDayPeriodLetters(pmString) === letters)
     if (hour === 12) return isPm ? 12 : 0
     return isPm && hour < 12 ? hour + 12 : hour
 }

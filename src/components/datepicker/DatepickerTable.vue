@@ -370,6 +370,11 @@ export default {
                 year: day.getFullYear()
             }
             this.$emit('update:focused', focused)
+            // The rows only react to another day number, so not when moving from April 1 to May 1
+            this.$nextTick(() => {
+                const cell = this.$el.querySelector('a[role="button"]:not([tabindex="-1"])')
+                if (cell) cell.focus()
+            })
         }
     }
 }

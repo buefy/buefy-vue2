@@ -263,11 +263,30 @@ describe('BTimepicker selection', () => {
             [undefined, '12:30 AM', [0, 30, 0]],
             [undefined, '12:30 PM', [12, 30, 0]],
             // Non-breaking space
-            [undefined, '2:30\u202fPM', [14, 30, 0]]
+            [undefined, '2:30\u202fPM', [14, 30, 0]],
+            // With dots
+            [undefined, '2:30 p.m.', [14, 30, 0]],
+            [undefined, '2:30 P.M.', [14, 30, 0]],
+            [undefined, '2:30 p. m.', [14, 30, 0]],
+            [undefined, '2:30p.m', [14, 30, 0]],
+            [undefined, '12:30 a.m.', [0, 30, 0]],
+            ['12', '2:30 p.m.', [14, 30, 0]],
+            ['12', '12:30 a.m.', [0, 30, 0]]
         ])('with hour-format %s reads "%s"', (hourFormat, text, expected) => {
             mountPicker({ hourFormat, editable: true, value: at(1, 1) })
             type(text)
             expect(getValue()).toEqual(expected)
+        })
+
+        it.each([
+            ['es-MX', '2:30 pm', [14, 30, 0]],
+            ['es-MX', '2:30 p.m.', [14, 30, 0]],
+            ['es-MX', '12:30 am', [0, 30, 0]],
+            // Shown as "μ.μ."
+            ['el', '2:30 μμ', [14, 30, 0]]
+        ])('reads AM and PM with or without dots in %s: %s', (locale, text, expected) => {
+            mountPicker({ locale, hourFormat: undefined })
+            expect(getTime(wrapper.vm.timeParser(text, wrapper.vm))).toEqual(expected)
         })
 
         it.each(['en-US', 'en-GB', 'de', 'fi', 'es-MX', 'ko', 'zh-TW'])('reads the times it shows in %s', (locale) => {

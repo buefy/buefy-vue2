@@ -4,7 +4,7 @@
             class="colorpicker-square-slider-hue"
             @click="clickHue"
             @mousedown.prevent="startMouseCapture"
-            @touchstart.prevent="startMouseCapture"
+            @touchstart.prevent="startTouchCapture"
         >
             <div
                 ref="hueCursor"
@@ -13,8 +13,10 @@
                 tabindex="0"
                 aria-label="Hue"
                 aria-valuemin="0"
+                :aria-valuenow="hue"
                 aria-valuemax="359"
                 :style="hueThumbStyle"
+                @keydown="hueKeyPress"
             />
         </div>
         <div
@@ -26,7 +28,7 @@
             aria-datascales="lightness, saturation"
             @click="clickSL"
             @mousedown.prevent="startMouseCapture"
-            @touchstart.prevent="startMouseCapture"
+            @touchstart.prevent="startTouchCapture"
         >
             <div
                 ref="slCursor"
@@ -38,7 +40,7 @@
                 @click="clickSL"
                 @keydown="slKeyPress"
                 @mousedown.prevent="startMouseCapture"
-                @touchstart.prevent="startMouseCapture"
+                @touchstart.prevent="startTouchCapture"
             />
         </div>
     </div>
@@ -134,16 +136,6 @@ export default {
         }
     },
     watch: {
-        captureMouse(newValue, oldValue) {
-            if (oldValue === false && newValue !== false) {
-                const rect = this.$el.getBoundingClientRect()
-                // Caching offset
-                this.clientOffset.cx = rect.x + rect.width / 2
-                this.clientOffset.cy = rect.y + rect.height / 2
-                this.clientOffset.width = rect.width
-                this.clientOffset.height = rect.height
-            }
-        },
         value: {
             deep: true,
             handler(newColor) {
@@ -151,7 +143,10 @@ export default {
 
                 window.clearTimeout(this.debounce)
                 this.debounce = window.setTimeout(() => {
-                    this.hue = hue
+                    // Grays have no hue, so keep the chosen one
+                    if (lightness >= 0.03 && lightness <= 0.97 && saturation > 0) {
+                        this.hue = hue
+                    }
                     this.saturation = saturation
                     this.lightness = lightness
                 }, 200)
@@ -221,7 +216,7 @@ export default {
                     handled = true
                     break
                 case 'End':
-                    this.decreaseHue(this.hue)
+                    this.increaseHue(359 - this.hue)
                     handled = true
                     break
                 case 'PageUp':
@@ -229,7 +224,7 @@ export default {
                     handled = true
                     break
                 case 'PageDown':
-                    this.decreaseHue(60 + this.hue % 60)
+                    this.decreaseHue(this.hue % 60 || 60)
                     handled = true
                     break
             }
@@ -284,6 +279,12 @@ export default {
         startMouseCapture(event) {
             event.stopPropagation()
 
+            const rect = this.$el.getBoundingClientRect()
+            // Caching offset
+            this.clientOffset.cx = rect.x + rect.width / 2
+            this.clientOffset.cy = rect.y + rect.height / 2
+            this.clientOffset.width = rect.width
+            this.clientOffset.height = rect.height
             this.captureMouse = true
             if (event.target.closest('.colorpicker-square-slider-sl') !== null) {
                 this.captureType = 'sl'
@@ -310,6 +311,11 @@ export default {
             this.trackMouse(event)
             this.stopMouseCapture(event)
             this.$refs.slCursor.focus()
+        },
+        startTouchCapture(event) {
+            this.startMouseCapture(event)
+            // A tap has no move and, because its default is prevented, no click
+            this.trackMouse(event)
         },
         trackMouse(event) {
             if (this.captureMouse === false) {
@@ -340,7 +346,7 @@ export default {
                 this.saturation = Math.round(Math.min(1, Math.max(0, saturation)) * 1000) / 1000
                 this.lightness = 1 - Math.round(Math.min(1, Math.max(0, lightness)) * 1000) / 1000
             } else {
-                this.hue = Math.round(angle / Math.PI * 180 + 90) % 360
+                this.hue = (Math.round(angle / Math.PI * 180 + 90) + 360) % 360
             }
             this.emitColor()
         },
