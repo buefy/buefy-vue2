@@ -32,6 +32,7 @@ describe('Datepicker interaction', () => {
         .wrappers.filter((cell) => !cell.classes('is-nearby'))
     const getCell = (text) => getCells().find((cell) =>
         cell.text().split(/\s/)[0] === String(text) && !cell.classes('is-invisible'))
+    const getTabStop = () => wrapper.find('.datepicker-body a[role="button"]:not([tabindex="-1"])')
     const getTexts = (className) => getCells()
         .filter((cell) => cell.classes(className) && !cell.classes('is-invisible'))
         .map((cell) => cell.text().trim())
@@ -89,6 +90,45 @@ describe('Datepicker interaction', () => {
 
             await press('ArrowUp')
             expect([getFocused(), getShown()]).toEqual(['24', [3, 2020]])
+        })
+
+        it.each([
+            // The days of other months are visible, but cannot be selected by default
+            ['ArrowRight', 30, '1', [4, 2020]],
+            ['ArrowDown', 28, '5', [4, 2020]],
+            ['ArrowLeft', 1, '31', [2, 2020]],
+            ['ArrowUp', 3, '27', [2, 2020]]
+        ])('moves to the nearest month with %s on day %s', async (key, date, expected, shown) => {
+            mountPicker({ value: day(date) })
+            getTabStop().element.focus()
+            await press(key)
+
+            expect([getFocused(), getShown()]).toEqual([expected, shown])
+        })
+
+        it.each([
+            ['ArrowLeft', 1, { minDate: day(1) }],
+            ['ArrowUp', 3, { minDate: day(1) }],
+            ['ArrowRight', 30, { maxDate: day(30) }],
+            ['ArrowDown', 28, { maxDate: day(30) }],
+            // Searched forever
+            ['ArrowRight', 4, { selectableDates: [day(3), day(4)] }]
+        ])('keeps the focus with %s on day %s if no day follows', async (key, date, props) => {
+            mountPicker({ value: day(date), ...props })
+            getTabStop().element.focus()
+            await press(key)
+
+            expect([getFocused(), getShown()]).toEqual([String(date), [3, 2020]])
+            expect(document.activeElement.tabIndex).toBe(0)
+        })
+
+        it('moves to the same day of another month', async () => {
+            mountPicker({ value: day(1), selectableDates: [day(1), day(1, 4)] })
+            getCell(1).element.focus()
+            await press('ArrowRight')
+
+            expect(getShown()).toEqual([4, 2020])
+            expect(document.activeElement).toBe(getTabStop().element)
         })
 
         it('skips days that cannot be selected', async () => {
@@ -273,6 +313,23 @@ describe('Datepicker interaction', () => {
 
             expect([getFocused(), getShown()]).toEqual(['January', [2021]])
             expect(getLast('change-year')).toBe(2021)
+        })
+
+        it('keeps the focus if no month follows', async () => {
+            mountMonths({ value: day(1), minDate: day(1) })
+            getCell('April').element.focus()
+            await press('ArrowLeft')
+
+            expect(getFocused()).toBe('April')
+            expect(document.activeElement.tabIndex).toBe(0)
+        })
+
+        it('skips months that cannot be selected', async () => {
+            mountMonths({ value: day(1), selectableDates: [day(1), day(1, 8)] })
+            getCell('April').element.focus()
+            await press('ArrowRight')
+
+            expect(getFocused()).toBe('September')
         })
 
         it.each(['Enter', ' '])('selects the focused month with "%s"', async (key) => {

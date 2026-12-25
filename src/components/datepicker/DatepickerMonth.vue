@@ -44,6 +44,13 @@
 
 <script>
 import { isDefined } from '../../utils/helpers'
+import { findFocusableDate } from '../../utils/dateFocus'
+
+const addMonths = (date, months) => {
+    const result = new Date(date.getTime())
+    result.setMonth(date.getMonth() + months)
+    return result
+}
 
 export default {
     name: 'BDatepickerMonth',
@@ -163,7 +170,7 @@ export default {
             this.$emit('input', this.multipleSelectedDates)
         },
 
-        selectableDate(day) {
+        selectableDate(day, shownYear = this.focused.year) {
             const validity = []
 
             if (this.minDate) {
@@ -174,7 +181,7 @@ export default {
                 validity.push(day <= this.maxDate)
             }
 
-            validity.push(day.getFullYear() === this.focused.year)
+            validity.push(day.getFullYear() === shownYear)
 
             if (this.selectableDates) {
                 if (typeof this.selectableDates === 'function') {
@@ -401,8 +408,14 @@ export default {
         },
 
         changeFocus(month, inc) {
-            const nextMonth = month
-            nextMonth.setMonth(month.getMonth() + inc)
+            const nextMonth = findFocusableDate(month, inc, {
+                add: addMonths,
+                // The picker shows the year of the month that gets the focus
+                isSelectable: (date) => this.selectableDate(date, date.getFullYear()),
+                minDate: this.minDate,
+                maxDate: this.maxDate
+            })
+            if (!nextMonth) return
             this.$emit('change-focus', nextMonth)
         }
     }
