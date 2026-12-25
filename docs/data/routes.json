@@ -670,5 +670,25 @@
             "expo"
         ],
         "hideSidebar": true
+    },
+    "privacy": {
+        "title": "Privacy policy",
+        "subtitle": "What happens to your data when you visit this website",
+        "path": "/privacy",
+        "breadcrumb": [
+            "/",
+            "privacy"
+        ],
+        "hideSidebar": true
+    },
+    "licenses": {
+        "title": "Licenses and credits",
+        "subtitle": "The work of others that this website is built with",
+        "path": "/licenses",
+        "breadcrumb": [
+            "/",
+            "licenses"
+        ],
+        "hideSidebar": true
     }
 }

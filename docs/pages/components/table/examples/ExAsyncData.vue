@@ -19,26 +19,26 @@
             :default-sort="[sortField, sortOrder]"
             @sort="onSort">
 
-            <b-table-column field="original_title" label="Title" sortable v-slot="props">
-                {{ props.row.original_title }}
+            <b-table-column field="title" label="Title" sortable v-slot="props">
+                {{ props.row.title }}
             </b-table-column>
 
-            <b-table-column field="vote_average" label="Vote Average" numeric sortable v-slot="props">
-                <span class="tag" :class="type(props.row.vote_average)">
-                    {{ props.row.vote_average }}
+            <b-table-column field="rating" label="Rating" numeric sortable v-slot="props">
+                <span class="tag" :class="type(props.row.rating)">
+                    {{ props.row.rating }}
                 </span>
             </b-table-column>
 
-            <b-table-column field="vote_count" label="Vote Count" numeric sortable v-slot="props">
-                    {{ props.row.vote_count }}
+            <b-table-column field="votes" label="Votes" numeric sortable v-slot="props">
+                {{ props.row.votes }}
             </b-table-column>
 
-            <b-table-column field="release_date" label="Release Date" sortable centered v-slot="props">
-                {{ props.row.release_date ? new Date(props.row.release_date).toLocaleDateString() : 'unknown' }}
+            <b-table-column field="released" label="Released" sortable centered v-slot="props">
+                {{ new Date(props.row.released.replace(/-/g, '/')).toLocaleDateString() }}
             </b-table-column>
 
-            <b-table-column label="Overview" width="500" v-slot="props">
-                {{ props.row.overview | truncate(80) }}
+            <b-table-column label="Summary" width="500" v-slot="props">
+                {{ props.row.summary | truncate(80) }}
             </b-table-column>
 
         </b-table>
@@ -46,17 +46,21 @@
 </template>
 
 <script>
+    // Fictional sample data. It is sorted and paged in the browser here,
+    // replace this with a request to your own API.
+    const API_URL = 'https://buefy.org/api/v1/throwbacks.json'
+
     export default {
         data() {
             return {
                 data: [],
                 total: 0,
                 loading: false,
-                sortField: 'vote_count',
+                sortField: 'votes',
                 sortOrder: 'desc',
                 defaultSortOrder: 'desc',
                 page: 1,
-                perPage: 20
+                perPage: 10
             }
         },
         methods: {
@@ -64,29 +68,17 @@
         * Load async data
         */
             loadAsyncData() {
-                const params = [
-                    'api_key=bb6f51bef07465653c3e553d6ab161a8',
-                    'language=en-US',
-                    'include_adult=false',
-                    'include_video=false',
-                    `sort_by=${this.sortField}.${this.sortOrder}`,
-                    `page=${this.page}`
-                ].join('&')
-
                 this.loading = true
-                this.$http.get(`https://api.themoviedb.org/3/discover/movie?${params}`)
+                this.$http.get(API_URL)
                     .then(({ data }) => {
-                        // api.themoviedb.org manage max 1000 pages
-                        this.data = []
-                        let currentTotal = data.total_results
-                        if (data.total_results / this.perPage > 1000) {
-                            currentTotal = this.perPage * 1000
-                        }
-                        this.total = currentTotal
-                        data.results.forEach((item) => {
-                            item.release_date = item.release_date ? item.release_date.replace(/-/g, '/') : null
-                            this.data.push(item)
+                        const direction = this.sortOrder === 'desc' ? -1 : 1
+                        const start = (this.page - 1) * this.perPage
+                        const rows = data.results.sort((a, b) => {
+                            if (a[this.sortField] === b[this.sortField]) return 0
+                            return a[this.sortField] < b[this.sortField] ? -direction : direction
                         })
+                        this.data = rows.slice(start, start + this.perPage)
+                        this.total = rows.length
                         this.loading = false
                     })
                     .catch((error) => {

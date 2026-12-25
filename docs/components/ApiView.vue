@@ -1,7 +1,7 @@
 <template>
     <section id="api-view" class="api-view">
         <h2 class="title is-4">
-            <router-link to="#api-view">#</router-link>
+            <router-link to="#api-view" aria-label="Link to API">#</router-link>
             API
         </h2>
 

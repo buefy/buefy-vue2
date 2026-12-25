@@ -3,7 +3,7 @@ import { htmlToText } from '../utils'
 
 export const afterEachGlobal = (to, from) => {
     const title = to.meta.path === '/' ? to.meta.title : `${to.meta.title} | Buefy`
-    const url = `https://buefy.org${to.meta.path}`
+    const url = `https://v2.buefy.org${to.meta.path}`
     const description = htmlToText(to.meta.subtitle)
     const updates = [
         { tag: 'meta[name="twitter:title"]', value: title },

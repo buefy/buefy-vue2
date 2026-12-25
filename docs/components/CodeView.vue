@@ -9,17 +9,24 @@
                     class="copy-code"
                     label="Copy" />
                 <b-button
-                    v-if="!expanded"
+                    v-if="isExpanded"
                     type="is-text"
                     size="is-small"
                     label="Hide"
-                    @click="isExpanded = false" />
+                    @click="toggle(false)" />
             </div>
-            <pre v-highlight><code :class="lang">{{ code }}</code></pre>
+            <pre v-highlight><code
+                ref="code"
+                :class="lang"
+                :tabindex="isExpanded || expanded ? 0 : null"
+                role="group"
+                aria-label="Code">{{ code }}</code></pre>
             <button
                 v-if="!isExpanded && !expanded"
+                ref="show"
+                type="button"
                 class="codeview-showcode"
-                @click="isExpanded = true">
+                @click="toggle(true)">
                 <b-icon
                     icon="code-tags"
                     size="is-small"
@@ -28,9 +35,10 @@
                 <span>Show code</span>
             </button>
             <button
-                v-if="!expanded"
+                v-if="isExpanded"
+                type="button"
                 class="codeview-hidecode"
-                @click="isExpanded = false">
+                @click="toggle(false)">
                 <b-icon
                     icon="eye-off-outline"
                     size="is-small"
@@ -65,6 +73,15 @@ export default {
                 'is-collapsed': !this.bordered && !this.expanded,
                 'is-expanded': this.isExpanded || this.expanded
             }
+        }
+    },
+    methods: {
+        // The clicked button disappears, so keep the keyboard focus nearby
+        toggle(isExpanded) {
+            this.isExpanded = isExpanded
+            this.$nextTick(() => {
+                this.$refs[isExpanded ? 'code' : 'show'].focus({ preventScroll: isExpanded })
+            })
         }
     }
 }

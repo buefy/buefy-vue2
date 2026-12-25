@@ -9,6 +9,21 @@ html.is-clipped-touch {
     }
 }
 
+.skip-link {
+    left: 1rem;
+    position: absolute !important;
+    top: 1rem;
+    z-index: 100;
+    &:not(:focus) {
+        opacity: 0;
+        pointer-events: none;
+    }
+}
+
+#content:focus {
+    outline: none;
+}
+
 .media-content {
     overflow-y: hidden;
     overflow-x: auto;

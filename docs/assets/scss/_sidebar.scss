@@ -91,6 +91,12 @@ $sidebar-link-color: findDarkColor($primary);
         }
     }
     .sidebar-btt {
+        align-self: flex-start;
+        background: none;
+        border: 0;
+        cursor: pointer;
+        font-family: inherit;
+        padding: 0;
         position: sticky;
         margin-top: 1.5rem;
         top: calc(100vh - 3rem);

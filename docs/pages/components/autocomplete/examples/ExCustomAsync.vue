@@ -1,10 +1,10 @@
 <template>
     <section>
         <p class="content"><b>Selected:</b> {{ selected }}</p>
-        <b-field label="Find a movie">
+        <b-field label="Find a tech throwback">
             <b-autocomplete
                 :data="data"
-                placeholder="e.g. Fight Club"
+                placeholder="e.g. floppy"
                 field="title"
                 :loading="isFetching"
                 @typing="getAsyncData"
@@ -13,14 +13,14 @@
                 <template slot-scope="props">
                     <div class="media">
                         <div class="media-left">
-                            <img width="32" :src="`https://image.tmdb.org/t/p/w500/${props.option.poster_path}`">
+                            <b-icon icon="history" size="is-medium"/>
                         </div>
                         <div class="media-content">
                             {{ props.option.title }}
                             <br>
                             <small>
-                                Released at {{ props.option.release_date }},
-                                rated <b>{{ props.option.vote_average }}</b>
+                                {{ props.option.year }},
+                                rated <b>{{ props.option.rating }}</b>
                             </small>
                         </div>
                     </div>
@@ -32,6 +32,10 @@
 
 <script>
 import debounce from 'lodash/debounce'
+
+// Fictional sample data. It is searched in the browser here,
+// replace this with a request to your own API.
+const API_URL = 'https://buefy.org/api/v1/throwbacks.json'
 
 export default {
     data() {
@@ -50,10 +54,11 @@ export default {
                 return
             }
             this.isFetching = true
-            this.$http.get(`https://api.themoviedb.org/3/search/movie?api_key=bb6f51bef07465653c3e553d6ab161a8&query=${name}`)
+            this.$http.get(API_URL)
                 .then(({ data }) => {
-                    this.data = []
-                    data.results.forEach((item) => this.data.push(item))
+                    this.data = data.results.filter((item) => {
+                        return item.title.toLowerCase().includes(name.toLowerCase())
+                    })
                 })
                 .catch((error) => {
                     this.data = []

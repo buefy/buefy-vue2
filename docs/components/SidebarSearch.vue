@@ -1,10 +1,9 @@
 <template>
     <div class="sidebar-search">
-        <div
-            role="button"
+        <button
+            type="button"
             class="sidebar-search-button"
             :aria-keyshortcuts="isMacOS ? 'Meta+K' : 'Control+K'"
-            :tabindex="0"
             @click="open"
         >
             <span class="sidebar-menu-text">
@@ -18,10 +17,13 @@
             <b-tag type="is-primary is-light is-hidden-touch" aria-hidden="true">
                 {{ isMacOS ? '⌘' : 'Ctrl' }} K
             </b-tag>
-        </div>
+        </button>
 
         <b-modal
             v-model="isActive"
+            aria-role="dialog"
+            aria-label="Search the documentation"
+            aria-modal
             @after-enter="focus"
             :width="560"
         >
@@ -33,7 +35,14 @@
                             type="search"
                             placeholder="Search docs"
                             aria-label="Search in the documentation"
+                            role="combobox"
+                            aria-autocomplete="list"
                             aria-controls="sidebarSearchResults"
+                            :aria-expanded="String(sortedResults.length > 0)"
+                            :aria-activedescendant="sortedResults.length > 0
+                                ? `sidebarSearchResult${selectedIndex}`
+                                : null
+                            "
                             :aria-invalid="isTermEmpty || sortedResults.length > 0 ? null : 'true'"
                             :aria-errormessage="isTermEmpty || sortedResults.length > 0
                                 ? null
@@ -53,9 +62,8 @@
                     v-if="!isTermEmpty"
                     id="sidebarSearchResults"
                     class="panel-block sidebar-search-results"
-                    role="region"
-                    aria-labelledby="Search results"
-                    aria-live="polite"
+                    :role="sortedResults.length > 0 ? 'listbox' : null"
+                    :aria-label="sortedResults.length > 0 ? 'Search results' : null"
                 >
                     <template
                         v-if="sortedResults.length > 0"
@@ -68,7 +76,7 @@
                                 role="group"
                                 :aria-label="`Results in ${section.category}`"
                             >
-                                <h4 class="has-text-primary">
+                                <h4 class="has-text-primary" aria-hidden="true">
                                     {{ section.category }}
                                 </h4>
 
@@ -76,6 +84,7 @@
                                     v-for="result in section.results"
                                     :ref="`result_${result.index}`"
                                     :key="result.path"
+                                    :id="`sidebarSearchResult${result.index}`"
                                     class="notification"
                                     :class="{
                                         'is-active': result.index === selectedIndex
@@ -83,7 +92,7 @@
                                     @mouseenter="select(result.index)"
                                     @click="navigateTo"
                                     role="option"
-                                    :aria-selected="result.index === selectedIndex"
+                                    :aria-selected="String(result.index === selectedIndex)"
                                     :aria-setsize="results.length"
                                     :aria-posinset="result.index + 1"
                                     tabindex="-1"
@@ -98,6 +107,7 @@
                     <p
                         v-else
                         id="sidebarSearchNoresult"
+                        role="status"
                         class="is-size-4 has-text-dark sidebar-search-noresult"
                     >
                         No results for “<strong class="has-text-primary">{{ term }}</strong>„
@@ -323,6 +333,13 @@ export default {
 
 <style lang="scss">
 .sidebar-search-button {
+    background: none;
+    border: 0;
+    color: inherit;
+    font: inherit;
+    padding: 0;
+    text-align: left;
+    width: 100%;
     cursor: pointer;
     display: flex;
     margin-bottom: 1em;

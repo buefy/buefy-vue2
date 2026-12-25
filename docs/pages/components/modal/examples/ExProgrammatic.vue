@@ -68,7 +68,7 @@
             imageModal() {
                 const h = this.$createElement
                 const vnode = h('p', { class: "image is-4by3" }, [
-                    h('img', { attrs: { src: 'https://buefy.org/static/img/placeholder-1280x960.png' }})
+                    h('img', { attrs: { src: '/static/img/placeholder-1280x960.png' }})
                 ])
                 this.$buefy.modal.open({
                     content: [ vnode ]

@@ -65,7 +65,6 @@
             title="Async with custom template"
         >
             <p>You can have a custom template by adding a scoped slot to it.</p>
-            <p><small>API from <a href="https://www.themoviedb.org" target="_blank">TMDb</a></small>.</p>
         </Example>
 
         <Example
@@ -77,8 +76,6 @@
                 With <code>check-infinite-scroll</code> and <code>infinite-scroll</code> event you
                 can listen to the end of the scroll list to implement an infinite scroll strategy.
             </p>
-            <p>
-            <small>API from <a href="https://www.themoviedb.org" target="_blank">TMDb</a></small>.</p>
         </Example>
 
         <ApiView :data="api"/>

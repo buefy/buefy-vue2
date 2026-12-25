@@ -126,7 +126,6 @@
                 Use <code>backend-sorting</code> and <code>backend-pagination</code> props to let those tasks to the backend,
                 then manage it with <code>page-change</code> and <code>sort</code> events.
             </p>
-            <p><small>API from <a href="https://www.themoviedb.org" target="_blank">TMDb</a>.</small></p>
         </Example>
 
         <Example :component="ExDraggableRows" :code="ExDraggableRowsCode" title="Draggable rows/columns" wide>

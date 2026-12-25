@@ -118,6 +118,14 @@ const groups = [
             { label: 'Get support', href: 'https://buefy.org/support' },
             { label: 'Enterprise', href: 'https://buefy.org/enterprise' }
         ]
+    },
+    {
+        title: 'Legal',
+        links: [
+            { label: 'MIT License', href: `${REPOSITORY}/blob/main/LICENSE` },
+            { label: 'Licenses and credits', to: '/licenses' },
+            { label: 'Privacy policy', to: '/privacy' }
+        ]
     }
 ]
 

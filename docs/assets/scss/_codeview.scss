@@ -1,7 +1,7 @@
 .codeview {
     .codeview-title {
         // background: lighten($primary, 10%);
-        background: $grey;
+        background: $grey-dark;
         padding-left: 1rem;
         padding-right: 1rem;
         line-height: 2;
@@ -67,7 +67,7 @@
             align-items: center;
             background-color: rgba($scheme-main, 0.8);
             border: none;
-            color: $grey;
+            color: $grey-dark;
             cursor: pointer;
             font-size: 0.75rem;
             justify-content: center;
@@ -98,5 +98,42 @@
     }
     &:not(:last-child) {
         margin-bottom: 1.5rem
+    }
+}
+
+// The highlight.js theme, with colors dark enough to read on the code's background
+.codeview .hljs {
+    .hljs-variable,
+    .hljs-template-variable,
+    .hljs-attribute,
+    .hljs-tag,
+    .hljs-name,
+    .hljs-regexp,
+    .hljs-link,
+    .hljs-selector-id,
+    .hljs-selector-class {
+        color: #a83a68;
+    }
+    .hljs-number,
+    .hljs-meta,
+    .hljs-built_in,
+    .hljs-builtin-name,
+    .hljs-literal,
+    .hljs-type,
+    .hljs-params {
+        color: #99492f;
+    }
+    .hljs-string,
+    .hljs-symbol,
+    .hljs-bullet {
+        color: #1f7272;
+    }
+    .hljs-title,
+    .hljs-section {
+        color: #4a5fc9;
+    }
+    .hljs-keyword,
+    .hljs-selector-tag {
+        color: #7d45cf;
     }
 }

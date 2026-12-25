@@ -17,8 +17,10 @@
                     <li v-for="item in normalizedData(items.pages)" :key="item.title">
                         <router-link v-if="item.title" :to="item.path">
                             <span class="sidebar-menu-text">{{ item.title }}</span>
-                            <b-tag v-if="item.isNew" type="is-success">New!</b-tag>
-                            <b-tag v-if="item.isUpdated" type="is-info">Updated</b-tag>
+                            <b-tag v-if="item.isNew" type="is-success is-light">New!</b-tag>
+                            <b-tag v-if="item.isUpdated" type="is-info is-light">
+                                Updated
+                            </b-tag>
                         </router-link>
 
                         <!-- submenu -->
@@ -30,8 +32,10 @@
                                     :key="subItem.title">
                                     <router-link :to="subItem.path">
                                         <span class="sidebar-menu-text">{{ subItem.title }}</span>
-                                        <b-tag v-if="subItem.isNew" type="is-success">New!</b-tag>
-                                        <b-tag v-if="subItem.isUpdated" type="is-info">
+                                        <b-tag v-if="subItem.isNew" type="is-success is-light">
+                                            New!
+                                        </b-tag>
+                                        <b-tag v-if="subItem.isUpdated" type="is-info is-light">
                                             Updated
                                         </b-tag>
                                     </router-link>
@@ -43,18 +47,19 @@
             </template>
         </div>
 
-        <a
+        <button
+            type="button"
             class="sidebar-btt"
-            role="button"
             @click="backToTop">
             <b-icon icon="arrow-expand-up" size="is-small"/>
             <span>Back to top</span>
-        </a>
+        </button>
     </aside>
 </template>
 
 <script>
 import routes from '@/data/routes'
+import { prefersReducedMotion } from '@/utils'
 import SidebarSearch from './SidebarSearch.vue'
 
 export default {
@@ -75,7 +80,7 @@ export default {
         backToTop() {
             window.scroll({
                 top: 0,
-                behavior: 'smooth'
+                behavior: prefersReducedMotion() ? 'auto' : 'smooth'
             })
         }
     }

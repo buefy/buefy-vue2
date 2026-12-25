@@ -5,6 +5,7 @@ const config = require('../config')
 const vueLoaderConfig = require('./vue-loader.conf')
 const { VueLoaderPlugin } = require('vue-loader')
 const CustomizerPlugin = require('./customizer-plugin')
+const LicensesPlugin = require('./licenses-plugin')
 
 function resolve (dir) {
   return path.join(__dirname, '..', dir)
@@ -73,6 +74,7 @@ module.exports = {
   },
   plugins: [
     new VueLoaderPlugin(),
-    new CustomizerPlugin(utils.assetsPath('customizer'))
+    new CustomizerPlugin(utils.assetsPath('customizer')),
+    new LicensesPlugin(utils.assetsPath('licenses.txt'))
   ]
 }
