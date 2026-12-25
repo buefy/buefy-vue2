@@ -17,7 +17,7 @@ export default [
             },
             {
                 name: '<code>date-parser</code>',
-                description: 'Function to parse string to a date for set a date from the input to the component',
+                description: 'Function to parse string to a date for set a date from the input to the component. Must return an array of dates with <code>range</code> or <code>multiple</code>',
                 type: 'Function',
                 values: '—',
                 default: 'Tries to parse the date using the locale specific format. Fallback to <code>Date.parse</code>'

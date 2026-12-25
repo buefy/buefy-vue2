@@ -11,6 +11,11 @@
                 which only works for <b>mm-dd-yyyy</b> format. If it does not fit your requirements, you have to pass a custom one with
                 <code>date-parser</code> prop, or by setting a <router-link to="/documentation/constructor-options">constructor option</router-link>.
             </b-message>
+            <p>
+                With <code>range</code>, type two dates separated by a dash with spaces around it, and with
+                <code>multiple</code>, separate the dates with commas. The input is cleared when a typed date
+                does not exist or cannot be selected in the calendar, e.g. because of <code>min-date</code>.
+            </p>
         </Example>
 
         <Example :component="ExRange" :code="ExRangeCode" title="Range">

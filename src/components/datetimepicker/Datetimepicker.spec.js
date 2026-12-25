@@ -159,6 +159,48 @@ describe('Datetimepicker', () => {
         expect(wrapper.vm.computedValue).toEqual(new Date(...expected))
     })
 
+    it.each(['2/31/2020, 10:00 AM', '2020-02-30 10:00'])('clears a date that does not exist: %s', (text) => {
+        wrapper = mount(Datetimepicker, {
+            propsData: { locale: 'en-US', value: new Date(2020, 0, 15) }
+        })
+        wrapper.find({ ref: 'datepicker' }).vm.onChange(text)
+        expect(wrapper.vm.computedValue).toBeNull()
+    })
+
+    it('clears a typed date that the datepicker options exclude', () => {
+        wrapper = mount(Datetimepicker, {
+            propsData: {
+                locale: 'en-US',
+                value: new Date(2020, 0, 15),
+                datepicker: { unselectableDaysOfWeek: [0] }
+            }
+        })
+        wrapper.find({ ref: 'datepicker' }).vm.onChange('4/5/2020, 10:00 AM')
+        expect(wrapper.vm.computedValue).toBeNull()
+    })
+
+    it('limits a typed date with a time zone offset', () => {
+        const minDatetime = new Date(2020, 3, 10, 9)
+        wrapper = mount(Datetimepicker, {
+            propsData: { locale: 'en-US', minDatetime, tzOffset: 120 }
+        })
+        wrapper.find({ ref: 'datepicker' }).vm.onChange('4/5/2020, 10:00 AM')
+        expect(wrapper.emitted().input[0][0]).toEqual(minDatetime)
+    })
+
+    it('moves a typed date to the nearest limit', () => {
+        const minDatetime = new Date(2020, 3, 10, 9)
+        const maxDatetime = new Date(2020, 3, 20, 17)
+        wrapper = mount(Datetimepicker, {
+            propsData: { locale: 'en-US', minDatetime, maxDatetime }
+        })
+        const datepicker = wrapper.find({ ref: 'datepicker' })
+        datepicker.vm.onChange('4/5/2020, 10:00 AM')
+        expect(wrapper.vm.computedValue).toEqual(minDatetime)
+        datepicker.vm.onChange('4/25/2020, 10:00 AM')
+        expect(wrapper.vm.computedValue).toEqual(maxDatetime)
+    })
+
     it.each(['en-US', 'de', 'es-MX', 'ko', 'zh-TW'])('reads the times it shows in %s', (locale) => {
         wrapper = mount(Datetimepicker, { propsData: { locale } });
         [0, 9, 12, 21].forEach((hour) => {

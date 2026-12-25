@@ -15,7 +15,7 @@
         :first-day-of-week="firstDayOfWeek"
         :rules-for-first-week="rulesForFirstWeek"
         :date-formatter="defaultDatetimeFormatter"
-        :date-parser="defaultDatetimeParser"
+        :date-parser="parseDatetime"
         :min-date="minDate"
         :max-date="maxDate"
         :nearby-month-days="nearbyMonthDays"
@@ -94,6 +94,7 @@
 import FormElementMixin from '../../utils/FormElementMixin'
 import { isMobile, matchWithGroups } from '../../utils/helpers'
 import { getDayPeriodPattern, getLiteralPattern, to24Hours } from '../../utils/dayPeriod'
+import { createExistingDate, parseDateText } from '../../utils/parseDate'
 import config from '../../utils/config'
 
 import Datepicker from '../datepicker/Datepicker.vue'
@@ -209,13 +210,7 @@ export default {
                     } else {
                         val = this.datetimeCreator(value)
                     }
-                    // check min and max range
-                    if (this.minDatetime && val < this.adjustValue(this.minDatetime)) {
-                        val = this.adjustValue(this.minDatetime)
-                    } else if (this.maxDatetime && val > this.adjustValue(this.maxDatetime)) {
-                        val = this.adjustValue(this.maxDatetime)
-                    }
-                    this.newValue = new Date(val.getTime())
+                    this.newValue = new Date(this.limitDatetime(val).getTime())
                 } else {
                     this.newValue = this.adjustValue(value)
                 }
@@ -332,6 +327,24 @@ export default {
                 return new Date(value.getTime() + this.tzOffset * 60000)
             }
         },
+        /*
+         * Move a date outside of min and max to the nearest of them
+         */
+        limitDatetime(value) {
+            if (this.minDatetime && value < this.adjustValue(this.minDatetime)) {
+                return this.adjustValue(this.minDatetime)
+            } else if (this.maxDatetime && value > this.adjustValue(this.maxDatetime)) {
+                return this.adjustValue(this.maxDatetime)
+            }
+            return value
+        },
+        /*
+         * The datepicker rejects typed dates outside of its limits, so limit them before
+         */
+        parseDatetime(text) {
+            const date = this.defaultDatetimeParser(text)
+            return date && this.limitDatetime(date)
+        },
         defaultDatetimeParser(date) {
             if (typeof this.datetimeParser === 'function') {
                 return this.datetimeParser(date)
@@ -372,9 +385,9 @@ export default {
                         datetimeGroups.minute >= 0 &&
                         datetimeGroups.minute <= 59
                     ) {
-                        const d = new Date(
+                        const d = createExistingDate(
                             datetimeGroups.year,
-                            datetimeGroups.month - 1,
+                            datetimeGroups.month,
                             datetimeGroups.day,
                             to24Hours(
                                 parseInt(datetimeGroups.hour, 10),
@@ -383,11 +396,11 @@ export default {
                             ),
                             datetimeGroups.minute,
                             datetimeGroups.second || 0)
-                        return d
+                        if (d) return d
                     }
                 }
 
-                return new Date(Date.parse(date))
+                return parseDateText(date)
             }
         },
         defaultDatetimeFormatter(date) {
