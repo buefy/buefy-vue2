@@ -32,7 +32,7 @@
 
 The documentation is in the docs directory, it serves as the demo as well.
 
-The documentation for this version is at [v2.buefy.org](https://v2.buefy.org/documentation).
+Read it online at [v2.buefy.org](https://v2.buefy.org/documentation).
 
 ## Quick start
 
@@ -75,7 +75,7 @@ Vue.use(Input)
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@mdi/font@5.8.55/css/materialdesignicons.min.css">
 ```
 
-If you want to customize the icons or the theme, refer to the [customization section on the documentation](https://buefy.org/documentation/customization).
+If you want to customize the icons or the theme, refer to the [customization section on the documentation](https://v2.buefy.org/documentation/customization).
 
 ### Alternatively, you can use a CDN or even download
 
