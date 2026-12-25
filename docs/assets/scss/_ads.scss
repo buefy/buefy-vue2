@@ -1,0 +1,63 @@
+.sidebar-ads {
+    margin-top: 1.5rem;
+    &:focus {
+        outline: none;
+    }
+}
+
+.sidebar-ads-question {
+    padding: 0.75rem;
+    border: 1px solid $border;
+    border-radius: 0.5rem;
+    font-size: 0.875rem;
+    a {
+        color: findDarkColor($link);
+        text-decoration: underline;
+    }
+}
+
+.sidebar-ads-actions {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+    .button {
+        flex: 1;
+    }
+}
+
+// The markup inside comes from Carbon Ads
+#carbonads {
+    max-width: 22rem;
+    border-radius: 0.5rem;
+    background: $primary;
+    font-size: 0.875rem;
+    line-height: 1.4;
+    overflow: hidden;
+    a {
+        color: findColorInvert($primary);
+        &:hover {
+            text-decoration: underline;
+        }
+    }
+    .carbon-wrap {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        padding: 0.75rem;
+    }
+    .carbon-img img {
+        display: block;
+    }
+    .carbon-text {
+        flex: 1 1 8rem;
+    }
+    .carbon-poweredby {
+        $background: darken($primary, 15%);
+        display: block;
+        padding: 0.375rem 0.75rem;
+        background: $background;
+        color: findColorInvert($background);
+        font-size: 0.75rem;
+        text-align: center;
+    }
+}

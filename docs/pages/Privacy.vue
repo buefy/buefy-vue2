@@ -9,10 +9,14 @@
 
         <h2>In short</h2>
         <ul>
-            <li>There are no accounts, newsletters, payments or ads on this site.</li>
+            <li>There are no accounts, newsletters or payments on this site.</li>
+            <li>Ads load only if you allow them, and you can change your mind at any time.</li>
             <li>The site's own code sets no cookies and does not track you.</li>
             <li>Cloudflare measures page visits and loading speed, without cookies.</li>
-            <li>We do not sell your personal information or share it for advertising.</li>
+            <li>
+                We share data for advertising only if you allow ads: your browser then connects to Carbon Ads
+                and its advertisers.
+            </li>
             <li>Some pages load demo content from other companies, which then receive your IP address.</li>
         </ul>
 
@@ -36,6 +40,32 @@
         <p>
             These companies work internationally, so your data may be processed outside your country.
             They decide how long they keep their technical logs.
+        </p>
+
+        <h2 id="ad-choices">Your ad choices</h2>
+        <AdChoices/>
+
+        <h2>Ads</h2>
+        <p>
+            If you allow ads, documentation pages load one from
+            <a href="https://www.carbonads.net/privacy" target="_blank" rel="noopener">Carbon Ads</a>, which is run by BuySellAds.
+            Your browser then connects to Carbon Ads, and it may also connect to the advertiser or the advertiser's
+            ad server, such as Google's doubleclick.net. They receive your IP address, your browser details and the
+            page you are on. They can set cookies to limit how often you see an ad and to measure views and clicks.
+        </p>
+        <p>
+            We rely on your consent for this. If you turn ads off, we stop loading them and delete the cookies that
+            Carbon Ads set on v2.buefy.org. We cannot delete cookies that belong to other domains, but you can clear
+            those in your browser.
+        </p>
+        <p>
+            Your choice applies only to v2.buefy.org. The documentation of Buefy for Vue 3 on buefy.org asks separately.
+        </p>
+        <p>
+            If your browser sends a
+            <a href="https://globalprivacycontrol.org/" target="_blank" rel="noopener">Global Privacy Control</a> signal, ads stay off and
+            we do not ask. We do not respond to the older Do Not Track signal, but ads are off for everyone until
+            they are allowed.
         </p>
 
         <h2>Analytics</h2>
@@ -88,7 +118,7 @@
         </p>
 
         <h2>Cookies and browser storage</h2>
-        <p>The site's own code sets no cookies. It saves two things in your browser's local storage:</p>
+        <p>The site's own code sets no cookies. It saves up to three things in your browser's local storage:</p>
         <ul>
             <li>
                 <code>buefy-vue2-customizer</code>: your theme, if you change colors or sizes in the theme customizer.
@@ -98,25 +128,35 @@
                 <code>buefy:announcement:…:dismissed</code>: that you closed an announcement, so that it stays closed.
                 It contains no information about you.
             </li>
+            <li>
+                <code>ad-consent</code>: whether you allowed ads, so that we do not ask again.
+            </li>
         </ul>
         <p>
-            Both are still there on your next visit and are never sent to us. Clearing the data of this site in your
+            They are still there on your next visit and are never sent to us. Clearing the data of this site in your
             browser deletes them.
         </p>
+        <p>Only if you allow ads, these cookies are set as well:</p>
+        <ul>
+            <li>
+                <code>_bsap_daycap</code> (about 1 hour) and <code>_bsap_lifecap</code> (about 15 days), set by
+                Carbon Ads on v2.buefy.org: they limit how often you see the same ad.
+            </li>
+            <li>
+                Cookies of the advertiser's ad server on its own domain, for example <code>APC</code> and
+                <code>test_cookie</code> on doubleclick.net. That company decides how long they are kept.
+            </li>
+        </ul>
         <p>
             Earlier versions of this site used Google Analytics. If you visited before, your browser may
             still hold its cookies <code>_ga</code> and <code>_gid</code> for buefy.org.
             This site no longer uses them. You can delete them in your browser's settings.
         </p>
-        <p>
-            Because this site does not track, sell or share your data for advertising, it works the same
-            with or without a Do Not Track or Global Privacy Control signal.
-        </p>
 
         <h2>Your rights and how to contact us</h2>
         <p>
             Depending on where you live, you may have the right to access, correct or delete your personal data, to object
-            to its use, and to complain to your data protection authority. We keep no database of visitors,
+            to its use, to withdraw consent, and to complain to your data protection authority. We keep no database of visitors,
             so we usually cannot tell which technical data belongs to you.
         </p>
         <p>
@@ -132,3 +172,13 @@
         </p>
     </article>
 </template>
+
+<script>
+import AdChoices from '@/components/AdChoices'
+
+export default {
+    components: {
+        AdChoices
+    }
+}
+</script>
