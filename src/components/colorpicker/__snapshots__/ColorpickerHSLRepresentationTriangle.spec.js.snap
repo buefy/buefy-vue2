@@ -21,7 +21,7 @@ exports[`BColorpickerHSLRepresentationTriangle render correctly 1`] = `
     </foreignObject>
     <g style="transform: rotate(210deg);">
       <foreignObject x="96" y="0" width="8" height="24">
-        <div role="slider" tabindex="0" aria-label="Hue" aria-valuemin="0" aria-valuenow="210" aria-valuemax="360" class="hue-range-thumb"></div>
+        <div role="slider" tabindex="0" aria-label="Hue" aria-valuemin="0" aria-valuenow="210" aria-valuemax="359" class="hue-range-thumb"></div>
       </foreignObject>
     </g>
   </g>

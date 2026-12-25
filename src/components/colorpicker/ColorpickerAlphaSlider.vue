@@ -5,14 +5,14 @@
         @click="clickAlpha"
         @keydown="alphaKeyPress"
         @mousedown="startMouseCapture"
-        @touchstart.prevent="startMouseCapture"
+        @touchstart.prevent="startTouchCapture"
     >
         <div
             ref="alphaCursor"
             role="slider"
             class="alpha-range-thumb"
             tabindex="0"
-            aria-label="Tranparency"
+            aria-label="Transparency"
             aria-valuemin="0"
             :aria-valuenow="percent"
             aria-valuemax="100"
@@ -82,23 +82,13 @@ export default {
             color.alpha = 0
             this.startColor = color.toString('hex')
             this.endColor = color.toString('hexa')
-        },
-        captureMouse(newValue, oldValue) {
-            if (oldValue === false && newValue !== false) {
-                const rect = this.$el.getBoundingClientRect()
-                // Caching offset
-                this.clientOffset.cx = rect.x + rect.width / 2
-                this.clientOffset.cy = rect.y + rect.height / 2
-                this.clientOffset.width = rect.width
-                this.clientOffset.height = rect.height
-            }
         }
     },
     methods: {
         increaseAlpha(value = 1) {
             this.percent = Math.max(0, Math.min(100, this.percent + value))
         },
-        decreaseAlpha(value = 0.01) {
+        decreaseAlpha(value = 1) {
             this.increaseAlpha(-value)
         },
         alphaKeyPress(event) {
@@ -127,7 +117,7 @@ export default {
                     handled = true
                     break
                 case 'PageDown':
-                    this.decreaseAlpha(this.percent % 10)
+                    this.decreaseAlpha(this.percent % 10 || 10)
                     handled = true
                     break
             }
@@ -146,7 +136,18 @@ export default {
         startMouseCapture(event) {
             event.stopPropagation()
 
+            const rect = this.$el.getBoundingClientRect()
+            // Caching offset
+            this.clientOffset.cx = rect.x + rect.width / 2
+            this.clientOffset.cy = rect.y + rect.height / 2
+            this.clientOffset.width = rect.width
+            this.clientOffset.height = rect.height
             this.captureMouse = true
+        },
+        startTouchCapture(event) {
+            this.startMouseCapture(event)
+            // A tap has no move and, because its default is prevented, no click
+            this.trackMouse(event)
         },
         trackMouse(event) {
             if (this.captureMouse === false) {

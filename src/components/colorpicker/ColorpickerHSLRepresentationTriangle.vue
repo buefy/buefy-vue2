@@ -45,7 +45,7 @@
                     class="colorpicker-triangle-hue"
                     @click="clickHue"
                     @mousedown.prevent="startMouseCapture"
-                    @touchstart.prevent="startMouseCapture"
+                    @touchstart.prevent="startTouchCapture"
                 />
             </foreignObject>
             <g :style="`transform: rotate(${hue}deg)`">
@@ -64,11 +64,11 @@
                         aria-label="Hue"
                         aria-valuemin="0"
                         :aria-valuenow="hue"
-                        aria-valuemax="360"
+                        aria-valuemax="359"
                         @click="clickHue"
                         @keydown="hueKeyPress"
                         @mousedown.prevent="startMouseCapture"
-                        @touchstart.prevent="startMouseCapture"
+                        @touchstart.prevent="startTouchCapture"
                     />
                 </foreignObject>
             </g>
@@ -89,7 +89,7 @@
                 style="mix-blend-mode: overlay;"
                 @click="clickSL"
                 @mousedown.prevent="startMouseCapture"
-                @touchstart.prevent="startMouseCapture"
+                @touchstart.prevent="startTouchCapture"
             />
             <foreignObject
                 :x="((internalRadius - 3) * cos30) * (-lightness + 0.5) * 2 - 6"
@@ -108,7 +108,7 @@
                     @click="clickSL"
                     @keydown="slKeyPress"
                     @mousedown.prevent="startMouseCapture"
-                    @touchstart.prevent="startMouseCapture"
+                    @touchstart.prevent="startTouchCapture"
                 />
             </foreignObject>
         </g>
@@ -194,16 +194,6 @@ export default {
         }
     },
     watch: {
-        captureMouse(newValue, oldValue) {
-            if (oldValue === false && newValue !== false) {
-                const rect = this.$el.getBoundingClientRect()
-                // Caching offset
-                this.clientOffset.cx = rect.x + rect.width / 2
-                this.clientOffset.cy = rect.y + rect.height / 2
-                this.clientOffset.width = rect.width
-                this.clientOffset.height = rect.height
-            }
-        },
         value: {
             deep: true,
             handler(newColor) {
@@ -283,7 +273,7 @@ export default {
                     handled = true
                     break
                 case 'End':
-                    this.decreaseHue(this.hue)
+                    this.increaseHue(359 - this.hue)
                     handled = true
                     break
                 case 'PageUp':
@@ -291,7 +281,7 @@ export default {
                     handled = true
                     break
                 case 'PageDown':
-                    this.decreaseHue(60 + this.hue % 60)
+                    this.decreaseHue(this.hue % 60 || 60)
                     handled = true
                     break
             }
@@ -355,6 +345,11 @@ export default {
             this.stopMouseCapture(event)
             this.$refs.slCursor.focus()
         },
+        startTouchCapture(event) {
+            this.startMouseCapture(event)
+            // A tap has no move and, because its default is prevented, no click
+            this.trackMouse(event)
+        },
         trackMouse(event) {
             if (this.captureMouse === false) {
                 return
@@ -400,13 +395,19 @@ export default {
                 this.saturation = Math.round(saturation * 1000) / 1000
                 this.lightness = 1 - Math.round(lightness * 1000) / 1000
             } else {
-                this.hue = Math.round(angle / Math.PI * 180 + 90) % 360
+                this.hue = (Math.round(angle / Math.PI * 180 + 90) + 360) % 360
             }
             this.emitColor()
         },
         startMouseCapture(event) {
             event.stopPropagation()
 
+            const rect = this.$el.getBoundingClientRect()
+            // Caching offset
+            this.clientOffset.cx = rect.x + rect.width / 2
+            this.clientOffset.cy = rect.y + rect.height / 2
+            this.clientOffset.width = rect.width
+            this.clientOffset.height = rect.height
             this.captureMouse = true
             if (event.target.closest('.colorpicker-triangle-slider-sl') !== null) {
                 this.captureType = 'sl'
