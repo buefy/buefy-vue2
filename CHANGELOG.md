@@ -1,5 +1,20 @@
 # Buefy Changelog
 
+## 0.9.36
+
+This release fixes how the time pickers read typed times, and several bugs in `Table`, `Upload` and `Tabs`. If you use an `editable` time picker with `hour-format="12"`, note that times typed without AM or PM are now read as written.
+
+### Fixes
+
+* Fix [#98](https://github.com/buefy/buefy-vue2/pull/98) `Timepicker`, `Clockpicker` and `Datetimepicker` - typed times with AM or PM could be read wrongly, e.g. "2:00 PM" as 02:00 and "12:30 AM" as 12:30
+* Fix [#98](https://github.com/buefy/buefy-vue2/pull/98) `Timepicker` and `Clockpicker` - with `hour-format="12"`, "2:00" typed without AM or PM became 14:00, while "2:30" became 02:30. Both are now in the morning, and "14:00" is now accepted.
+* Fix [#98](https://github.com/buefy/buefy-vue2/pull/98) `Timepicker`, `Clockpicker` and `Datetimepicker` - some typed times were rejected in languages that write AM or PM before the time, e.g. Korean and Chinese, and in Finnish
+* Fix [#99](https://github.com/buefy/buefy-vue2/pull/99) `Table` - with `sort-multiple`, new `data` was not sorted, and caused an error after a click without the `sort-multiple-key`
+* Fix [#99](https://github.com/buefy/buefy-vue2/pull/99) `Table` - with `sort-multiple`, removing the last column from the sorting or calling `resetMultiSorting()` showed all rows again during a search
+* Fix [#99](https://github.com/buefy/buefy-vue2/pull/99) `Table` - the arrow keys passed `undefined` to `is-row-selectable`, `click` and `select` when there was no selectable row left in that direction
+* Fix [#96](https://github.com/buefy/buefy-vue2/pull/96) `Upload` - `accept="image/svg+xml"` and other types with a `+` rejected matching files, and `accept="*/*"` or `accept="*"` caused an error
+* Fix [#96](https://github.com/buefy/buefy-vue2/pull/96) `Tabs` - Enter and Space did not open tabs with a custom `header` slot
+
 ## 0.9.35
 
 This release makes table sorting work with the keyboard and screen readers, and fixes dropdowns in the navbar. Snapshot tests that render tables with sortable columns may show new attributes.
