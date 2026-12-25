@@ -1,5 +1,6 @@
 import FormElementMixin from './FormElementMixin'
 import { isMobile, matchWithGroups } from './helpers'
+import { getDayPeriodPattern, getLiteralPattern, to24Hours } from './dayPeriod'
 import config from './config'
 
 const AM = 'AM'
@@ -25,38 +26,23 @@ const defaultTimeParser = (timeString, vm) => {
             const formatRegex = vm.dtf
                 .formatToParts(d).map((part) => {
                     if (part.type === 'literal') {
-                        return part.value.replace(/ /g, '\\s?')
+                        return getLiteralPattern(part.value)
                     } else if (part.type === 'dayPeriod') {
-                        return `((?!=<${part.type}>)(${vm.amString}|${vm.pmString}|${AM}|${PM}|${AM.toLowerCase()}|${PM.toLowerCase()})?)`
+                        return getDayPeriodPattern([vm.amString, vm.pmString, AM, PM])
                     }
                     return `((?!=<${part.type}>)\\d+)`
                 }).join('')
-            const timeGroups = matchWithGroups(formatRegex, timeString)
+            const timeGroups = matchWithGroups(new RegExp(formatRegex, 'i'), timeString)
 
             // We do a simple validation for the group.
             // If it is not valid, it will fallback to Date.parse below
-            timeGroups.hour = timeGroups.hour ? parseInt(timeGroups.hour, 10) : null
-            timeGroups.minute = timeGroups.minute ? parseInt(timeGroups.minute, 10) : null
-            timeGroups.second = timeGroups.second ? parseInt(timeGroups.second, 10) : null
-            if (
-                timeGroups.hour &&
-                timeGroups.hour >= 0 &&
-                timeGroups.hour < 24 &&
-                timeGroups.minute &&
-                timeGroups.minute >= 0 &&
-                timeGroups.minute < 59
-            ) {
-                if (timeGroups.dayPeriod &&
-                    (
-                        timeGroups.dayPeriod.toLowerCase() === vm.pmString.toLowerCase() ||
-                        timeGroups.dayPeriod.toLowerCase() === PM.toLowerCase()
-                    ) &&
-                    timeGroups.hour < 12) {
-                    timeGroups.hour += 12
-                }
-                d.setHours(timeGroups.hour)
-                d.setMinutes(timeGroups.minute)
-                d.setSeconds(timeGroups.second || 0)
+            const hour = parseInt(timeGroups.hour, 10)
+            const minute = parseInt(timeGroups.minute, 10)
+            const second = parseInt(timeGroups.second, 10)
+            if (hour >= 0 && hour < 24 && minute >= 0 && minute < 60) {
+                d.setHours(to24Hours(hour, timeGroups.dayPeriod, [vm.pmString, PM]))
+                d.setMinutes(minute)
+                d.setSeconds(second || 0)
                 return d
             }
         }

@@ -93,6 +93,7 @@
 <script>
 import FormElementMixin from '../../utils/FormElementMixin'
 import { isMobile, matchWithGroups } from '../../utils/helpers'
+import { getDayPeriodPattern, getLiteralPattern, to24Hours } from '../../utils/dayPeriod'
 import config from '../../utils/config'
 
 import Datepicker from '../datepicker/Datepicker.vue'
@@ -338,24 +339,22 @@ export default {
                 return config.defaultDatetimeParser(date)
             } else {
                 if (this.dtf.formatToParts && typeof this.dtf.formatToParts === 'function') {
-                    let dayPeriods = [AM, PM, AM.toLowerCase(), PM.toLowerCase()]
-                    if (this.$refs.timepicker) {
-                        dayPeriods.push(this.$refs.timepicker.amString)
-                        dayPeriods.push(this.$refs.timepicker.pmString)
-                    }
+                    const { timepicker } = this.$refs
+                    const amStrings = timepicker ? [timepicker.amString, AM] : [AM]
+                    const pmStrings = timepicker ? [timepicker.pmString, PM] : [PM]
                     const parts = this.dtf.formatToParts(new Date())
                     const formatRegex = parts.map((part, idx) => {
                         if (part.type === 'literal') {
                             if (idx + 1 < parts.length && parts[idx + 1].type === 'hour') {
                                 return `[^\\d]+`
                             }
-                            return part.value.replace(/ /g, '\\s?')
+                            return getLiteralPattern(part.value)
                         } else if (part.type === 'dayPeriod') {
-                            return `((?!=<${part.type}>)(${dayPeriods.join('|')})?)`
+                            return getDayPeriodPattern([...amStrings, ...pmStrings])
                         }
                         return `((?!=<${part.type}>)\\d+)`
                     }).join('')
-                    const datetimeGroups = matchWithGroups(formatRegex, date)
+                    const datetimeGroups = matchWithGroups(new RegExp(formatRegex, 'i'), date)
 
                     // We do a simple validation for the group.
                     // If it is not valid, it will fallback to Date.parse below
@@ -377,7 +376,11 @@ export default {
                             datetimeGroups.year,
                             datetimeGroups.month - 1,
                             datetimeGroups.day,
-                            datetimeGroups.hour,
+                            to24Hours(
+                                parseInt(datetimeGroups.hour, 10),
+                                datetimeGroups.dayPeriod,
+                                pmStrings
+                            ),
                             datetimeGroups.minute,
                             datetimeGroups.second || 0)
                         return d

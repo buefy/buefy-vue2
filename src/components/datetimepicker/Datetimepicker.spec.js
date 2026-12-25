@@ -141,4 +141,28 @@ describe('Datetimepicker', () => {
         datepicker.vm.onChange('Whatever!')
         expect(datepicker.vm.computedValue).toEqual(expectedDatetime)
     })
+
+    it.each([
+        ['en-US', '1/15/2020, 2:30 PM', [2020, 0, 15, 14, 30]],
+        ['en-US', '1/15/2020 2:30 pm', [2020, 0, 15, 14, 30]],
+        ['en-US', '1/15/2020, 12:30 AM', [2020, 0, 15, 0, 30]],
+        ['en-US', '1/15/2020, 12:30 PM', [2020, 0, 15, 12, 30]],
+        ['en-US', '1/15/2020, 14:30', [2020, 0, 15, 14, 30]],
+        ['de', '5.1.2020, 14:30', [2020, 0, 5, 14, 30]],
+        // Day first, also with the separators of another language
+        ['de', '5/1/2020, 14:30', [2020, 0, 5, 14, 30]]
+    ])('reads a time typed in %s: %s', (locale, text, expected) => {
+        wrapper = mount(Datetimepicker, { propsData: { locale } })
+        wrapper.find({ ref: 'datepicker' }).vm.onChange(text)
+        expect(wrapper.vm.computedValue).toEqual(new Date(...expected))
+    })
+
+    it.each(['en-US', 'de', 'es-MX', 'ko', 'zh-TW'])('reads the times it shows in %s', (locale) => {
+        wrapper = mount(Datetimepicker, { propsData: { locale } });
+        [0, 9, 12, 21].forEach((hour) => {
+            const date = new Date(2020, 0, 15, hour, 5)
+            const text = wrapper.vm.defaultDatetimeFormatter(date)
+            expect(wrapper.vm.defaultDatetimeParser(text)).toEqual(date)
+        })
+    })
 })

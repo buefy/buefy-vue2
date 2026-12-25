@@ -252,11 +252,35 @@ describe('BTimepicker selection', () => {
             ['12', '9:15 AM', [9, 15, 0]],
             ['12', '12:00 AM', [0, 0, 0]],
             ['12', '12:00 PM', [12, 0, 0]],
-            ['12', '13:00 PM', null]
+            ['12', '12:30 AM', [0, 30, 0]],
+            ['12', '10:59 PM', [22, 59, 0]],
+            ['12', '2:00', [2, 0, 0]],
+            ['12', '14:00', [14, 0, 0]],
+            // Without hour-format, the locale decides
+            [undefined, '2:00 PM', [14, 0, 0]],
+            [undefined, '10:59 pm', [22, 59, 0]],
+            [undefined, '12:00 AM', [0, 0, 0]],
+            [undefined, '12:30 AM', [0, 30, 0]],
+            [undefined, '12:30 PM', [12, 30, 0]],
+            // Non-breaking space
+            [undefined, '2:30\u202fPM', [14, 30, 0]]
         ])('with hour-format %s reads "%s"', (hourFormat, text, expected) => {
             mountPicker({ hourFormat, editable: true, value: at(1, 1) })
             type(text)
             expect(getValue()).toEqual(expected)
+        })
+
+        it.each(['en-US', 'en-GB', 'de', 'fi', 'es-MX', 'ko', 'zh-TW'])('reads the times it shows in %s', (locale) => {
+            [undefined, '12'].forEach((hourFormat) => {
+                mountPicker({ locale, hourFormat })
+                const { formatValue, timeParser } = wrapper.vm
+                const hours = [0, 1, 11, 12, 13, 23]
+                hours.forEach((hour) => [0, 1, 30, 59].forEach((minute) => {
+                    const text = formatValue(at(hour, minute))
+                    expect([text, getTime(timeParser(text, wrapper.vm))])
+                        .toEqual([text, [hour, minute, 0]])
+                }))
+            })
         })
 
         it('reads the seconds with enable-seconds', () => {
