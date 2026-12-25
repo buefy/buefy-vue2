@@ -52,6 +52,8 @@ describe('Colorpicker interaction', () => {
         it.each([
             ['ArrowRight', 46],
             ['ArrowUp', 46],
+            ['ArrowLeft', 44],
+            ['ArrowDown', 44],
             ['Home', 0],
             ['End', 100],
             ['PageUp', 50],
@@ -108,11 +110,36 @@ describe('Colorpicker interaction', () => {
 
         it('follows a finger', () => {
             mountSlider(0)
-            wrapper.trigger('touchstart')
+            wrapper.trigger('touchstart', { touches: [{ clientX: 20 }] })
             fire('touchmove', { touches: [{ clientX: 150 }] })
             fire('touchend')
 
             expect(getPercent()).toBe(75)
+        })
+
+        it('moves to a tap', () => {
+            mountSlider(0)
+            wrapper.trigger('touchstart', { touches: [{ clientX: 50 }] })
+            fire('touchend')
+
+            expect(getPercent()).toBe(25)
+        })
+
+        it('moves on with every PageUp and PageDown', () => {
+            mountSlider(50)
+            press(THUMB, 'PageDown', 'PageDown')
+            expect(getPercent()).toBe(30)
+
+            press(THUMB, 'PageUp')
+            expect(getPercent()).toBe(40)
+        })
+
+        // Assistive technology can click without pressing a mouse button
+        it('moves to a click without a mouse button', () => {
+            mountSlider(0)
+            wrapper.trigger('click', { clientX: 50 })
+
+            expect(getPercent()).toBe(25)
         })
 
         it('updates when the value or the color changes', () => {
@@ -163,12 +190,67 @@ describe('Colorpicker interaction', () => {
 
         it('follows a finger', () => {
             mountShape('#ff0000')
-            wrapper.find(hueArea).trigger('touchstart')
+            wrapper.find(hueArea).trigger('touchstart', {
+                touches: [{ clientX: 100, clientY: 5 }]
+            })
             fire('touchmove', { touches: [{ clientX: 100, clientY: 195 }] })
             fire('touchend')
 
             expect(getHex()).toBe('#00ffff')
             expect(document.activeElement).toBe(wrapper.vm.$refs.hueCursor)
+        })
+
+        it('picks the hue and the color that were tapped', () => {
+            mountShape('#ff0000')
+            wrapper.find(hueArea).trigger('touchstart', {
+                touches: [{ clientX: 5, clientY: 100 }]
+            })
+            fire('touchend')
+            expect(getLast().hue).toBe(270)
+            expect(wrapper.vm.hue).toBe(270)
+
+            const { saturation } = wrapper.vm
+            wrapper.find(slArea).trigger('touchstart', {
+                touches: [{ clientX: 100, clientY: 100 }]
+            })
+            fire('touchend')
+            expect(wrapper.vm.saturation).toBeLessThan(saturation)
+            expect(document.activeElement).toBe(wrapper.vm.$refs.slCursor)
+        })
+
+        it('changes the hue with the keyboard', () => {
+            mountShape('#ff0000')
+            const steps = [
+                ['ArrowRight', 1],
+                ['ArrowUp', 2],
+                ['ArrowLeft', 1],
+                ['ArrowDown', 0],
+                ['ArrowDown', 359],
+                ['ArrowUp', 0],
+                ['PageUp', 60],
+                ['PageUp', 120],
+                ['ArrowDown', 119],
+                ['PageDown', 60],
+                ['PageDown', 0],
+                ['End', 359],
+                ['Home', 0]
+            ]
+            steps.forEach(([key, expected]) => {
+                press('.hue-range-thumb', key)
+                const value = Number(wrapper.find('.hue-range-thumb').attributes('aria-valuenow'))
+                expect([key, value]).toEqual([key, expected])
+            })
+            expect(wrapper.emitted().input).toHaveLength(steps.length)
+        })
+
+        it('keeps the hue for colors that have none', () => {
+            jest.useFakeTimers()
+            mountShape('#0000ff')
+            wrapper.setProps({ value: Color.parse('#808080') })
+            jest.advanceTimersByTime(200)
+
+            expect(wrapper.vm.saturation).toBe(0)
+            expect(wrapper.vm.hue).toBe(240)
         })
 
         it('focuses the thumb of the area that was dragged', () => {
@@ -265,37 +347,6 @@ describe('Colorpicker interaction', () => {
         click('.colorpicker-triangle-slider-sl path + path', 169, 140)
         expect(getLast().hue).toBe(120)
         expect(getLast().saturation).toBeCloseTo(1, 1)
-    })
-
-    it('changes the hue of the triangle with the keyboard', () => {
-        mountPart(Triangle, { value: Color.parse('#ff0000') })
-        const steps = [
-            ['ArrowRight', 1],
-            ['ArrowUp', 2],
-            ['ArrowLeft', 1],
-            ['ArrowDown', 0],
-            ['ArrowDown', 359],
-            ['ArrowUp', 0],
-            ['PageUp', 60],
-            ['PageUp', 120],
-            ['PageDown', 60],
-            ['Home', 0]
-        ]
-        steps.forEach(([key, expected]) => {
-            press('.hue-range-thumb', key)
-            expect([key, wrapper.vm.hue]).toEqual([key, expected])
-        })
-        expect(wrapper.emitted().input).toHaveLength(steps.length)
-    })
-
-    it('keeps the hue of the triangle for colors that have none', () => {
-        jest.useFakeTimers()
-        mountPart(Triangle, { value: Color.parse('#0000ff') })
-        wrapper.setProps({ value: Color.parse('#808080') })
-        jest.advanceTimersByTime(200)
-
-        expect(wrapper.vm.saturation).toBe(0)
-        expect(wrapper.vm.hue).toBe(240)
     })
 
     describe('Colorpicker', () => {
