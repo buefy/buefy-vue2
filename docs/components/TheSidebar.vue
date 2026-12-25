@@ -47,6 +47,8 @@
             </template>
         </div>
 
+        <SidebarAds/>
+
         <button
             type="button"
             class="sidebar-btt"
@@ -60,10 +62,12 @@
 <script>
 import routes from '@/data/routes'
 import { prefersReducedMotion } from '@/utils'
+import SidebarAds from './SidebarAds.vue'
 import SidebarSearch from './SidebarSearch.vue'
 
 export default {
     components: {
+        SidebarAds,
         SidebarSearch
     },
     props: {
