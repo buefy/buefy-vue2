@@ -167,6 +167,27 @@ describe('Datetimepicker', () => {
         expect(wrapper.vm.computedValue).toBeNull()
     })
 
+    it('clears a typed date that the datepicker options exclude', () => {
+        wrapper = mount(Datetimepicker, {
+            propsData: {
+                locale: 'en-US',
+                value: new Date(2020, 0, 15),
+                datepicker: { unselectableDaysOfWeek: [0] }
+            }
+        })
+        wrapper.find({ ref: 'datepicker' }).vm.onChange('4/5/2020, 10:00 AM')
+        expect(wrapper.vm.computedValue).toBeNull()
+    })
+
+    it('limits a typed date with a time zone offset', () => {
+        const minDatetime = new Date(2020, 3, 10, 9)
+        wrapper = mount(Datetimepicker, {
+            propsData: { locale: 'en-US', minDatetime, tzOffset: 120 }
+        })
+        wrapper.find({ ref: 'datepicker' }).vm.onChange('4/5/2020, 10:00 AM')
+        expect(wrapper.emitted().input[0][0]).toEqual(minDatetime)
+    })
+
     it('moves a typed date to the nearest limit', () => {
         const minDatetime = new Date(2020, 3, 10, 9)
         const maxDatetime = new Date(2020, 3, 20, 17)

@@ -17,6 +17,7 @@ describe('parseDate', () => {
         // Not the day of the month
         ['3/1/2020 10:30', new Date(2020, 2, 1, 10, 30)],
         ['3/1/30', new Date(2030, 2, 1)],
+        ['Tue, 31 Mar 2020 23:30:00 GMT-1200', new Date(Date.UTC(2020, 3, 1, 11, 30))],
         // The zone may move it to the next month
         ['2020-03-31T22:00:00Z', new Date(Date.UTC(2020, 2, 31, 22))]
     ])('reads %s', (text, expected) => {

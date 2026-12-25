@@ -120,7 +120,8 @@ describe('Datepicker typing', () => {
         it.each([
             '4/5/2020',
             '4/5/2020 - 2/31/2020',
-            '4/5/2020 - 4/6/2020 - 4/7/2020'
+            '4/5/2020 - 4/6/2020 - 4/7/2020',
+            '4/5/2020 - 4/6/2020; 4/7/2020'
         ])('clears an incomplete or wrong range: %s', async (text) => {
             await type(text, { range: true })
             expectCleared()
@@ -138,12 +139,18 @@ describe('Datepicker typing', () => {
             expect(getDays()).toEqual(toDays([day(4, 5), day(4, 9), day(5, 1)]))
         })
 
+        it('reads the dates of a custom parser', async () => {
+            const dates = [day(4, 5), day(4, 9), day(5, 1)]
+            await type('Holidays', { multiple: true, dateParser: () => dates })
+            expect(getValue()).toEqual(dates)
+        })
+
         it('reads a single date as a list', async () => {
             await type('4/5/2020', { multiple: true })
             expect(getValue()).toHaveLength(1)
         })
 
-        it.each(['4/5/2020, 2/31/2020', 'April 5, 2020', ''])('clears "%s"', async (text) => {
+        it.each(['4/5/2020, 2/31/2020', '4/5/2020; 4/6/2020', 'April 5, 2020', ''])('clears "%s"', async (text) => {
             await type(text, { multiple: true })
             expectCleared()
         })

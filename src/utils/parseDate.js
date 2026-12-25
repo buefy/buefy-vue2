@@ -36,6 +36,8 @@ export const parseDateText = (text) => {
     }
 
     const date = new Date(Date.parse(text))
+    // With a time zone, e.g. "23:30 GMT", the local date may correctly be in the next month
+    if (/:\d{2}.*(?:Z|GMT|UTC|[+-]\d{2}:?\d{2})/i.test(text)) return date
     // All months have 28 days, so with that day the text is in the month that was meant
     const sameMonth = text.replace(/(^|\D)(?:29|30|31)(?!\d)/g, (match, before) => `${before}28`)
     return new Date(Date.parse(sameMonth)).getMonth() === date.getMonth()

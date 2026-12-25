@@ -267,17 +267,22 @@ const parseSingleDate = (text, vm) => parseLocaleDate(text, vm) ||
     // Fallback if formatToParts is not supported or if we were not able to parse a valid date
     (vm.isTypeMonth ? parseMonth(text) : parseDateText(text))
 
+// Whether a part of a range or list has no more numbers than one date. If it has, the dates
+// are separated in another way, and only the first would be read.
+const isOneDate = (text, vm) => (text.match(/\d+/g) || []).length <= (vm.isTypeMonth ? 2 : 3)
+
 const defaultDateParser = (text, vm) => {
     // Ranges and lists are read as `defaultDateFormatter` writes them
     if (vm.range) {
-        const dates = text.split(/\s+[-–]\s+/).map((part) => parseSingleDate(part, vm))
+        const dates = text.split(/\s+[-–]\s+/)
+            .map((part) => isOneDate(part, vm) ? parseSingleDate(part, vm) : null)
         const isRange = dates.length === 2 && dates.every((date) => date && !isNaN(date))
         return isRange ? dates.sort((a, b) => a - b) : null
     }
     if (vm.multiple) {
         // Without the fallback, which could read "April 5, 2020" as two dates
         const dates = text.split(',').filter((part) => part.trim())
-            .map((part) => parseLocaleDate(part, vm))
+            .map((part) => isOneDate(part, vm) ? parseLocaleDate(part, vm) : null)
         return dates.length && dates.every(Boolean) ? dates : null
     }
     return parseSingleDate(text, vm)
